@@ -117,7 +117,7 @@ with np.load("ycb_mustard_bottle.npz", allow_pickle=False) as data:
 
 ## Arm-Feasible Wrist Poses
 
-```{figure} figures/household/leap_ycb_mustard_bottle_arm.png
+```{figure} figures/household/leap_ycb_mustard_bottle_arm-crop.png
 :alt: ZArm–LEAP side grasp on an upright mustard bottle, with the fingers and object visibly clear of the pedestal.
 :width: 680px
 

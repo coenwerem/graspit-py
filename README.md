@@ -124,7 +124,7 @@ rendering. Their wrist poses satisfy joint-limit and collision checks in the
 ZArm–LEAP model, with upright object frames preserved. The labels quantify static
 contact quality under the native model.
 
-<img src="docs/figures/household/leap_ycb_mustard_bottle_arm.png" alt="ZArm–LEAP at a verified side-grasp wrist pose on an upright mustard bottle above a pedestal" width="640">
+<img src="docs/figures/household/leap_ycb_mustard_bottle_arm-crop.png" alt="ZArm–LEAP at a verified side-grasp wrist pose on an upright mustard bottle above a pedestal" width="640">
 
 The arm scene is a Drake MeshCat rendering of the mounted URDF model at a
 verified planning configuration.
