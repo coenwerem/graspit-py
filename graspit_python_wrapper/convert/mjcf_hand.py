@@ -1,3 +1,7 @@
+# Copyright (C) 2026 Clinton Enwerem
+# SPDX-License-Identifier: GPL-3.0-or-later
+# See COPYRIGHT and LICENSE for the copyright and license notices.
+
 """Export a MuJoCo hand as a GraspIt robot (palm + DH chains + OFF meshes).
 
 The hand is read from a compiled ``mujoco.MjModel``, so anything MuJoCo can

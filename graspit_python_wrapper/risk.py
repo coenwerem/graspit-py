@@ -1,3 +1,7 @@
+# Copyright (C) 2026 Clinton Enwerem
+# SPDX-License-Identifier: GPL-3.0-or-later
+# See COPYRIGHT and LICENSE for the copyright and license notices.
+
 """Tail-risk measures over sampled outcomes.
 
 `cvar` is the exact upper-tail mean of a cost distribution given by weighted

@@ -197,7 +197,14 @@ GraspIt! or MuJoCo.
 
 See the [full reference list](https://clintonenwerem.com/graspit-py/references.html)
 for contact mechanics, grasp quality, and risk-sensitive planning references.
-The software is licensed under [GPL-3.0-or-later](LICENSE).
+## License
+
+Copyright (C) 2026 Clinton Enwerem. `graspit-py` is licensed under the
+[GNU General Public License, version 3 or later](LICENSE), without warranty.
+See [COPYRIGHT](COPYRIGHT) for the project notice and the upstream GraspIt!
+notice. GraspIt! is also distributed under GPL-3.0-or-later; its bundled
+components and model assets retain their own notices. The example dataset
+is distributed separately under [CC BY 4.0](https://huggingface.co/datasets/cenwerem/graspit-py-household).
 
 ## Contributing
 

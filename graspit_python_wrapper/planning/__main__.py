@@ -1,3 +1,7 @@
+# Copyright (C) 2026 Clinton Enwerem
+# SPDX-License-Identifier: GPL-3.0-or-later
+# See COPYRIGHT and LICENSE for the copyright and license notices.
+
 """Plan grasps from the command line and write ranked candidates as JSON.
 
     xvfb-run -a python -m graspit_py.planning \

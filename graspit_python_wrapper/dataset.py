@@ -1,3 +1,7 @@
+# Copyright (C) 2026 Clinton Enwerem
+# SPDX-License-Identifier: GPL-3.0-or-later
+# See COPYRIGHT and LICENSE for the copyright and license notices.
+
 """Export static contact-planner records as NumPy arrays and JSON metadata.
 
 Run ``python -m graspit_py.dataset --help`` for the JSON-to-NPZ command.

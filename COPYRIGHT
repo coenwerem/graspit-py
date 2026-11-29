@@ -1,0 +1,49 @@
+graspit-py: Python bindings and contact planning for the GraspIt! simulator
+Copyright (C) 2026 Clinton Enwerem
+
+SPDX-License-Identifier: GPL-3.0-or-later
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program in LICENSE. If not, see
+<https://www.gnu.org/licenses/>.
+
+Contact: Clinton Enwerem <me@clintonenwerem.com>
+
+Upstream GraspIt!
+----------------
+The native extension links to GraspIt!, distributed separately or built
+by docker/prepare_graspit.sh from revision
+de64377541c4b4b2987c72d0a17c02464f9c7095 of
+https://github.com/graspit-simulator/graspit.
+Its upstream LICENSE.txt notice is reproduced below. Upstream source
+and asset notices retain their respective terms and copyright holders.
+
+GraspIt!
+Copyright (C) 2002-2009, Columbia University in the City of New York.
+All rights reserved.
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details. A copy of the GNU General
+Public License is included with this distribution in the file GPL.txt
+
+Several other software packages and source files have been included in
+this distribution and are subject to their own license specifications.
+Please see qhull/*, ply/*, include/dlfc-win32.h, src/maxdet_src.cpp,
+cmdline/*, and tinyxml/* for information on those packages.

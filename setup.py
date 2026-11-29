@@ -1,3 +1,7 @@
+# Copyright (C) 2026 Clinton Enwerem
+# SPDX-License-Identifier: GPL-3.0-or-later
+# See COPYRIGHT and LICENSE for the copyright and license notices.
+
 from __future__ import annotations
 
 import os
@@ -90,6 +94,7 @@ setup(
     long_description_content_type="text/markdown",
     url="https://github.com/coenwerem/graspit-py",
     license="GPL-3.0-or-later",
+    license_files=["LICENSE", "COPYRIGHT"],
     classifiers=[
         "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
         "Programming Language :: Python :: 3",

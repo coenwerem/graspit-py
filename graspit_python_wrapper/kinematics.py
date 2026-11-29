@@ -1,3 +1,7 @@
+# Copyright (C) 2026 Clinton Enwerem
+# SPDX-License-Identifier: GPL-3.0-or-later
+# See COPYRIGHT and LICENSE for the copyright and license notices.
+
 """Forward kinematics of a GraspIt robot XML without the native library.
 
 Reproduces GraspIt's link placement for hands whose chains use Denavit-
