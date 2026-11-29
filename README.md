@@ -6,6 +6,19 @@
 [![Household Dataset](https://img.shields.io/badge/dataset-Hugging%20Face-ffd21e)](https://huggingface.co/datasets/cenwerem/graspit-py-household)
 [![arXiv:2611.29011](https://img.shields.io/badge/arXiv-2611.29011-b31b1b)](https://arxiv.org/abs/2611.29011)
 
+## Contents
+
+- [Overview](#overview)
+- [Installation](#installation)
+- [First Grasp](#first-grasp)
+- [Grasp Planning](#grasp-planning)
+- [Household Objects and Learning Data](#household-objects-and-learning-data)
+- [Supported Hands and Grasp Examples](#supported-hands-and-grasp-examples)
+- [MuJoCo Model Export](#mujoco-model-export)
+- [Citation and References](#citation-and-references)
+- [License](#license)
+- [Contributing](#contributing)
+
 ## Overview
 
 `graspit-py` exposes the [GraspIt! simulator](https://graspit-simulator.github.io/)
@@ -124,7 +137,9 @@ rendering. Their wrist poses satisfy joint-limit and collision checks in the
 ZArm–LEAP model, with upright object frames preserved. The labels quantify static
 contact quality under the native model.
 
-<img src="docs/figures/household/leap_ycb_mustard_bottle_arm-crop.png" alt="ZArm–LEAP at a verified side-grasp wrist pose on an upright mustard bottle above a pedestal" width="640">
+<p align="center">
+  <img src="docs/figures/household/leap_ycb_mustard_bottle_arm-crop.png" alt="ZArm–LEAP at a verified side-grasp wrist pose on an upright mustard bottle above a pedestal" width="480">
+</p>
 
 The arm scene is a Drake MeshCat rendering of the mounted URDF model at a
 verified planning configuration.
