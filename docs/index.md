@@ -1,24 +1,41 @@
 # graspit-py
 
-**graspit-py** is a Python interface to the
-[GraspIt! simulator](https://graspit-simulator.github.io/) for multifingered
-grasp planning and contact-wrench analysis. Researchers can generate grasps,
-characterize their contact properties and quality under uncertainty in object
-pose and friction, and use the resulting data for numerical analysis,
-optimization, and learning.
+## Overview
 
-The interface provides native scene access, articulated finger closure,
-object-frame contact positions and normals, and wrench-space quality measures.
-The approach planner samples palm poses and finger preshapes and ranks the
-resulting grasps by Ferrari–Canny quality or task-wrench capacity. See
-{ref}`Miller and Allen <ref-miller-allen>` for the simulator's design.
+**graspit-py** exposes the [GraspIt! simulator](https://graspit-simulator.github.io/)
+as a Python library for multifingered grasp synthesis, contact analysis, and
+grasp-dataset generation. Researchers can generate grasps, characterize their
+contact properties and quality under uncertainty in object pose and friction,
+and use the resulting data for numerical analysis, optimization, and learning.
 
-The MuJoCo exporter produces GraspIt! robot and object models from a
-compiled MuJoCo scene. It records the joint and link correspondence needed
-to transfer planned configurations to the source model. The application
-uses the resulting targets for arm kinematics, motion planning, and
-execution. The [source repository](https://github.com/coenwerem/graspit-py)
-contains the code and examples. The [companion paper on arXiv](https://arxiv.org/abs/2611.29011)
+Python calls set scene and hand state, close fingers, query collisions and
+contacts, and compute wrench-space metrics. `ContactPlanner` searches approach
+commands and ranks closures by Ferrari–Canny quality or task-wrench capacity.
+MuJoCo export produces GraspIt! hand and object models and preserves the joint
+map used to reconstruct planned hand configurations in the source MuJoCo scene.
+See {ref}`Miller and Allen <ref-miller-allen>` for the simulator's design.
+
+Each grasp record associates an object-relative palm pose and independent joint
+coordinates after closure with contacts and sampled quality scores. Dataset
+tools serialize these fields, coordinate names, and object point clouds to
+versioned NPZ/JSON exports.
+
+```{figure} figures/architecture.png
+:alt: Workflow from model conversion and approach settings through finger closure and contact-wrench analysis to grasp records for application clients.
+:target: _images/architecture.png
+
+Model conversion supplies geometry and the joint map. Finger closure provides contacts, and numerical analysis supplies wrench-quality samples. A grasp record connects the command to its nominal contacts and scores. Select the figure for a full-size view.
+```
+
+Start with [Installation](INSTALL.md) and the [first-grasp walkthrough](quickstart.md).
+The [planning guide](planning.md), [export guide](export.md), and
+[dataset guide](datasets.md) cover the configuration, model, and data workflows
+shown above. Consult the [API reference](api.md) for scene, hand, contact, and
+geometry operations, and the [theory guide](theory.md) for their mathematical
+definitions.
+
+The [source repository](https://github.com/coenwerem/graspit-py) contains the
+code and examples. The [companion paper on arXiv](https://arxiv.org/abs/2611.29011)
 describes the interface and its evaluation. See [Citation and References](references.md)
 for the paper citation and software metadata.
 
@@ -110,24 +127,6 @@ for the arm scene and verification scope.
 **Inspire Hand.** Planned sphere grasp.
 ```
 ````
-
-Start with [Installation](INSTALL.md) and the [first-grasp
-walkthrough](quickstart.md). The [planning guide](planning.md) explains
-approach specification, task loading, and the grasp records shown above.
-The [export guide](export.md) covers model conversion and transfer back
-to MuJoCo. The [theory guide](theory.md) derives the joint mapping and
-wrench scores used in both guides.
-
-## From Models to Grasp Records
-
-```{figure} figures/architecture.png
-:alt: Data flow from MuJoCo model conversion and Python approach settings through native closure, numerical wrench analysis, and grasp records for application clients.
-:target: _images/architecture.png
-
-Model conversion supplies geometry and the joint map. Native closure provides contacts, and numerical analysis supplies wrench-quality samples. A grasp record connects the selected command to its nominal contacts and scores. Select the figure for a full-size view.
-```
-
-The [API reference](api.md) groups the corresponding operations by scene setup, hand state, contacts, and geometry. The [theory guide](theory.md) defines the contact and wrench models used by these operations.
 
 ```{toctree}
 :maxdepth: 2

@@ -6,21 +6,32 @@
 [![Household Dataset](https://img.shields.io/badge/dataset-Hugging%20Face-ffd21e)](https://huggingface.co/datasets/cenwerem/graspit-py-household)
 [![arXiv:2611.29011](https://img.shields.io/badge/arXiv-2611.29011-b31b1b)](https://arxiv.org/abs/2611.29011)
 
+## Overview
+
 `graspit-py` exposes the [GraspIt! simulator](https://graspit-simulator.github.io/)
 as a Python library for multifingered grasp synthesis, contact analysis, and
 grasp-dataset generation. Researchers can generate grasps, characterize their
-contact properties and quality under uncertainty in object pose and friction, and use the resulting
-data for numerical analysis, optimization, and learning.
+contact properties and quality under uncertainty in object pose and friction,
+and use the resulting data for numerical analysis, optimization, and learning.
 
-- **Native bindings:** set hand poses and joint coordinates, close fingers with autograsp, query collisions and contact geometry, and evaluate wrench-space metrics.
-- **Contact planner:** search approach commands and rank closures by Ferrari–Canny quality or task-wrench capacity under pose and friction uncertainty.
-- **Learning data:** export named hand coordinates, object-frame poses and contacts, point clouds, and sampled quality labels to versioned NPZ archives for NumPy or PyTorch.
-- **MuJoCo exporter:** generate GraspIt! hand and object descriptions from a compiled MuJoCo scene, with a joint map for reconstructing planned configurations.
+Python calls set scene and hand state, close fingers, query collisions and
+contacts, and compute wrench-space metrics. `ContactPlanner` searches approach
+commands and ranks closures by Ferrari–Canny quality or task-wrench capacity.
+MuJoCo export produces GraspIt! hand and object models and preserves the joint
+map used to reconstruct planned hand configurations in the source MuJoCo scene.
 
-Contact positions, normals, and sampled scores remain available to caller-defined
-numerical routines. The calling application supplies arm kinematics, trajectory
-planning, and execution. See the [manual](https://clintonenwerem.com/graspit-py/)
-for the mathematical formulation, API, and complete workflows.
+Each grasp record associates an object-relative palm pose and independent joint
+coordinates after closure with contacts and sampled quality scores. Dataset
+tools serialize these fields, coordinate names, and object point clouds to
+versioned NPZ/JSON exports.
+
+<img src="docs/figures/architecture.png" alt="Workflow from model conversion and approach settings through finger closure and contact-wrench analysis to grasp records for application clients" width="900">
+
+Start with the [first-grasp walkthrough](https://clintonenwerem.com/graspit-py/quickstart.html).
+The [planning guide](https://clintonenwerem.com/graspit-py/planning.html),
+[export guide](https://clintonenwerem.com/graspit-py/export.html), and
+[dataset guide](https://clintonenwerem.com/graspit-py/datasets.html) cover the
+configuration, model, and data workflows shown above.
 
 ## Installation
 
