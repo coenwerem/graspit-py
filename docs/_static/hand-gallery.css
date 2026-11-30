@@ -45,9 +45,6 @@
   max-height: 38rem;
 }
 
-.export-comparison {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
 .theme-toggle {
   min-width: 44px;
   min-height: 44px;

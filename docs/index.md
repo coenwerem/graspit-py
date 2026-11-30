@@ -116,20 +116,21 @@ preserving hand articulation, affine joint couplings, and individual collision
 components. The joint map and object-relative palm pose support reconstruction
 of the planned configuration in the MuJoCo source scene.
 
-````{container} hand-gallery export-gallery export-comparison
+```{figure} figures/export-correspondence.png
+:target: _images/export-correspondence.png
+:alt: MuJoCo hand geometry above its corresponding GraspIt! export for RealHand L6, LEAP, and Ability, with palm frames and finger labels.
+
+**Source and Exported Hand Models.** Top: MuJoCo. Bottom: GraspIt!. Palm frames and finger labels identify corresponding links for three hand models.
+```
+
 ```{figure} figures/export-source-workcell.png
 :target: _images/export-source-workcell.png
-:alt: MuJoCo arm-hand scene with the RealHand L6 grasping the insertion key.
+:width: 480px
+:align: center
+:alt: MuJoCo bimanual scene with the RealHand L6 grasping the insertion key.
 
-**MuJoCo Source Scene.** Arm, hand, object, and fixture geometry.
+**MuJoCo Source Scene.** Arm, hand, object, and fixture geometry for key insertion.
 ```
-```{figure} figures/export-grasp-frames.png
-:target: _images/export-grasp-frames.png
-:alt: Exported RealHand L6 grasp with object and palm frames and finger labels.
-
-**Exported Hand and Grasp.** Finger labels, palm frame, and object frame.
-```
-````
 
 [Model Export](export.md) gives the Python entry point, joint-map equations,
 geometry conventions, and link-by-link correspondence measurements.
