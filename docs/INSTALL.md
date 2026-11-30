@@ -17,7 +17,7 @@ git clone https://github.com/coenwerem/graspit-py.git
 cd graspit-py
 ```
 
-The checkout contains `docs/`, `docker/`, `examples/`, and the Python packages. The distribution is named `graspit-py`; Python imports use `graspit_py`. Existing `graspit_python_wrapper` imports remain supported.
+The checkout contains `docs/`, `docker/`, `examples/`, and the Python packages. The distribution is named `graspit-py`; Python imports use `graspit_py`.
 
 ## Docker Installation
 
@@ -87,7 +87,7 @@ The final command prints:
 graspit-py ready
 ```
 
-This confirms the installed native extension loaded. Python's `-I` option excludes the current source directory from the import path, so the check uses the installed wheel. If `dist/` contains wheels from several builds, install the new wheel by its printed filename. When replacing the previous distribution, first uninstall `graspit_python_wrapper` from the target environment. Set `CMAKE_BUILD_PARALLEL_LEVEL=2` before building the wheel to limit compilation parallelism.
+This confirms the installed native extension loaded. Python's `-I` option excludes the current source directory from the import path, so the check uses the installed wheel. If `dist/` contains wheels from several builds, install the new wheel by its printed filename. Set `CMAKE_BUILD_PARALLEL_LEVEL=2` before building the wheel to limit compilation parallelism.
 
 Preserve the engine build directory: the extension's runtime library path points to it. Set `GRASPIT` to the engine source tree in each new shell so the engine can find its model collection and resources. With these dependencies and paths prepared, installation directly from GitHub is also available:
 
@@ -137,4 +137,4 @@ python3 -m venv .venv-docs
 .venv-docs/bin/python -m sphinx -nW -b html docs docs/_build/html
 ```
 
-A successful build ends with `build succeeded.` and writes `docs/_build/html/index.html`. Open this file or serve the directory locally to inspect the Shibuya pages.
+A successful build ends with `build succeeded.` and writes `docs/_build/html/index.html`. Open this file or serve the directory locally to inspect the manual.

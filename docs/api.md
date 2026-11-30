@@ -1,8 +1,6 @@
 # Python API
 
-The public import namespace is `graspit_py`. Existing
-`graspit_python_wrapper` imports remain supported and resolve to the
-same modules, classes, and native world state. Numerical utilities
+The public import namespace is `graspit_py`. Numerical utilities
 operate on arrays or exported XML; the MuJoCo exporter operates on a
 compiled model. Native bindings provide the GraspIt! scene, closure,
 contact, and quality operations used by the contact planner.

@@ -8,6 +8,76 @@ grasp-dataset generation. Researchers can generate grasps, characterize their
 contact properties and quality under uncertainty in object pose and friction,
 and use the resulting data for numerical analysis, optimization, and learning.
 
+```{container} project-links
+[GitHub](https://github.com/coenwerem/graspit-py)
+[Paper](https://arxiv.org/abs/2611.29011)
+[Dataset](https://huggingface.co/datasets/cenwerem/graspit-py-household)
+[Installation](INSTALL.md)
+```
+
+## Supported Hands
+
+````{container} hand-gallery hand-gallery-overview
+```{figure} figures/l6-insertion.png
+:alt: RealHand L6 at the planned grasp on a blue insertion key.
+
+**RealHand L6.** Planned key grasp.
+```
+```{figure} figures/leap-hold.png
+:alt: Four-finger LEAP Hand retaining a blue cube.
+
+**LEAP Hand.** Simulated cube hold.
+```
+```{figure} figures/ability-hold.png
+:alt: PSYONIC Ability Hand holding a blue sphere.
+
+**PSYONIC Ability Hand.** Simulated sphere hold.
+```
+```{figure} figures/barrett-grasp-preview.png
+:target: hands.html#grasps-on-native-and-exported-hands
+:alt: Native Barrett hand closed around a cube with six verified contacts.
+
+**Barrett Hand.** Cube grasp.
+```
+```{figure} figures/shadow-grasp-preview.png
+:target: hands.html#grasps-on-native-and-exported-hands
+:alt: Shadow Hand visual meshes at the closed sphere-grasp configuration.
+
+**Shadow Hand.** Planned sphere grasp.
+```
+```{figure} figures/inspire-grasp-preview.png
+:target: hands.html#grasps-on-native-and-exported-hands
+:alt: Exported Inspire hand grasping a sphere with all five fingers.
+
+**Inspire Hand.** Planned sphere grasp.
+```
+````
+
+## Generate a Grasp in Python
+
+After [building the Docker image](INSTALL.md#docker-installation), run the
+following example from any directory. It closes the bundled Barrett Hand on
+a 50 mm cube and computes native GraspIt! Ferrari–Canny quality and object-frame
+contacts. The virtual display supports native initialization without an
+interactive GraspIt! window.
+
+```bash
+docker run --rm graspit-py \
+  xvfb-run -a python /src/docs/examples/barrett_quickstart.py
+```
+
+```{literalinclude} examples/barrett_quickstart.py
+:language: python
+:lines: 2-
+```
+
+Contact positions use millimeters in the object frame, and normals point into
+the object. The [first-grasp walkthrough](quickstart.md) saves the result to
+JSON; the [planning guide](planning.md) extends prescribed closure to approach
+search with scene constraints and pose/friction sampling.
+
+## From Models to Grasp Data
+
 Python calls set scene and hand state, close fingers, query collisions and
 contacts, and compute wrench-space metrics. `ContactPlanner` searches approach
 commands and ranks closures by Ferrari–Canny quality or task-wrench capacity.
@@ -38,6 +108,31 @@ The [source repository](https://github.com/coenwerem/graspit-py) contains the
 code and examples. The [companion paper on arXiv](https://arxiv.org/abs/2611.29011)
 describes the interface and its evaluation. See [Citation and References](references.md)
 for the paper citation and software metadata.
+
+## MuJoCo Model Export
+
+The exporter converts a compiled MuJoCo hand and object into GraspIt! models,
+preserving hand articulation, affine joint couplings, and individual collision
+components. The joint map and object-relative palm pose support reconstruction
+of the planned configuration in the MuJoCo source scene.
+
+````{container} hand-gallery export-gallery export-comparison
+```{figure} figures/export-source-workcell.png
+:target: _images/export-source-workcell.png
+:alt: MuJoCo arm-hand scene with the RealHand L6 grasping the insertion key.
+
+**MuJoCo Source Scene.** Arm, hand, object, and fixture geometry.
+```
+```{figure} figures/export-grasp-frames.png
+:target: _images/export-grasp-frames.png
+:alt: Exported RealHand L6 grasp with object and palm frames and finger labels.
+
+**Exported Hand and Grasp.** Finger labels, palm frame, and object frame.
+```
+````
+
+[Model Export](export.md) gives the Python entry point, joint-map equations,
+geometry conventions, and link-by-link correspondence measurements.
 
 ## Household Objects and Learning Data
 
@@ -90,45 +185,8 @@ rendering. Their wrist poses satisfy ZArm–LEAP joint-limit and collision check
 and the object-up direction is preserved. See [Arm-Feasible Wrist Poses](datasets.md#arm-feasible-wrist-poses)
 for the arm scene and verification scope.
 
-## Supported Hands
-
-````{container} hand-gallery hand-gallery-overview
-```{figure} figures/l6-insertion.png
-:alt: RealHand L6 at the planned grasp on a blue insertion key.
-
-**RealHand L6.** Planned key grasp.
-```
-```{figure} figures/leap-hold.png
-:alt: Four-finger LEAP Hand retaining a blue cube.
-
-**LEAP Hand.** Simulated cube hold.
-```
-```{figure} figures/ability-hold.png
-:alt: PSYONIC Ability Hand holding a blue sphere.
-
-**PSYONIC Ability Hand.** Simulated sphere hold.
-```
-```{figure} figures/barrett-grasp-preview.png
-:target: hands.html#grasps-on-native-and-exported-hands
-:alt: Native Barrett hand closed around a cube with six verified contacts.
-
-**Barrett Hand.** Cube grasp.
-```
-```{figure} figures/shadow-grasp-preview.png
-:target: hands.html#grasps-on-native-and-exported-hands
-:alt: Shadow Hand visual meshes at the closed sphere-grasp configuration.
-
-**Shadow Hand.** Planned sphere grasp.
-```
-```{figure} figures/inspire-grasp-preview.png
-:target: hands.html#grasps-on-native-and-exported-hands
-:alt: Exported Inspire hand grasping a sphere with all five fingers.
-
-**Inspire Hand.** Planned sphere grasp.
-```
-````
-
 ```{toctree}
+:hidden:
 :maxdepth: 2
 
 INSTALL

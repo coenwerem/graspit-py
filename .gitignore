@@ -107,3 +107,7 @@ outputs/a7_assembly_20261002/
 
 # Public hand support and visualization design.
 !docs/roadmap.md
+
+# Local browser verification artifacts.
+/.playwright-cli/
+/output/

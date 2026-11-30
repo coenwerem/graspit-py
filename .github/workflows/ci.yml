@@ -24,6 +24,8 @@ jobs:
           docker buildx build --load -f docker/Dockerfile
           -t graspit-py .
       - run: docker run --rm graspit-py
+      - name: Run the documentation quick example
+        run: docker run --rm graspit-py xvfb-run -a python /src/docs/examples/barrett_quickstart.py
 
   docs:
     runs-on: ubuntu-24.04

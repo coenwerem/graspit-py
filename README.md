@@ -67,8 +67,7 @@ usage: python -m graspit_py.planning [-h] --robot ROBOT --object OBJECT
 
 The [installation guide](https://clintonenwerem.com/graspit-py/INSTALL.html)
 covers native builds, optional dependencies, and headless execution.
-Python imports use `graspit_py`; existing `graspit_python_wrapper` imports
-remain supported, as described in the guide.
+Python imports use `graspit_py`.
 
 ## First Grasp
 
