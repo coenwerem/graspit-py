@@ -211,12 +211,12 @@ for the arm scene and verification scope.
 :hidden:
 :maxdepth: 2
 
-visualization
 INSTALL
 quickstart
 theory
 export
 planning
+visualization
 hands
 datasets
 api
