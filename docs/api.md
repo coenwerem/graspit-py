@@ -14,6 +14,7 @@ uses without building the native extension:
 | Import and run numerical utilities | NumPy and SciPy; `risk`, `kinematics`, and `grasp.quality` do not require GraspIt!. |
 | Import `utils` | No native extension; URDF conversion execution additionally requires `yourdfpy` and `trimesh`, provided by the `urdf` extra. |
 | Import planning classes or display CLI help | No native extension; native closure and planning execution require GraspIt!. |
+| View saved grasp records | NumPy and the Python standard library; `viewer` writes offline HTML without native GraspIt!. |
 | Export a compiled MuJoCo model | The `mjcf` extra, which supplies `mujoco>=3.1`; export alone does not require GraspIt!. |
 | Check an export against native geometry | MuJoCo and the native GraspIt! installation. |
 
@@ -215,3 +216,21 @@ presence-mask contracts and returns numerical arrays with their metadata.
 These functions require NumPy and do not initialize the native simulator.
 The [dataset guide](datasets.md) defines all fields and provides a downloadable
 example and training-batch loading.
+
+## Grasp Viewer
+
+`graspit_py.viewer` reads planner JSON and schema 1.0 NPZ/JSON archives. Optional
+GraspIt! robot and object XML files supply OFF triangle meshes. The resulting
+HTML file contains an interactive WebGL2 scene and candidate, contact, and
+quality tables; it requires no server or network connection.
+
+| Function | Result |
+|---|---|
+| `load_records(path, metadata_path=None)` | Validated grasp records from planner JSON or an NPZ archive. |
+| `load_hand_model(robot_xml)` | Revolute-DH hand model with OFF link meshes. |
+| `load_object_model(object_xml)` | Object geometry in its body frame. |
+| `build_scene(records, hand=None, object_model=None, rows=None, ...)` | Object-frame geometry, saved poses, contacts, and scores for selected rows. |
+| `write_html(scene, path)` | A self-contained HTML file. |
+
+See [Grasp Viewer](visualization.md) for the command, controls, coordinate
+conventions, supported geometry, and input checks.

@@ -105,8 +105,8 @@ outputs/corrected_risk_20260925/
 outputs/a7_assembly_20261002/
 !docs/a7_assembly.md
 
-# Public hand support and visualization design.
-!docs/roadmap.md
+# Public grasp-viewer guide.
+!docs/visualization.md
 
 # Local browser verification artifacts.
 /.playwright-cli/

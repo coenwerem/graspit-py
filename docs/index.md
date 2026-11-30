@@ -109,6 +109,35 @@ code and examples. The [companion paper on arXiv](https://arxiv.org/abs/2611.290
 describes the interface and its evaluation. See [Citation and References](references.md)
 for the paper citation and software metadata.
 
+## Inspect Grasps Interactively
+
+The [grasp viewer](visualization.md) opens saved candidates in an interactive
+3-D scene, with hand geometry, contacts, coordinate frames, and quality samples.
+Candidate selection and sorting retain the association between each grasp and
+its native and recomputed scores. The output is one HTML file, which opens in
+a browser without a server or native GraspIt! installation.
+
+After the [L6 walkthrough](quickstart.md), write a viewer from its saved models
+and candidates:
+
+```bash
+python -m graspit_py.viewer output/candidates.json \
+  --robot output/hand/l6.xml --object output/object/cube.xml \
+  --out output/candidates.html
+```
+
+```{figure} figures/grasp-viewer-leap.png
+:target: _images/grasp-viewer-leap.png
+:width: 480px
+:align: center
+:alt: Interactive viewer showing the actual LEAP Hand around the mustard-bottle model, with translucent object geometry, contact markers, inward normals, and palm and object frames.
+
+**LEAP Grasp Inspection.** The public mustard-bottle example contains 24 candidates. The illustrated grasp has 27 contacts and native GraspIt! Ferrari–Canny quality of 0.321. The viewer displays the OFF link geometry used for contact computation.
+```
+
+The [viewer guide](visualization.md) also covers NPZ/JSON archives, controls,
+frame conventions, and supported hand geometry.
+
 ## MuJoCo Model Export
 
 The exporter converts a compiled MuJoCo hand and object into GraspIt! models,
@@ -198,7 +227,7 @@ planning
 hands
 datasets
 api
-roadmap
+visualization
 references
 license
 ```

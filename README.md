@@ -15,6 +15,7 @@
 - [Household Objects and Learning Data](#household-objects-and-learning-data)
 - [Supported Hands and Grasp Examples](#supported-hands-and-grasp-examples)
 - [MuJoCo Model Export](#mujoco-model-export)
+- [Interactive Grasp Viewer](#interactive-grasp-viewer)
 - [Citation and References](#citation-and-references)
 - [License](#license)
 - [Contributing](#contributing)
@@ -205,8 +206,28 @@ panel shows the exported right hand closed on the key from a second viewpoint.
 The [export guide](https://clintonenwerem.com/graspit-py/export.html) explains the
 affine joint map, collision representations, configuration reconstruction, and
 link-geometry comparisons. The
-[visualization roadmap](https://clintonenwerem.com/graspit-py/roadmap.html)
-describes the planned standalone viewer for grasp records and model correspondence.
+[grasp viewer](https://clintonenwerem.com/graspit-py/visualization.html)
+displays saved candidates, hand geometry, contacts, coordinate frames, and quality
+samples in a self-contained interactive HTML file.
+
+## Interactive Grasp Viewer
+
+Saved planner records and learning archives can be inspected without a native
+GraspIt! build. The viewer writes a self-contained HTML file with an interactive
+3-D scene, candidate selection, contact normals, coordinate frames, and separate
+native and recomputed quality panels. Supply the exported robot and object XML
+files to display their OFF triangle meshes:
+
+```bash
+python -m graspit_py.viewer output/candidates.json \
+  --robot output/hand/l6.xml --object output/object/cube.xml \
+  --out output/candidates.html
+```
+
+Open the output in a WebGL2 browser. The
+[viewer guide](https://clintonenwerem.com/graspit-py/visualization.html)
+includes a downloadable LEAP record example and the supported geometry and
+kinematic conventions.
 
 ## Citation and References
 
