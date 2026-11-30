@@ -216,7 +216,13 @@ Saved planner records and learning archives can be inspected without a native
 GraspIt! build. The viewer writes a self-contained HTML file with an interactive
 3-D scene, candidate selection, contact normals, coordinate frames, and separate
 native and recomputed quality panels. Supply the exported robot and object XML
-files to display their OFF triangle meshes:
+files to display their OFF triangle meshes.
+
+<p align="center">
+  <a href="https://clintonenwerem.com/graspit-py/visualization.html"><img src="docs/figures/grasp-viewer-leap.gif" alt="Animated LEAP grasp viewer showing camera rotation, zoom, contact-normal controls, candidate selection, and quality labels" width="960"></a>
+</p>
+
+Create a viewer from the exported models and saved candidates:
 
 ```bash
 python -m graspit_py.viewer output/candidates.json \

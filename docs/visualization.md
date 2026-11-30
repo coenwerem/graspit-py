@@ -18,13 +18,13 @@ by the [MuJoCo exporter](export.md). Pure-Python forward kinematics from
 display is therefore a reconstruction of the saved configuration from the
 model files, not a native GraspIt! replay of the closure.
 
-```{figure} figures/grasp-viewer-leap.png
-:target: _images/grasp-viewer-leap.png
-:width: 480px
+```{figure} figures/grasp-viewer-leap.gif
+:target: _images/grasp-viewer-leap.gif
+:width: 960px
 :align: center
-:alt: LEAP hand geometry closed around a translucent mustard bottle, with contact points, inward normals, and object and palm coordinate frames.
+:alt: Animated LEAP grasp viewer showing camera rotation, zoom, contact-normal controls, candidate selection, and the corresponding quality labels.
 
-**LEAP Mustard-Bottle Grasp.** Contact markers and inward normals are overlaid on the saved configuration. A translucent object surface exposes contacts obscured by an opaque mesh; the candidate and quality tables retain the source scores.
+**LEAP Grasp Inspection.** Camera rotation and zoom reveal the saved contact geometry, while candidate selection updates the hand configuration and quality panels. The demonstration uses the public 24-candidate mustard-bottle example and the OFF meshes used for contact computation.
 ```
 
 ## Write a Viewer

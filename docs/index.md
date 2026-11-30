@@ -126,13 +126,13 @@ python -m graspit_py.viewer output/candidates.json \
   --out output/candidates.html
 ```
 
-```{figure} figures/grasp-viewer-leap.png
-:target: _images/grasp-viewer-leap.png
-:width: 480px
+```{figure} figures/grasp-viewer-leap.gif
+:target: _images/grasp-viewer-leap.gif
+:width: 960px
 :align: center
-:alt: Interactive viewer showing the actual LEAP Hand around the mustard-bottle model, with translucent object geometry, contact markers, inward normals, and palm and object frames.
+:alt: Animated LEAP grasp viewer showing camera rotation, zoom, contact-normal controls, candidate selection, and the corresponding quality labels.
 
-**LEAP Grasp Inspection.** The public mustard-bottle example contains 24 candidates. The illustrated grasp has 27 contacts and native GraspIt! Ferrari–Canny quality of 0.321. The viewer displays the OFF link geometry used for contact computation.
+**LEAP Grasp Inspection.** Camera rotation and zoom reveal the saved contact geometry, while candidate selection updates the hand configuration and quality panels. The demonstration uses the public 24-candidate mustard-bottle example and the OFF meshes used for contact computation.
 ```
 
 The [viewer guide](visualization.md) also covers NPZ/JSON archives, controls,
