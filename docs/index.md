@@ -3,7 +3,7 @@
 A Python interface to [GraspIt!](https://graspit-simulator.github.io/) for grasp synthesis, contact analysis, and interactive visualization.
 
 (inspect-grasps-interactively)=
-## Interactive Grasp Viewer
+## Demos
 
 ```{raw} html
 <div class="viewer-demo">
@@ -27,28 +27,7 @@ A Python interface to [GraspIt!](https://graspit-simulator.github.io/) for grasp
 
 **Shadow Hand · Stanford Bunny.** The displayed grasp has 11 contacts across all five fingertips and native GraspIt! Ferrari–Canny quality 0.197. The [Stanford Bunny mesh](https://graphics.stanford.edu/data/3Dscanrep/) is normalized to 110 mm height.
 
-```{container} project-links
-[GitHub](https://github.com/coenwerem/graspit-py)
-[Paper](https://arxiv.org/abs/2611.29011)
-[Dataset](https://huggingface.co/datasets/cenwerem/graspit-py-household)
-[Grasp Viewer](visualization.md)
-[Installation](INSTALL.md)
-```
-
-Inspect hand articulation, object geometry, contacts, and coordinate frames in
-3-D. Selecting a candidate updates the configuration and its native and
-recomputed quality labels together.
-
-Write a viewer from the models and candidates produced by the
-[L6 walkthrough](quickstart.md):
-
-```bash
-python -m graspit_py.viewer output/candidates.json \
-  --robot output/hand/l6.xml --object output/object/cube.xml \
-  --out output/candidates.html
-```
-
-The [viewer guide](visualization.md) covers controls, inputs, and the Python API.
+[Viewer Usage and Controls](visualization.md)
 
 ## Overview
 
