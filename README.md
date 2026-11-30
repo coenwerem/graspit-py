@@ -6,8 +6,12 @@
 [![Household Dataset](https://img.shields.io/badge/dataset-Hugging%20Face-ffd21e)](https://huggingface.co/datasets/cenwerem/graspit-py-household)
 [![arXiv:2611.29011](https://img.shields.io/badge/arXiv-2611.29011-b31b1b)](https://arxiv.org/abs/2611.29011)
 
-## Contents
+A Python interface to [GraspIt!](https://graspit-simulator.github.io/) for grasp synthesis, contact analysis, and interactive visualization.
 
+<details>
+<summary>Contents</summary>
+
+- [Interactive Grasp Viewer](#interactive-grasp-viewer)
 - [Overview](#overview)
 - [Installation](#installation)
 - [First Grasp](#first-grasp)
@@ -15,10 +19,42 @@
 - [Household Objects and Learning Data](#household-objects-and-learning-data)
 - [Supported Hands and Grasp Examples](#supported-hands-and-grasp-examples)
 - [MuJoCo Model Export](#mujoco-model-export)
-- [Interactive Grasp Viewer](#interactive-grasp-viewer)
 - [Citation and References](#citation-and-references)
 - [License](#license)
 - [Contributing](#contributing)
+
+
+</details>
+
+## Interactive Grasp Viewer
+
+<p align="center">
+  <a href="https://clintonenwerem.com/graspit-py/visualization.html"><img src="docs/figures/grasp-viewer-leap.gif" alt="LEAP mustard-bottle grasp inspection with camera controls, contact normals, and candidate selection" width="960"></a>
+</p>
+
+LEAP Hand · Mustard Bottle. Orbit, zoom, inspect contacts, and compare saved candidates.
+
+<p align="center">
+  <a href="https://clintonenwerem.com/graspit-py/visualization.html"><img src="docs/figures/grasp-viewer-shadow-bunny.gif" alt="Shadow Hand grasping the Stanford Bunny, with contact normals, coordinate frames, and native grasp-quality labels" width="960"></a>
+</p>
+
+Shadow Hand · [Stanford Bunny](https://graphics.stanford.edu/data/3Dscanrep/). The displayed grasp has 11 contacts across all five fingertips and native GraspIt! Ferrari–Canny quality 0.197.
+
+Inspect hand articulation, object geometry, contacts, and coordinate frames in
+3-D. Candidate selection updates the configuration and its native and recomputed
+quality labels together.
+
+Create a viewer from exported hand and object models and saved grasp records:
+
+```bash
+python -m graspit_py.viewer output/candidates.json \
+  --robot output/hand/l6.xml --object output/object/cube.xml \
+  --out output/candidates.html
+```
+
+Open the generated HTML in a WebGL2 browser. The
+[viewer guide](https://clintonenwerem.com/graspit-py/visualization.html) covers
+controls, input formats, coordinate conventions, and the Python API.
 
 ## Overview
 
@@ -27,25 +63,6 @@ as a Python library for multifingered grasp synthesis, contact analysis, and
 grasp-dataset generation. Researchers can generate grasps, characterize their
 contact properties and quality under uncertainty in object pose and friction,
 and use the resulting data for numerical analysis, optimization, and learning.
-
-Python calls set scene and hand state, close fingers, query collisions and
-contacts, and compute wrench-space metrics. `ContactPlanner` searches approach
-commands and ranks closures by Ferrari–Canny quality or task-wrench capacity.
-MuJoCo export produces GraspIt! hand and object models and preserves the joint
-map used to reconstruct planned hand configurations in the source MuJoCo scene.
-
-Each grasp record associates an object-relative palm pose and independent joint
-coordinates after closure with contacts and sampled quality scores. Dataset
-tools serialize these fields, coordinate names, and object point clouds to
-versioned NPZ/JSON exports.
-
-<img src="docs/figures/architecture.png" alt="Workflow from model conversion and approach settings through finger closure and contact-wrench analysis to grasp records for application clients" width="900">
-
-Start with the [first-grasp walkthrough](https://clintonenwerem.com/graspit-py/quickstart.html).
-The [planning guide](https://clintonenwerem.com/graspit-py/planning.html),
-[export guide](https://clintonenwerem.com/graspit-py/export.html), and
-[dataset guide](https://clintonenwerem.com/graspit-py/datasets.html) cover the
-configuration, model, and data workflows shown above.
 
 ## Installation
 
@@ -72,8 +89,8 @@ Python imports use `graspit_py`.
 
 ## First Grasp
 
-The image includes the native Barrett hand and a 50 mm cube, so this closure
-example requires no external model assets. Xvfb supplies the virtual display
+The image includes the native Barrett hand and a 50 mm cube, for the closure
+example below. Xvfb supplies the virtual display
 used by GraspIt! during headless execution.
 
 ```sh
@@ -111,6 +128,8 @@ coordinates to nominal contacts and sampled wrench scores. The
 configuration examples and output fields; the
 [theory guide](https://clintonenwerem.com/graspit-py/theory.html) defines the
 contact mechanics, coordinate conventions, and uncertainty objectives.
+
+<img src="docs/figures/architecture.png" alt="Workflow from model conversion and approach settings through finger closure and contact-wrench analysis to grasp records for application clients" width="900">
 
 ## Household Objects and Learning Data
 
@@ -153,7 +172,7 @@ values. These fields support quality prediction, candidate ranking, and
 point-cloud-conditioned grasp generation with caller-defined acceptance criteria.
 
 Download the [LEAP mustard-bottle example](https://clintonenwerem.com/graspit-py/datasets.html#household-object-examples)
-to read 24 records without a simulator:
+to read 24 records with NumPy:
 
 ```python
 from graspit_py.dataset import load_dataset
@@ -209,31 +228,6 @@ link-geometry comparisons. The
 [grasp viewer](https://clintonenwerem.com/graspit-py/visualization.html)
 displays saved candidates, hand geometry, contacts, coordinate frames, and quality
 samples in a self-contained interactive HTML file.
-
-## Interactive Grasp Viewer
-
-Saved planner records and learning archives can be inspected without a native
-GraspIt! build. The viewer writes a self-contained HTML file with an interactive
-3-D scene, candidate selection, contact normals, coordinate frames, and separate
-native and recomputed quality panels. Supply the exported robot and object XML
-files to display their OFF triangle meshes.
-
-<p align="center">
-  <a href="https://clintonenwerem.com/graspit-py/visualization.html"><img src="docs/figures/grasp-viewer-leap.gif" alt="Animated LEAP grasp viewer showing camera rotation, zoom, contact-normal controls, candidate selection, and quality labels" width="960"></a>
-</p>
-
-Create a viewer from the exported models and saved candidates:
-
-```bash
-python -m graspit_py.viewer output/candidates.json \
-  --robot output/hand/l6.xml --object output/object/cube.xml \
-  --out output/candidates.html
-```
-
-Open the output in a WebGL2 browser. The
-[viewer guide](https://clintonenwerem.com/graspit-py/visualization.html)
-includes a downloadable LEAP record example and the supported geometry and
-kinematic conventions.
 
 ## Citation and References
 

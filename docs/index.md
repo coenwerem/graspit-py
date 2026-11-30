@@ -1,5 +1,55 @@
 # graspit-py
 
+A Python interface to [GraspIt!](https://graspit-simulator.github.io/) for grasp synthesis, contact analysis, and interactive visualization.
+
+(inspect-grasps-interactively)=
+## Interactive Grasp Viewer
+
+```{raw} html
+<div class="viewer-demo">
+<video autoplay loop muted playsinline controls preload="metadata" poster="_static/viewer/grasp-viewer-leap.png" width="1280" height="800" aria-label="LEAP Hand grasping a mustard bottle: camera controls, contacts, and candidate selection.">
+  <source src="_static/viewer/grasp-viewer-leap.mp4" type="video/mp4">
+  <a href="_static/viewer/grasp-viewer-leap.mp4">Play the grasp-viewer demonstration.</a>
+</video>
+</div>
+```
+
+**LEAP Hand · Mustard Bottle.** Orbit and zoom around the hand, inspect contact normals, and select candidates to compare their poses and quality scores.
+
+```{raw} html
+<div class="viewer-demo">
+<video autoplay loop muted playsinline controls preload="metadata" poster="_static/viewer/grasp-viewer-shadow-bunny.png" width="1280" height="800" aria-label="Shadow Hand grasping the Stanford Bunny: camera controls, finger contacts, and candidate selection.">
+  <source src="_static/viewer/grasp-viewer-shadow-bunny.mp4" type="video/mp4">
+  <a href="_static/viewer/grasp-viewer-shadow-bunny.mp4">Play the grasp-viewer demonstration.</a>
+</video>
+</div>
+```
+
+**Shadow Hand · Stanford Bunny.** The displayed grasp has 11 contacts across all five fingertips and native GraspIt! Ferrari–Canny quality 0.197. The [Stanford Bunny mesh](https://graphics.stanford.edu/data/3Dscanrep/) is normalized to 110 mm height.
+
+```{container} project-links
+[GitHub](https://github.com/coenwerem/graspit-py)
+[Paper](https://arxiv.org/abs/2611.29011)
+[Dataset](https://huggingface.co/datasets/cenwerem/graspit-py-household)
+[Grasp Viewer](visualization.md)
+[Installation](INSTALL.md)
+```
+
+Inspect hand articulation, object geometry, contacts, and coordinate frames in
+3-D. Selecting a candidate updates the configuration and its native and
+recomputed quality labels together.
+
+Write a viewer from the models and candidates produced by the
+[L6 walkthrough](quickstart.md):
+
+```bash
+python -m graspit_py.viewer output/candidates.json \
+  --robot output/hand/l6.xml --object output/object/cube.xml \
+  --out output/candidates.html
+```
+
+The [viewer guide](visualization.md) covers controls, inputs, and the Python API.
+
 ## Overview
 
 **graspit-py** exposes the [GraspIt! simulator](https://graspit-simulator.github.io/)
@@ -7,13 +57,6 @@ as a Python library for multifingered grasp synthesis, contact analysis, and
 grasp-dataset generation. Researchers can generate grasps, characterize their
 contact properties and quality under uncertainty in object pose and friction,
 and use the resulting data for numerical analysis, optimization, and learning.
-
-```{container} project-links
-[GitHub](https://github.com/coenwerem/graspit-py)
-[Paper](https://arxiv.org/abs/2611.29011)
-[Dataset](https://huggingface.co/datasets/cenwerem/graspit-py-household)
-[Installation](INSTALL.md)
-```
 
 ## Supported Hands
 
@@ -58,8 +101,7 @@ and use the resulting data for numerical analysis, optimization, and learning.
 After [building the Docker image](INSTALL.md#docker-installation), run the
 following example from any directory. It closes the bundled Barrett Hand on
 a 50 mm cube and computes native GraspIt! Ferrari–Canny quality and object-frame
-contacts. The virtual display supports native initialization without an
-interactive GraspIt! window.
+contacts. Xvfb supplies the display required by native GraspIt! initialization.
 
 ```bash
 docker run --rm graspit-py \
@@ -108,35 +150,6 @@ The [source repository](https://github.com/coenwerem/graspit-py) contains the
 code and examples. The [companion paper on arXiv](https://arxiv.org/abs/2611.29011)
 describes the interface and its evaluation. See [Citation and References](references.md)
 for the paper citation and software metadata.
-
-## Inspect Grasps Interactively
-
-The [grasp viewer](visualization.md) opens saved candidates in an interactive
-3-D scene, with hand geometry, contacts, coordinate frames, and quality samples.
-Candidate selection and sorting retain the association between each grasp and
-its native and recomputed scores. The output is one HTML file, which opens in
-a browser without a server or native GraspIt! installation.
-
-After the [L6 walkthrough](quickstart.md), write a viewer from its saved models
-and candidates:
-
-```bash
-python -m graspit_py.viewer output/candidates.json \
-  --robot output/hand/l6.xml --object output/object/cube.xml \
-  --out output/candidates.html
-```
-
-```{figure} figures/grasp-viewer-leap.gif
-:target: _images/grasp-viewer-leap.gif
-:width: 960px
-:align: center
-:alt: Animated LEAP grasp viewer showing camera rotation, zoom, contact-normal controls, candidate selection, and the corresponding quality labels.
-
-**LEAP Grasp Inspection.** Camera rotation and zoom reveal the saved contact geometry, while candidate selection updates the hand configuration and quality panels. The demonstration uses the public 24-candidate mustard-bottle example and the OFF meshes used for contact computation.
-```
-
-The [viewer guide](visualization.md) also covers NPZ/JSON archives, controls,
-frame conventions, and supported hand geometry.
 
 ## MuJoCo Model Export
 
@@ -219,6 +232,7 @@ for the arm scene and verification scope.
 :hidden:
 :maxdepth: 2
 
+visualization
 INSTALL
 quickstart
 theory
@@ -227,7 +241,6 @@ planning
 hands
 datasets
 api
-visualization
 references
 license
 ```

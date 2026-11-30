@@ -68,7 +68,7 @@ cmake -S "$GRASPIT_SOURCE_DIR" -B "$GRASPIT_BUILD_DIR" \
 cmake --build "$GRASPIT_BUILD_DIR" --target graspit --parallel 4
 ```
 
-`prepare_graspit.sh` creates a **new** destination, fetches the pinned revision from `https://github.com/graspit-simulator/graspit.git`, and applies the compatibility patch. It does not require a pre-existing clone. Choose an unused destination name if `../graspit-source` already exists. After compilation, `$GRASPIT_BUILD_DIR/libgraspit.so` is the library linked by the wrapper.
+`prepare_graspit.sh` creates a **new** destination, fetches the pinned revision from `https://github.com/graspit-simulator/graspit.git`, and applies the compatibility patch. Choose an unused destination name if `../graspit-source` already exists. After compilation, `$GRASPIT_BUILD_DIR/libgraspit.so` is the library linked by the wrapper.
 
 Build and install the wheel with the same Python interpreter:
 
@@ -97,7 +97,7 @@ Preserve the engine build directory: the extension's runtime library path points
 
 Successful installation makes `graspit_py` and the MuJoCo exporter available in that environment. The `mjcf` extra installs MuJoCo; the `urdf` extra supplies `trimesh` and `yourdfpy` for URDF object helpers. See the [API dependency table](api.md) for the operations requiring each dependency.
 
-## Numerical Analysis Without the Native Engine
+## Numerical Analysis in Python
 
 The numerical modules can be used directly from this source checkout with NumPy and SciPy:
 
@@ -117,7 +117,7 @@ The reference GraspIt! build uses Qt and SoQt during initialization. Xvfb provid
 xvfb-run -a .venv/bin/python -I your_program.py
 ```
 
-The program's own output appears in the terminal; Xvfb supplies the display without opening a desktop window. The Docker image uses `tini` as its entry point. A custom container can use `docker run --init` so `xvfb-run` receives its startup signal.
+Program output appears in the terminal, and Xvfb supplies the virtual display. The Docker image uses `tini` as its entry point. A custom container can use `docker run --init` so `xvfb-run` receives its startup signal.
 
 ## Troubleshooting
 

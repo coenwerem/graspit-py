@@ -199,7 +199,7 @@ table.samples td { font-size: 12px; }
     return node;
   }
   function fmt(x, digits) {
-    if (x === null || x === undefined) return 'not recorded';
+    if (x === null || x === undefined) return 'Unspecified';
     if (typeof x !== 'number') return String(x);
     if (x === 0) return '0';
     const precision = digits || 4;
@@ -207,8 +207,8 @@ table.samples td { font-size: 12px; }
     if (a < 1e-4 || a >= 1e6) return x.toExponential(precision - 1);
     return x.toPrecision(precision);
   }
-  const fixed = (x, d) => (x === null || x === undefined ? 'not recorded' : x.toFixed(d));
-  const vecText = (v, d) => (v ? '[' + v.map((x) => fixed(x, d)).join(', ') + ']' : 'not recorded');
+  const fixed = (x, d) => (x === null || x === undefined ? 'Unspecified' : x.toFixed(d));
+  const vecText = (v, d) => (v ? '[' + v.map((x) => fixed(x, d)).join(', ') + ']' : 'Unspecified');
   const exact = (x) => (x === null || x === undefined ? 'absent from the source record' : 'stored value ' + String(x));
   function decode(b64, Type) {
     const binary = atob(b64);
@@ -790,17 +790,17 @@ void main() {
   function renderQuality(c) {
     const box = document.getElementById('quality');
     box.replaceChildren();
-    const groups = [['native', 'Native GraspIt! Quality'], ['recomputed', 'Recomputed by graspit-py (Python GWS Analysis)'], ['ranking', 'Planner Ranking']];
+    const groups = [['native', 'Native GraspIt! Quality'], ['recomputed', 'Python Wrench-Quality Analysis'], ['ranking', 'Planner Ranking']];
     for (const [group, title] of groups) {
-      const items = FIELDS.filter((f) => f.group === group).map((f) => {
+      const items = FIELDS.filter((f) => f.group === group && c.scores[f.key] !== null && c.scores[f.key] !== undefined).map((f) => {
         let label = f.label;
         if (f.key === 'epsilon_cvar' && SOURCE.tail_mass !== null) label += `, tail mass ${SOURCE.tail_mass}`;
         return [label, fmt(c.scores[f.key]), f.meaning, exact(c.scores[f.key])];
       });
       if (group === 'ranking') items.push(['score_kind', c.score_kind, 'epsilon: ranked by the lower-tail mean of recomputed epsilon; task_wrench_capacity: ranked by the lower-tail mean of task wrench capacity.', null]);
-      box.append(el('section', { class: 'score-group ' + group }, el('h3', null, title), definitionList(items)));
+      if (items.length) box.append(el('section', { class: 'score-group ' + group }, el('h3', null, title), definitionList(items)));
     }
-    box.append(el('p', { class: 'note' }, 'Displayed values are rounded; hover over a value for the stored number. These are geometric quality labels under the source contact and friction model, not measured success rates.'));
+    box.append(el('p', { class: 'note' }, 'Quality scores characterize the saved contact geometry under the recorded contact and friction model. Hover over a rounded value to inspect its stored precision.'));
   }
   function sampleTable(matrix, caption) {
     const friction = SOURCE.friction_samples || [];
@@ -818,7 +818,7 @@ void main() {
     });
     const zeros = values.filter((v) => v === 0).length;
     return [el('table', { class: 'samples' }, el('caption', null, caption), el('thead', null, head), body),
-      zeros ? el('p', { class: 'note' }, `${zeros} of ${values.length} values are zero. The planner records zero for a failed closure, and recomputed epsilon is also zero for a closure without force closure.`) : null];
+      zeros ? el('p', { class: 'note' }, `${zeros} of ${values.length} values are zero. Failed closures receive zero quality; successful closures retain the computed wrench-quality value.`) : null].filter(node => node !== null);
   }
   function renderSamples(c) {
     const box = document.getElementById('samples');
@@ -826,10 +826,10 @@ void main() {
     if (c.epsilon_samples) {
       box.append(...sampleTable(c.epsilon_samples, 'Recomputed epsilon samples. Rows are closures: row 0 is nominal and later rows follow perturbed approaches. Columns are friction coefficients.'));
     } else {
-      box.append(el('p', { class: 'note' }, 'The source record contains no epsilon samples.'));
+      box.append(el('p', { class: 'note' }, 'Epsilon samples: unspecified.'));
     }
     if (c.task_samples) box.append(...sampleTable(c.task_samples, 'Recomputed task wrench capacity samples. Rows are closures: row 0 is nominal and later rows follow perturbed approaches. Columns are friction coefficients.'));
-    if (c.epsilon_samples || c.task_samples) box.append(el('p', { class: 'note' }, 'The sampled perturbation poses and their contact sets are not stored in the source records.'));
+    if (c.epsilon_samples || c.task_samples) box.append(el('p', { class: 'note' }, 'The scene shows the nominal grasp. These tables show quality values from nominal and perturbed closures.'));
   }
   function renderPose(c) {
     const box = document.getElementById('pose');
@@ -849,7 +849,7 @@ void main() {
     c.dofs_rad.forEach((q, k) => body.append(el('tr', null,
       el('td', null, names ? `${k}: ${names[k]}` : `DOF ${k}`), el('td', { class: 'num', title: String(q) }, q.toFixed(5)),
       el('td', { class: 'num' }, (q * 180 / Math.PI).toFixed(2)),
-      el('td', { class: 'num' }, c.preshape_rad ? c.preshape_rad[k].toFixed(5) : 'not recorded'),
+      el('td', { class: 'num' }, c.preshape_rad ? c.preshape_rad[k].toFixed(5) : 'Unspecified'),
       el('td', null, c.closing_mask ? (c.closing_mask[k] ? 'yes' : 'no') : 'all'))));
     table.append(body);
     box.append(table);
@@ -857,7 +857,7 @@ void main() {
   function renderContacts(c) {
     const box = document.getElementById('contacts');
     box.replaceChildren();
-    if (!c.contacts_mm.length) { box.append(el('p', { class: 'note' }, 'This record has no saved contacts.')); return; }
+    if (!c.contacts_mm.length) { box.append(el('p', { class: 'note' }, 'Saved contact count: 0.')); return; }
     const hasDistance = !!c.contact_hand_distance_mm;
     const head = el('tr', null, el('th', { class: 'num', scope: 'col' }, '#'), el('th', { scope: 'col' }, 'Position (mm)'), el('th', { scope: 'col' }, 'Inward normal'));
     if (hasDistance) head.append(el('th', { class: 'num', scope: 'col', title: 'Distance from the saved contact to the reconstructed hand triangles' }, 'To hand (mm)'));
@@ -874,18 +874,18 @@ void main() {
     const items = [];
     items.push(['Source', `${SOURCE.kind}${SOURCE.path ? ': ' + SOURCE.path : ''}`]);
     if (SOURCE.sha256) items.push(['Source SHA-256', SOURCE.sha256]);
-    if (SOURCE.hand_id || SOURCE.object_id) items.push(['Hand and object IDs', `${SOURCE.hand_id || 'not recorded'} / ${SOURCE.object_id || 'not recorded'}`]);
+    if (SOURCE.hand_id || SOURCE.object_id) items.push(['Hand and object IDs', `${SOURCE.hand_id || 'Unspecified'} / ${SOURCE.object_id || 'Unspecified'}`]);
     items.push(['Records shown', `${CANDIDATES.length} of ${SOURCE.record_count}`]);
     if (SOURCE.recorded_robot) items.push(['Recorded robot path', SOURCE.recorded_robot]);
     if (SOURCE.recorded_object) items.push(['Recorded object path', SOURCE.recorded_object]);
-    items.push(['Friction coefficients (sample columns)', SOURCE.friction_samples.length ? SOURCE.friction_samples.join(', ') : 'not recorded']);
-    if (SOURCE.mesh_scale) items.push(['Recorded mesh_scale', `${SOURCE.mesh_scale.join(', ')} (already applied; not reapplied)`]);
+    items.push(['Friction coefficients (sample columns)', SOURCE.friction_samples.length ? SOURCE.friction_samples.join(', ') : 'Unspecified']);
+    if (SOURCE.mesh_scale) items.push(['Recorded mesh_scale', `${SOURCE.mesh_scale.join(', ')} (applied to model coordinates)`]);
     if (DATA.hand) {
       const triangles = DATA.hand.meshes.reduce((s, m) => s + m.triangle_count, 0);
       items.push(['Hand geometry', DATA.hand.label]);
       items.push(['Robot XML', `${DATA.hand.robot_xml} (SHA-256 ${DATA.hand.sha256}); ${DATA.hand.meshes.length} bodies, ${triangles} triangles`]);
     } else {
-      items.push(['Hand geometry', 'not supplied']);
+      items.push(['Hand geometry', 'Palm frames; add a robot XML for hand surfaces']);
     }
     if (DATA.object) {
       items.push(['Object geometry', DATA.object.label]);
@@ -919,7 +919,7 @@ void main() {
       input.checked = available && show[key];
       input.disabled = !available;
       input.addEventListener('change', () => { show[key] = input.checked; requestRender(); });
-      box.append(el('label', { for: 'show-' + key, class: available ? null : 'disabled' }, input, available ? text : `${text} (not supplied)`));
+      box.append(el('label', { for: 'show-' + key, class: available ? null : 'disabled' }, input, available ? text : `${text} (requires input geometry)`));
     }
     document.getElementById('up-axis').addEventListener('change', (event) => { camera.up = event.target.value; fit(); });
     document.getElementById('fit').addEventListener('click', fit);
@@ -962,7 +962,7 @@ void main() {
   // ------------------------------------------------------------------ start
   document.getElementById('title').textContent = DATA.title;
   document.getElementById('subtitle').textContent = `${CANDIDATES.length} candidates; object-frame millimeters. ` +
-    (DATA.hand ? 'Hand links are reconstructed by pure-Python DH forward kinematics, not by a native GraspIt! replay.' : 'No hand geometry was supplied.');
+    'Inspect saved hand poses, contacts, and quality scores.';
   buildToggles();
   buildLegend();
   renderInputs();

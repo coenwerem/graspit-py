@@ -1,9 +1,9 @@
 # Static Grasp Datasets
 
 `graspit_py.dataset` exports contact-planner JSON to a compressed NumPy archive
-and a same-stem JSON metadata file. Exporting and loading require NumPy and the
-Python standard library. They do not import the native GraspIt! extension or
-SciPy. Each archive describes one hand and one object.
+and a same-stem JSON metadata file. Exporting and loading operate on saved
+records using NumPy and the Python standard library. Each archive describes
+one hand and one object.
 
 The exported arrays support geometric quality prediction, grasp ranking, and
 point-cloud-conditioned grasp-generation experiments. Each sample associates an
@@ -15,7 +15,7 @@ The [household-object workflow](https://github.com/coenwerem/graspit-py/tree/mai
 prepares metric YCB meshes, generates new closures, samples object-surface points,
 and writes the archives. Its PyTorch example reads those archives into training
 batches on the CPU. The native GraspIt! engine is needed for generation; consumers
-can read the NPZ arrays directly with NumPy without installing the simulator.
+can read the NPZ arrays directly with NumPy.
 
 ## Public Hugging Face Collection
 
@@ -27,8 +27,7 @@ rows of object geometry metadata and paths to shared surface clouds. Both use
 an `examples` split. Define object-disjoint training and evaluation partitions
 for learning studies.
 
-Install `datasets` to load the Parquet tables without a GraspIt! runtime or a
-Hugging Face login:
+Install `datasets` to load the public Parquet tables directly:
 
 ```python
 from datasets import load_dataset
@@ -100,7 +99,7 @@ respect to gravity. These geometric labels describe the modeled closure.
 ````
 
 Download the {download}`LEAP mustard-bottle example <examples/learning/leap-mustard-example.zip>`
-to try dataset loading without a simulator. Extract the NPZ and JSON sidecar
+to try dataset loading with NumPy. Extract the NPZ and JSON sidecar
 into one directory. The archive contains 24 configurations, their contact and
 quality arrays, and 2,048 object-surface points. Its attribution file identifies
 the source geometry and dataset license.
@@ -152,19 +151,19 @@ python -m graspit_py.dataset \
 ```
 
 The output is `mug.npz` and `mug.json`. Repeating the command with the same
-output path replaces those files. The exporter does not run a planner or load
-the models. Use an output stem or directory distinct from the input JSON; the
-CLI rejects paths that would replace its source with the metadata sidecar.
+output path replaces those files. The exporter reads the saved candidate JSON
+and serializes its fields. Use an output stem or directory distinct from the
+input JSON; the CLI rejects paths that would replace its source with the
+metadata sidecar.
 `--model-file LABEL=PATH` hashes only the files explicitly listed;
 list included robot models, meshes, and other dependencies whose provenance you
-need. An XML hash alone does not cover its referenced assets.
+need. Hash XML files and their referenced assets to cover the complete model.
 
 `--dof-names` must match the candidate's independent GraspIt! DOF order exactly.
 A degree of freedom (DOF) is an independently specified hand coordinate. A
 source hand can have additional joints coupled to these coordinates. The names
-are caller-supplied labels in the source order; they are not sorted or inferred
-from a URDF. Verify the order before assigning anatomical names. Every record
-must have the same DOF count.
+are caller-supplied labels in the source order. Verify the order before assigning
+anatomical names. Every record must have the same DOF count.
 
 For exported hands, the household generator retains the adjacent hand
 manifest's joint map in `metadata.source.hand_joint_map`. A source joint angle
@@ -174,16 +173,16 @@ offset in radians. The map preserves these values from model export.
 
 `--mesh-scale` accepts one positive factor or three positive factors in XYZ
 order. It records the scale already applied to the source model. The exporter
-does not apply this scale to candidate coordinates again. A scalar is stored as
+preserves the candidate coordinates at their existing scale. A scalar is stored as
 three equal factors. Model units and scale must agree with the generated source
 records.
 
 Optionally supply `--object-pointcloud-m points.npy`. The file must be a finite
 numeric `(P,3)` array of object-frame points in meters and must load with
-`allow_pickle=False`. The exporter preserves caller-supplied points without
-sampling, centering, scaling, or inventing a camera observation. Without this
-argument, the archive has no point-cloud field. Record the point-cloud
-generation or sensor procedure with the source payload when it matters.
+`allow_pickle=False`. The exporter preserves the caller-supplied object-frame
+points. Supplying this argument adds the optional point-cloud field. Record
+the point-cloud generation or sensor procedure with the source payload when
+it matters.
 
 The equivalent Python interface is:
 
@@ -220,8 +219,7 @@ The native Barrett model uses breakaway DOFs. Its four independent values are
 actuator coordinates; the finger joint configuration also depends on contacts
 formed during closure. Reload the native hand model and replay the stored
 preshape, palm pose, closing-coordinate mask, and autograsp settings to
-reconstruct a grasp. Assigning the closed DOF values alone does not restore the
-complete articulation. The saved contacts and quality labels describe the
+reconstruct a grasp. The saved contacts and quality labels describe the
 generated closure. LEAP coordinates specify its independently actuated joints.
 
 ## Coordinates and Precision
@@ -230,23 +228,21 @@ The source `T_object_hand_mm` maps hand-base coordinates into the object frame.
 The exported `T_object_hand_m` has the same rotation and homogeneous last row;
 only its translation is divided by 1000. For column-vector coordinates,
 `p_object_m = R_object_hand @ p_hand_m + t_object_hand_m`.
-The hand base is the frame used by the source model, which need not be a
-particular wrist or palm landmark.
+The source model defines the hand-base frame.
 
 Source contact positions are already in the object frame. Their coordinates
-are divided by 1000 without applying the hand transform. Contact normals point
+are divided by 1000 in their existing object frame. Contact normals point
 into the object, are expressed in the object frame, and remain unchanged.
 Normals and approach directions must be unit vectors within the validation
-tolerance; they are not silently normalized. DOF and preshape values remain in
+tolerance and retain their accepted source values. DOF and preshape values remain in
 radians. The source roll angle remains in degrees under its explicit
 `roll_deg` name.
 
 All real-valued arrays use `float64`. Python/JSON floating-point values are
-retained at that precision, without decimal rounding or a conversion to
-`float32`. The meter conversion uses floating-point division by exactly 1000;
-it does not change rotations, angles, normals, or quality labels. Integer
-offsets and shapes use `int64`, presence masks use Boolean arrays, and text
-uses NumPy Unicode arrays. No array uses object dtype or pickle.
+retained at that precision. The meter conversion uses floating-point division
+by exactly 1000; rotations, angles, normals, and quality labels retain their
+source values. Integer offsets and shapes use `int64`, presence masks use
+Boolean arrays, and text uses NumPy Unicode arrays.
 
 ## Schema 1.0
 
@@ -303,11 +299,10 @@ after perturbing the standoff pose and approach direction according to the
 source planner configuration. Failed closures contribute zero quality in the
 planner. Columns follow `planner.friction_samples`. If that source configuration
 is missing, `friction_samples` is empty and the column coefficients are unknown.
-Sample shapes remain explicit. The original records do not contain the actual
-sampled perturbation transforms or sampled contact sets, so those quantities
-cannot be reconstructed from this archive.
+Sample shapes remain explicit. Geometry fields describe the nominal pose and
+contacts; uncertainty arrays contain quality values for the sampled closures.
 
-The exporter copies scores without recomputing or relabeling them. Native
+The exporter preserves source quality labels. Native
 epsilon uses the native GraspIt! convention. The other epsilon labels come from
 the Python GWS analysis in the source planner. The current planner uses eight
 friction-cone edges per contact, a unit total normal-force budget, and torques
@@ -319,8 +314,7 @@ means the source planner ranked by `epsilon_cvar`. With task samples,
 `score_kind="task_wrench_capacity"` means it ranked by the lower-tail mean of
 task wrench capacity. `nominal_task` uses the nominal row's middle friction
 column and `expected_task` is the sample mean. These are geometric ranking
-quantities under the source contact/friction model; they are not measured
-success probabilities, force measurements, or execution outcomes.
+quantities under the source contact and friction model.
 
 ## Metadata and Validation
 
@@ -346,9 +340,9 @@ writing. Rotation orthonormality and determinant checks use absolute tolerance
 `1e-6`; unit-vector checks use `1e-5`. The loader always uses
 `np.load(..., allow_pickle=False)` and rejects unknown versions, field/shape/
 dtype mismatches, nonfinite data or metadata, inconsistent offsets, and invalid
-presence masks. Validation checks structure and geometry. It does not establish
-that a model file matches a physical hand, that the caller's IDs are correct,
-or that copied summary labels agree numerically with their samples.
+presence masks. Validation checks structure and geometry. Verify physical model
+identity, source IDs, and summary scores against their underlying records when
+preparing experiments.
 
 ## Load for NumPy or PyTorch
 
@@ -376,8 +370,8 @@ if a["task_present"][i]:
 # pose_tensor = torch.from_numpy(np.ascontiguousarray(a["T_object_hand_m"]))
 ```
 
-PyTorch is not an exporter dependency. The arrays above retain float64; choose
-and document any later dtype conversion or normalization in the learning
-pipeline. Define the observation source, target representation, split strategy,
+PyTorch is an optional consumer of the exported arrays. The arrays above retain
+float64; choose and document any later dtype conversion or normalization in the
+learning pipeline. Define the observation source, target representation, split strategy,
 and controller contract separately if these static configurations become
 training targets.

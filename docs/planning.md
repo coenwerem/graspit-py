@@ -45,8 +45,8 @@ xvfb-run -a .venv/bin/python -I -m graspit_py.planning \
 This configuration selects nominal scoring at the supplied friction
 coefficient. Omitting those planner overrides uses eight perturbed poses,
 nine friction nodes, and tail mass 0.2. `--robot`, `--object`, and `--out`
-are required; `--config` and integer `--top-k` are optional. Without
-`--top-k`, the CLI writes all admitted candidates. A positive value
+are required; `--config` and integer `--top-k` are optional. Omitting
+`--top-k` writes all admitted candidates. A positive value
 retains up to that many of the highest-ranked records; zero retains none.
 Use a nonnegative value for `--top-k`. This command assumes the native
 environment described in [Installation](INSTALL.md); `-I` selects the
@@ -54,9 +54,8 @@ installed package instead of an unbuilt source copy.
 
 The CLI constructs `HandFrame` and `PlannerConfig` directly from the
 optional `hand` and `planner` JSON objects. Unknown nested fields raise
-`TypeError`. Type annotations do not validate values, and the dataclasses
-do not enforce all ranges. The tables give meaningful input requirements;
-they identify additional runtime checks where present.
+`TypeError`. Callers supply values within the domains listed below;
+additional runtime checks are identified per field.
 
 ## Set the Hand Frame
 
@@ -92,7 +91,7 @@ grasp center to $c$ along $d$; the palm origin is at $c-sd-Rg$.
 
 ## Specify Candidate Commands
 
-Without explicit approaches, the planner samples Fibonacci-sphere
+Omitting explicit approaches selects Fibonacci-sphere
 travel directions and equally spaced rolls. Every approach is combined
 with each preshape and closing set. Preshapes use exported DOF order;
 coordinates outside the selected closing set remain at preshape during
@@ -101,7 +100,7 @@ subspace; see {ref}`Ciocarlie and Allen <ref-ciocarlie-allen>`.
 
 | `planner` Field | Default | Type | Valid Input and Meaning |
 |---|---|---|---|
-| `n_directions` | `48` | Integer | Positive direction count; used without `approaches`. |
+| `n_directions` | `48` | Integer | Positive direction count; used when `approaches` is omitted. |
 | `n_rolls` | `4` | Integer | Positive roll count; rolls are equally spaced over 360 degrees. |
 | `approaches` | `null` | Array `(A,4)` | Rows `[dx, dy, dz, roll_deg]`, object frame, nonzero direction. Replaces generated directions/rolls; empty array gives no candidates. |
 | `preshapes` | `null` | Array `(S,D)`, rad | Starting joint vectors of exported DOF length $D$, within model limits. Null or empty uses `open_dofs`, which defaults to zeros. |
@@ -194,8 +193,9 @@ DOF count, $N$ the nominal contact count, $P=\text{n\_pose\_samples}+1$,
 and $F$ the friction-grid length. Sample arrays have pose rows and
 friction columns: the first row is nominal, and columns retain supplied
 order. The nominal scalar uses column `F//2`, the upper middle column
-for an even-length grid. It need not correspond to the mean friction
-coefficient. Admission does not require a positive score.
+for an even-length grid. The supplied column order determines this
+coefficient. Zero-quality closures remain eligible after passing the
+geometric feasibility filters.
 
 | Candidate JSON Field | Shape or Type | Meaning and Units |
 |---|---|---|
@@ -212,7 +212,7 @@ coefficient. Admission does not require a positive score.
 | `preshape` | `(D,)`, rad | Starting command coordinates. |
 | `closing` | List of integers or null | Zero-based closing indices; null means all DOFs. |
 | `epsilon_cvar` | Float | Epsilon lower-tail mean, populated also in task mode. |
-| `task_samples` | `(P,F)` or null | Task-load multipliers; null without task loading. |
+| `task_samples` | `(P,F)` or null | Task-load multipliers; null in epsilon mode. |
 | `nominal_task` | Float or null | `task_samples[0,F//2]`, or null. |
 | `expected_task` | Float or null | Arithmetic mean of task entries, or null. |
 
@@ -230,7 +230,8 @@ The top-level JSON contains these fields:
 Rejection keys are `approach_blocked_or_missed`,
 `closure_start_collides`, `grasp_compute_failed`, `too_few_contacts`,
 `contact_outside_region`, `below_support`, and `in_keepout`.
-Perturbed failures affect scoring arrays, not these counts.
+These counts describe nominal feasibility filtering. Perturbed closure
+failures contribute zeros to their scoring rows.
 `native_epsilon` and Python epsilon use distinct normalizations.
 See [MuJoCo Model Export](export.md) for converting palm and joint
 targets back to the source model.
@@ -238,7 +239,7 @@ targets back to the source model.
 The following abbreviated record comes from the
 [L6 reference workflow](https://github.com/coenwerem/graspit-py/tree/main/examples/l6_workflow).
 Values are rounded for display. Its scores belong to that workflow's
-model and sampling settings, not to the nominal configuration above.
+model and sampling settings.
 
 ```json
 {

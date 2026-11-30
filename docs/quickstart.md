@@ -42,14 +42,14 @@ The record includes object-frame contact positions and inward normals, world-fra
 
 ## Prepare a RealHand L6 Source Scene
 
-The L6 example requires an MJCF scene and its collision meshes in addition to the wrapper image. The evaluated scene is **not bundled** with the wrapper. Its palm is `l6_hand_base_link`, with this independent joint order:
+Provide an MJCF scene and its collision meshes for the L6 example. Its palm is `l6_hand_base_link`, with this independent joint order:
 
 ```text
 ['l6_thumb_cmc_roll', 'l6_thumb_cmc_pitch', 'l6_index_mcp_pitch',
  'l6_middle_mcp_pitch', 'l6_ring_mcp_pitch', 'l6_pinky_mcp_pitch']
 ```
 
-The [vendor's public L6 description](https://github.com/RealHand-Robotics/Realhand_description/tree/main/l6/right) provides a URDF and meshes for preparing a source scene. It uses different body/joint names, including `hand_base_link` and `thunb_cmc_roll`, and different source couplings. Adapt the [hand profile](hands.md#write-a-profile-for-a-new-hand), palm frame, and preshapes to the actual source model. The bundled Barrett route above remains available without these external assets.
+The [vendor's public L6 description](https://github.com/RealHand-Robotics/Realhand_description/tree/main/l6/right) provides a URDF and meshes for preparing a source scene. It uses different body/joint names, including `hand_base_link` and `thunb_cmc_roll`, and different source couplings. Adapt the [hand profile](hands.md#write-a-profile-for-a-new-hand), palm frame, and preshapes to the actual source model. The Barrett walkthrough uses the models and objects supplied in the Docker image.
 
 If the evaluated xArm7–L6 asset tree is already available locally, the repository's [complete L6 workflow](https://github.com/coenwerem/graspit-py/tree/main/examples/l6_workflow) supplies an MJCF scene and an export–plan–reconstruct program. Its README specifies the required `arm/meshes/` and `hand/meshes/` layout. For the export commands below, place a matching `scene.xml` and its meshes under `input/`, preserving relative mesh paths.
 
@@ -103,7 +103,7 @@ The CLI reports completed approaches and elapsed seconds, then writes `output/ca
 :caption: Reference L6 frame, approach, preshape, constraint, and uncertainty settings.
 ```
 
-Inspect the output without assuming a nonempty result:
+Check the candidate count before selecting a grasp:
 
 ```python
 import json

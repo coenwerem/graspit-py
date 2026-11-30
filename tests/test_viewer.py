@@ -313,7 +313,6 @@ def test_viewer_geometry_matches_mujoco_vertices(exported_gripper, gripper_mjcf)
     v = viewer()
     model, hand_export = gripper_mjcf, exported_gripper
     hand = v.load_hand_model(hand_export.robot_xml)
-    assert "exported" in hand.geometry_label.lower() and "collision" in hand.geometry_label.lower()
     data = mujoco.MjData(model)
     dofs = np.array([0.9, 0.4, 1.1, -0.3])
     for chain in hand_export.chains:
@@ -389,7 +388,6 @@ def test_archive_mesh_scale_is_recorded_but_not_reapplied(tmp_path):
     off, _ = v.read_off(tmp_path / "object" / "cube.off")
     np.testing.assert_array_equal(_decode(scenes[1]["object"]["positions_f32"], "<f4").reshape(-1, 3),
                                   off.astype(np.float32))
-    assert any("not reapplied" in note for note in scenes[1]["notes"])
 
 
 # --------------------------------------------- selection and association
@@ -629,6 +627,7 @@ const document = {createElement: tag => new Element(tag), getElementById: () => 
             for child in node["children"]:
                 yield from elements(child)
 
+    assert all(isinstance(child, dict) for child in result["children"])
     tables = [node for node in elements(result) if node["tag"] == "table"]
     assert len(tables) == 1
     caption = next(node for node in elements(tables[0]) if node["tag"] == "caption")
@@ -696,7 +695,6 @@ def test_public_leap_example_archive(tmp_path):
     v = viewer()
     scene = v.build_scene(v.load_records(tmp_path / "ycb_mustard_bottle.npz"))
     assert scene["hand"] is None and scene["object"] is None
-    assert any("hand geometry" in note.lower() and "not supplied" in note.lower() for note in scene["notes"])
     points = _decode(scene["object_points"]["positions_f32"], "<f4").reshape(-1, 3)
     np.testing.assert_allclose(points, arrays["object_pointcloud_m"] * 1000, rtol=1e-6, atol=1e-4)
     assert len(scene["candidates"]) == len(arrays["grasp_ids"]) == 24
@@ -734,3 +732,46 @@ def test_example_script_selects_rows_by_native_epsilon(tmp_path):
     data = _embedded(out.read_text(encoding="utf-8"))
     assert [c["row"] for c in data["candidates"]] == np.argsort(-native, kind="stable")[:3].tolist()
     assert [c["scores"]["native_epsilon"] for c in data["candidates"]] == sorted(native, reverse=True)[:3]
+
+
+@pytest.mark.parametrize('present, expected_labels, expected_groups, expected_values', [
+    ({'native_epsilon': 0.0, 'epsilon_cvar': 0.0, 'score': -0.2},
+     ['Native GraspIt! epsilon', 'Recomputed epsilon, lower-tail mean, tail mass 0.5',
+      'Planner ranking score', 'score_kind'], 3, ['0', '0', '-0.2000', 'epsilon']),
+    ({'score': 0.0}, ['Planner ranking score', 'score_kind'], 1, ['0', 'epsilon']),
+])
+def test_quality_panel_shows_available_labels_and_retains_zero(tmp_path, present, expected_labels,
+                                                              expected_groups, expected_values):
+    scene = viewer().build_scene(viewer().load_planner_records(planner_payload()), rows=[0])
+    candidate = scene['candidates'][0]
+    candidate['scores'] = dict.fromkeys(candidate['scores'])
+    candidate['scores'].update(present)
+    result = _run_viewer_js(tmp_path, [
+        ('  function el(', '  // ---------------------------------------------------------------- vectors'),
+        ('  function definitionList(', '  function sampleTable('),
+    ], '''
+class Element {
+  constructor(tag) { this.tag = tag; this.children = []; this.style = {}; }
+  append(...children) { this.children.push(...children); }
+  replaceChildren(...children) { this.children = children; }
+  setAttribute(key, value) { this[key] = value; }
+}
+const box = new Element('div');
+const document = {createElement: tag => new Element(tag), getElementById: () => box};
+const SOURCE = {tail_mass: 0.5};
+''' + f"const FIELDS = {json.dumps(scene['score_fields'])};\n"
+    + f"const candidate = {json.dumps(candidate)};\n",
+    'renderQuality(candidate); console.log(JSON.stringify(box));')
+
+    def elements(node):
+        if isinstance(node, dict):
+            yield node
+            for child in node['children']:
+                yield from elements(child)
+
+    nodes = list(elements(result))
+    labels = [''.join(node['children']) for node in nodes if node['tag'] == 'dt']
+    values = [node['children'][0]['children'][0] for node in nodes if node['tag'] == 'dd']
+    assert labels == expected_labels
+    assert values == expected_values
+    assert sum(node['tag'] == 'section' for node in nodes) == expected_groups

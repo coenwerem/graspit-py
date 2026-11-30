@@ -7,18 +7,17 @@ contact, and quality operations used by the contact planner.
 
 Importing a Python module and executing a native operation have
 different requirements. The source checkout supports the following
-uses without building the native extension:
+uses with the dependencies listed below:
 
 | Use | Requirements and Execution Boundary |
 |---|---|
-| Import and run numerical utilities | NumPy and SciPy; `risk`, `kinematics`, and `grasp.quality` do not require GraspIt!. |
-| Import `utils` | No native extension; URDF conversion execution additionally requires `yourdfpy` and `trimesh`, provided by the `urdf` extra. |
-| Import planning classes or display CLI help | No native extension; native closure and planning execution require GraspIt!. |
-| View saved grasp records | NumPy and the Python standard library; `viewer` writes offline HTML without native GraspIt!. |
-| Export a compiled MuJoCo model | The `mjcf` extra, which supplies `mujoco>=3.1`; export alone does not require GraspIt!. |
+| Import and run numerical utilities | NumPy and SciPy for `risk`, `kinematics`, and `grasp.quality`. |
+| Import `utils` | Pure-Python import; URDF conversion execution additionally requires `yourdfpy` and `trimesh`, provided by the `urdf` extra. |
+| Import planning classes or display CLI help | Pure-Python import; native closure and planning execution require GraspIt!. |
+| View saved grasp records | NumPy and the Python standard library for standalone HTML generation. |
+| Export a compiled MuJoCo model | The `mjcf` extra, which supplies `mujoco>=3.1`. |
 | Check an export against native geometry | MuJoCo and the native GraspIt! installation. |
 
-This source-import boundary does not change the package build:
 `pip install` builds the native extension. See [Installation](INSTALL.md)
 for the native setup. GraspIt! has one main world per process; use a
 process per independent native scene. The documented Docker examples
@@ -64,9 +63,8 @@ homogeneous transform. Joint coordinates are in radians.
 For static native closure, `stop_at_contact=True` ends all movement at
 the first detected contact. With `False`, movable DOFs continue after
 another DOF stops, until their desired values, limits, or contacts
-prevent further motion. Collision checking remains active. The native
-dynamic branch sets desired joint values or velocities and does not
-use this static first-contact termination rule.
+prevent further motion. Collision checking remains active. Dynamic closure
+sets desired joint values or velocities through the native dynamics control path.
 
 ### Contacts and Quality
 
@@ -80,9 +78,9 @@ After placing and closing the hand, construct
 | Read native wrench-space metrics | `grasp.epsilon_quality()`, `grasp.volume_quality()` |
 | Check grasp validity | `grasp.is_non_penetrating()`: validity under GraspIt!'s grasp criteria. |
 
-Use `world.no_collision()` for world interpenetration. It does not test
-force closure. The native quality values depend on the hand/object
-model and its wrench-space settings.
+Use `world.no_collision()` to check world interpenetration and wrench-space
+analysis to assess force closure. The native quality values depend on the
+hand/object model and its wrench-space settings.
 
 ### Geometry
 
@@ -129,7 +127,7 @@ coordinates, contacts, and sampled scores. In memory, the pose and
 coordinate attributes are `T_object_hand` and `dofs`; `to_dict()` writes
 them as `T_object_hand_mm` and `dofs_rad`. Contacts serialize as
 `position_mm` and `normal`. Feasible candidates are sorted by descending
-score: epsilon lower-tail quality without a task, and task lower-tail
+score: epsilon lower-tail quality in epsilon mode, and task lower-tail
 quality in task mode. The [planning guide](planning.md) defines the
 settings and returned arrays.
 
@@ -147,14 +145,13 @@ Install the `mjcf` extra or `mujoco>=3.1`, then import from
 Both export functions accept `mesh_collision="convex_hull"` to export
 each mesh geom's compiled MuJoCo collision hull. The default,
 `mesh_collision="source"`, exports the source mesh triangles. Exporting
-requires no native GraspIt! execution. The
+runs through the MuJoCo Python runtime. The
 [export guide](export.md) documents the files, manifest, geometric
 comparison, and reconstruction into the source scene.
 
 ## Numerical Utilities
 
-These modules can be imported from the source checkout without a native
-GraspIt! build when NumPy and SciPy are available.
+NumPy and SciPy provide the runtime for these modules in a source checkout.
 
 - `graspit_py.risk.lower_tail_mean(values, alpha=..., weights=...)`
   averages the smallest `alpha` probability mass of a quality
@@ -170,10 +167,9 @@ GraspIt! build when NumPy and SciPy are available.
 
 With SciPy, `min_weight_force_closure()` returns the LP optimum and a
 Boolean that requires a positive margin above tolerance and
-wrench-matrix rank six. A positive margin in a lower-dimensional wrench
-subspace is retained with a false force-closure predicate. Without
-SciPy, the epsilon and min-weight entry points return a
-minimum-singular-value proxy and its threshold indicator. Use SciPy
+wrench-matrix rank six. The margin is retained for lower-dimensional wrench subspaces,
+while the force-closure predicate requires rank six. The NumPy fallback
+returns a minimum-singular-value proxy and its threshold indicator. Use SciPy
 for hull and LP force-closure analysis.
 
 The grasp matrix stores force components first and normalized torque
@@ -185,7 +181,7 @@ contact wrench generators and required task wrenches.
 This example places six synthetic contacts at the face centers of a
 cube with 25 mm half-width and computes force closure and epsilon with NumPy
 and SciPy. Run it from a source checkout using the numerical environment
-described in [Installation](INSTALL.md). It needs no native simulator.
+described in [Installation](INSTALL.md).
 
 ```{literalinclude} examples/numerical_quality.py
 :language: python
@@ -213,16 +209,17 @@ derives the wrench normalization and the two closure criteria.
 dof_names, ...)` writes a versioned NPZ archive and JSON metadata from planner
 records. `load_dataset(path)` validates their coordinate, unit, shape, and
 presence-mask contracts and returns numerical arrays with their metadata.
-These functions require NumPy and do not initialize the native simulator.
-The [dataset guide](datasets.md) defines all fields and provides a downloadable
+These functions use NumPy and the Python standard library. The
+[dataset guide](datasets.md) defines all fields and provides a downloadable
 example and training-batch loading.
 
 ## Grasp Viewer
 
-`graspit_py.viewer` reads planner JSON and schema 1.0 NPZ/JSON archives. Optional
-GraspIt! robot and object XML files supply OFF triangle meshes. The resulting
-HTML file contains an interactive WebGL2 scene and candidate, contact, and
-quality tables; it requires no server or network connection.
+`graspit_py.viewer` reads planner JSON and schema 1.0 NPZ archives with JSON
+metadata sidecars. Optional GraspIt! robot and object XML files supply OFF
+triangle meshes. The resulting HTML file contains an interactive WebGL2 scene
+and candidate, contact, and
+quality tables that open directly in a browser.
 
 | Function | Result |
 |---|---|

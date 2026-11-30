@@ -96,8 +96,7 @@ in [XRoboToolkit's hand example](https://github.com/RealHand-Robotics/XRoboToolk
 with the equal-angle planning couplings stated above; its retained
 asset notices include Apache-2.0 and BSD-3-Clause. The
 [validation record](validation/hand-support.json) identifies exact
-source files by SHA-256. Users retain the source asset licenses when
-obtaining models; this wrapper does not redistribute those meshes.
+source files by SHA-256. Obtain model assets from the source repositories and retain their license notices.
 
 ## Use the Native Barrett Model
 
@@ -163,15 +162,13 @@ execution model.
 ## Write a Profile for a New Hand
 
 A profile is an input to the example preparation and validation helpers.
-It describes the source model; it does not configure the native engine
-or declare independent-coordinate order. The exporter discovers that
+It describes the source model. The exporter discovers the independent-coordinate
 order and writes it to `dof_joints` in the manifest.
 
 This minimal schema example assumes a palm named `palm`, an independent
 hinge `finger_base`, and a serial driven hinge `finger_tip`. Both hinge
 ranges are illustratively `[0, 1]` rad, with
 $q_{\mathrm{finger\_tip}}=1.0q_{\mathrm{finger\_base}}+0.0$ rad.
-It is not a profile for an evaluated hand.
 
 ```json
 {
@@ -200,7 +197,7 @@ them. `mimic_joints` can install a missing URDF mimic and rejects a
 conflicting relation. Its `driver` must name an independent rotational
 joint; affine mimic chaining is unsupported. Ratios are dimensionless
 and offsets are in radians. `couplings` validates the exported
-multiplier and offset; it does not install a source equality by itself.
+multiplier and offset. Use `mimic_joints` to install the source relation.
 
 `preshape_joints` contains independent joint names held at their current
 caller-set values during autograsp. The empty list here allows the

@@ -7,8 +7,8 @@
 Run ``python -m graspit_py.viewer --help`` for the command. The viewer reads
 planner JSON or a schema 1.0 NPZ/JSON archive, a GraspIt! robot XML and an
 object XML with OFF meshes. It places hand links with the pure-Python DH
-kinematics in :mod:`graspit_python_wrapper.kinematics`; it does not import the
-native extension or run a closure. Scene coordinates are object-frame
+kinematics in :mod:`graspit_python_wrapper.kinematics`. NumPy and the Python
+standard library provide the complete viewer runtime. Scene coordinates are object-frame
 millimeters. See ``docs/visualization.md`` for the inputs and display.
 """
 from __future__ import annotations
@@ -248,10 +248,6 @@ def load_hand_model(robot_xml) -> HandModel:
             manifest_dofs = list(manifest["dof_joints"])
         except (ValueError, KeyError, TypeError):
             manifest_dofs = None
-        if manifest_dofs is not None:
-            label += (" The adjacent manifest identifies a hand exported from MuJoCo collision geoms by "
-                      "graspit_py.convert; it does not record the source or convex_hull mesh mode. "
-                      "MuJoCo visual meshes are not shown.")
     return HandModel(robot_xml, _sha256(robot_xml), tuple(chains), len(dofs), tuple(meshes),
                      manifest_dofs, label)
 
@@ -636,8 +632,7 @@ def build_scene(records: GraspRecords, *, hand: Optional[HandModel] = None,
             warnings.append(f"The supplied robot XML name {hand.robot_xml.name!r} differs from the recorded "
                             f"robot path {records.recorded_robot!r}.")
     else:
-        notes.append("Hand geometry was not supplied; the palm (hand-base) frame is drawn at each "
-                     "T_object_hand without a hand surface.")
+        notes.append("Palm (hand-base) frames follow each saved T_object_hand. Supply a robot XML to display hand surfaces.")
     if object_model is not None:
         _compare_hash("object", object_model.sha256, records, checks, warnings)
         _compare_hash("object_mesh", object_model.mesh.sha256, records, checks, warnings)
@@ -645,18 +640,16 @@ def build_scene(records: GraspRecords, *, hand: Optional[HandModel] = None,
             warnings.append(f"The supplied object XML name {object_model.object_xml.name!r} differs from the "
                             f"recorded object path {records.recorded_object!r}.")
     elif records.object_points_mm is None:
-        notes.append("Object geometry was not supplied.")
+        notes.append("Supply an object XML or archive surface points to display the object surface.")
     if records.mesh_scale is not None:
-        notes.append(f"The archive records mesh_scale {records.mesh_scale}, which was already applied to the "
-                     "model files; the viewer has not reapplied it.")
+        notes.append(f"The archive mesh_scale {records.mesh_scale} is already applied to the model coordinates.")
     meshes = ([] if hand is None else list(hand.meshes)) + ([] if object_model is None else [object_model.mesh])
     ignored = sorted({tag for mesh in meshes for tag in mesh.ignored_tags})
     if ignored:
-        notes.append(f"Body XML elements not interpreted by the viewer: {', '.join(ignored)}.")
+        notes.append(f"Additional body XML metadata: {', '.join(ignored)}. Geometry display uses the OFF surfaces.")
     notes.append("Contacts are the saved nominal contacts in the object frame. Normals point into the object; "
                  "each arrow ends at its contact.")
-    notes.append("Execution-error closures are represented only by their quality samples; the source records "
-                 "do not contain the sampled hand poses or contact sets, so the viewer does not draw them.")
+    notes.append("The scene displays nominal hand geometry and contacts. Quality tables describe nominal and perturbed closures.")
     candidates = []
     for row in selected:
         record = records.records[row]
@@ -683,8 +676,7 @@ def build_scene(records: GraspRecords, *, hand: Optional[HandModel] = None,
                                     "and DOF order match the records.")
         candidates.append(entry)
     if hand is not None and candidates:
-        checks.append("Contact-to-hand distances use the reconstructed link triangles; they are a consistency "
-                      "check of the inputs, not a GraspIt! contact computation.")
+        checks.append("Contact-to-hand distances compare saved contacts with the reconstructed link triangles.")
     fields = [{"key": key, "label": label, "group": group, "meaning": SCORE_MEANINGS[key]}
               for key, label, group in SCORE_FIELDS]
     source_name = records.source_path.name if records.source_path is not None else "planner payload"

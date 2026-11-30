@@ -31,14 +31,14 @@ _FRAMES = {
 }
 _SCORES = ("native_epsilon", "nominal_epsilon", "expected_epsilon", "epsilon_cvar", "score")
 SCORE_MEANINGS = {
-    "native_epsilon": "Unmodified native GraspIt! epsilon at nominal closure; native conventions apply.",
-    "nominal_epsilon": "Recomputed GWS epsilon at nominal closure, middle friction column.",
+    "native_epsilon": "Ferrari–Canny epsilon computed by GraspIt! at nominal closure using its material and normalization conventions.",
+    "nominal_epsilon": "Ferrari–Canny epsilon recomputed from nominal contacts at the middle friction column.",
     "expected_epsilon": "Arithmetic mean of all recomputed epsilon samples.",
     "epsilon_cvar": "Lower-tail mean of recomputed epsilon samples at planner.tail_mass.",
     "score": "Planner ranking score: epsilon_cvar or lower-tail task wrench capacity, as score_kind states.",
-    "nominal_task": "Task wrench capacity at nominal closure, middle friction column, when present.",
-    "expected_task": "Arithmetic mean of task wrench capacity samples, when present.",
-    "task_samples": "Recomputed task wrench capacity under the source task loads; capacity is not a success label.",
+    "nominal_task": "Task wrench capacity from nominal contacts at the middle friction column.",
+    "expected_task": "Arithmetic mean of task wrench capacity samples.",
+    "task_samples": "Task wrench capacity under the source task loads, contact geometry, and friction coefficients.",
     "epsilon_samples": "Recomputed GWS epsilon; row 0 nominal, subsequent rows execution-error closures; columns source friction_samples.",
 }
 

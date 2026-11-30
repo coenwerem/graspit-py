@@ -26,7 +26,7 @@ palm frame until transformed by the object-relative palm pose.
 | $\varepsilon$ | Ferrari–Canny radius | `epsilon_samples`, `nominal_epsilon`, `epsilon_cvar` |
 | $p_k,f_k,\ell_k$ | Task application point, balancing-force direction, and normalized load ray | Rows of `planner.task_forces_mm`; task scorer input |
 | $c_0,c_1$ | Constant and linear coefficient of a joint equality | MuJoCo equality coefficients; distinct from center of mass $c$ |
-| $f_i$ | Physical contact force, with normal and tangential components | Underlying contact model; `contacts` stores geometry, not forces |
+| $f_i$ | Physical contact force, with normal and tangential components | Underlying contact model; `contacts` stores positions and normals |
 | $Q$ | Common supported task-load multiplier | `task_samples`, `nominal_task`; task-mode `score` is its lower-tail mean |
 | $Z,\beta$ | Quality reward and adverse-tail probability mass | Flattened quality samples; `planner.tail_mass`, called `alpha` by `lower_tail_mean` |
 
@@ -168,10 +168,10 @@ $$
 This is a contact-derived radius. Epsilon comparisons depend on this
 moment normalization, the friction coefficient, and the force budget;
 see {ref}`Roa and Suárez <ref-roa-suarez>`. `compute_gws_epsilon(G)`
-returns `(epsilon, is_force_closure)`. Its numerical hull checks can
-return zero epsilon with a true Boolean at a boundary, so that Boolean
-is not an exact strict-interior certificate. `native_epsilon` is the
-separate simulator metric with its own normalization.
+returns `(epsilon, is_force_closure)`. The Boolean follows numerical hull
+tolerances and can return true together with zero epsilon at a boundary. A
+strict-interior certificate requires positive epsilon. `native_epsilon` uses
+the simulator normalization.
 
 The min-weight API tests for an equilibrium combination with uniformly
 positive primitive weights. For $G$ with $M$ columns, it solves

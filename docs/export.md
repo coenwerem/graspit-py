@@ -81,10 +81,8 @@ the source joint name, driving DOF index, affine multiplier and offset,
 and source joint range in radians. `links` maps comma-separated chain
 and link indices to source body names; it has no palm entry.
 
-The following schema example represents a synthetic serial finger with
-one independent coordinate and two hinges. The identity coupling and
-ranges illustrate the fields; they are not parameters of an evaluated
-hand.
+The following manifest describes a synthetic serial finger with one
+independent coordinate and two hinges.
 
 ```json
 {
@@ -154,7 +152,7 @@ coefficient $c_0$, multiplier $a$, and reference angles $q_f^0,q_d^0$,
 the absolute reconstruction offset is $q_f^0+c_0-aq_d^0$. The manifest
 stores that offset. `preshape_joints` assigns zero autograsp velocity to
 named independent coordinates, preserving their caller-set values
-during closure. It does not choose their preshape values.
+during closure. Set their preshape values before planning.
 
 For rigid objects, `export_body` expresses the named body and its
 descendants in that body's frame at the reference configuration.
