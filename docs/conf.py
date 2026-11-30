@@ -25,7 +25,7 @@ pygments_style = "friendly"
 pygments_dark_style = "monokai"
 html_show_sourcelink = False
 html_static_path = ["_static"]
-html_favicon = "_static/favicon.svg"
+html_favicon = "_static/graspit-docs.svg"
 html_css_files = ["hand-gallery.css"]
 
 html_context = {

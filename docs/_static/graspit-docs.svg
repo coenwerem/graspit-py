@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>graspit-py Documentation</title>
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="#1d3557"/>
+  <circle cx="33" cy="30" r="10.5" fill="#70dfb5"/>
+  <g fill="none" stroke="#f1faee" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 37V25c0-5 3-8 8-8h2c3 0 5 2 5 5"/>
+    <path d="M23 17v-3c0-3 2-4 5-4h2c4 0 6 3 6 6v2"/>
+    <path d="M41 17h2c5 0 8 4 8 9v3c0 3-2 5-5 5h-2"/>
+    <path d="M14 37c0 9 6 15 15 15h5c6 0 10-3 13-8M22 42l6-5"/>
+  </g>
+</svg>
