@@ -71,11 +71,11 @@ Dex5-1, Dex2/5, Inspire DFX, and BrainCo V2 in left and right variants).
 
 | RealHand L6 | LEAP Hand | PSYONIC Ability Hand |
 | :---: | :---: | :---: |
-| <img src="docs/figures/l6-insertion.png" alt="RealHand L6 fingers closed on the blue insertion key" height="200"> | <img src="docs/figures/leap-hold.png" alt="LEAP Hand holding a blue cube" height="200"> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/ability-grasp-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/ability-grasp.png"><img src="docs/figures/ability-grasp.png" alt="PSYONIC Ability Hand grasping a 60 mm sphere in the interactive viewer with contact normals and coordinate frames" height="200"></picture> |
-| Planned key grasp | Simulated cube hold | Planned sphere grasp (9 contacts, ε = 0.492) |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/l6-insertion-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/l6-insertion.png"><img src="docs/figures/l6-insertion.png" alt="RealHand L6 grasping the insertion key in the interactive viewer with contact normals and coordinate frames" height="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/leap-cube-grasp-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/leap-cube-grasp.png"><img src="docs/figures/leap-cube-grasp.png" alt="LEAP Hand grasping a 50 mm cube in the interactive viewer with contact normals and coordinate frames" height="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/ability-grasp-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/ability-grasp.png"><img src="docs/figures/ability-grasp.png" alt="PSYONIC Ability Hand grasping a 60 mm sphere in the interactive viewer with contact normals and coordinate frames" height="200"></picture> |
+| Planned key grasp (6 contacts, ε = 0.056) | Planned cube grasp (4 contacts, ε = 0.071) | Planned sphere grasp (9 contacts, ε = 0.492) |
 
-The L6 and Ability images show planned GraspIt! closures; the LEAP image
-shows a final MuJoCo lift-and-hold configuration.
+All three panels show planned GraspIt! closures rendered in the interactive
+viewer with contact normals and palm and object frames.
 
 | Barrett Hand | Shadow Hand | Inspire Hand |
 | :---: | :---: | :---: |

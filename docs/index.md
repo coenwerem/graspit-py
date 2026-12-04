@@ -106,14 +106,28 @@ and use the resulting data for numerical analysis, optimization, and learning.
 
 ````{container} hand-gallery hand-gallery-overview
 ```{figure} figures/l6-insertion.png
-:alt: RealHand L6 at the planned grasp on a blue insertion key.
+:alt: RealHand L6 grasping the insertion key in the interactive viewer with contact normals and coordinate frames.
+:figclass: only-light
 
-**RealHand L6.** Planned key grasp.
+**RealHand L6.** Planned key grasp (6 contacts; $\varepsilon_{\mathrm{GI}}=0.056$).
 ```
-```{figure} figures/leap-hold.png
-:alt: Four-finger LEAP Hand retaining a blue cube.
+```{figure} figures/l6-insertion-dark.png
+:alt: RealHand L6 grasping the insertion key in the interactive viewer with contact normals and coordinate frames.
+:figclass: only-dark
 
-**LEAP Hand.** Simulated cube hold.
+**RealHand L6.** Planned key grasp (6 contacts; $\varepsilon_{\mathrm{GI}}=0.056$).
+```
+```{figure} figures/leap-cube-grasp.png
+:alt: LEAP Hand grasping a 50 mm cube in the interactive viewer with contact normals and coordinate frames.
+:figclass: only-light
+
+**LEAP Hand.** Planned cube grasp (4 contacts; $\varepsilon_{\mathrm{GI}}=0.071$).
+```
+```{figure} figures/leap-cube-grasp-dark.png
+:alt: LEAP Hand grasping a 50 mm cube in the interactive viewer with contact normals and coordinate frames.
+:figclass: only-dark
+
+**LEAP Hand.** Planned cube grasp (4 contacts; $\varepsilon_{\mathrm{GI}}=0.071$).
 ```
 ```{figure} figures/ability-grasp.png
 :alt: PSYONIC Ability Hand grasping a 60 mm sphere in the interactive viewer with contact normals and coordinate frames.

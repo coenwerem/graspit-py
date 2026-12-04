@@ -267,14 +267,28 @@ and sample arrays listed above.
 
 ````{container} hand-gallery
 ```{figure} figures/l6-insertion.png
-:alt: Planned RealHand L6 closure on the key used for bimanual insertion.
+:alt: Planned RealHand L6 closure on the key used for bimanual insertion in the interactive viewer.
+:figclass: only-light
 
-**RealHand L6.** Planned key grasp.
+**RealHand L6.** Planned key grasp (6 contacts; $\varepsilon_{\mathrm{GI}}=0.056$).
 ```
-```{figure} figures/leap-hold.png
-:alt: Recorded MuJoCo configuration of the LEAP Hand holding a cube.
+```{figure} figures/l6-insertion-dark.png
+:alt: Planned RealHand L6 closure on the key used for bimanual insertion in the interactive viewer.
+:figclass: only-dark
 
-**LEAP Hand.** Simulated cube hold.
+**RealHand L6.** Planned key grasp (6 contacts; $\varepsilon_{\mathrm{GI}}=0.056$).
+```
+```{figure} figures/leap-cube-grasp.png
+:alt: Planned LEAP Hand closure on a 50 mm cube in the interactive viewer.
+:figclass: only-light
+
+**LEAP Hand.** Planned cube grasp (4 contacts; $\varepsilon_{\mathrm{GI}}=0.071$).
+```
+```{figure} figures/leap-cube-grasp-dark.png
+:alt: Planned LEAP Hand closure on a 50 mm cube in the interactive viewer.
+:figclass: only-dark
+
+**LEAP Hand.** Planned cube grasp (4 contacts; $\varepsilon_{\mathrm{GI}}=0.071$).
 ```
 ```{figure} figures/ability-grasp.png
 :alt: PSYONIC Ability Hand grasping a 60 mm sphere in the interactive viewer with contact normals and coordinate frames.
@@ -290,6 +304,5 @@ and sample arrays listed above.
 ```
 ````
 
-The L6 and Ability panels show planned closures in GraspIt!; the LEAP panel
-shows a final state of a recorded lift-and-hold simulation in MuJoCo,
-initialized from a GraspIt! plan.
+All three panels show planned closures in GraspIt! rendered in the interactive
+viewer with contact normals and palm and object frames.
