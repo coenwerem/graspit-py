@@ -13,12 +13,12 @@ A Python interface to [GraspIt!](https://graspit-simulator.github.io/) for grasp
 
 - [Demos](#demos)
 - [Overview](#overview)
+- [Supported Hands and Grasp Examples](#supported-hands-and-grasp-examples)
 - [Installation](#installation)
 - [First Grasp](#first-grasp)
 - [Grasp Planning](#grasp-planning)
 - [Interactive Grasp Viewer](#interactive-grasp-viewer)
 - [Household Objects and Learning Data](#household-objects-and-learning-data)
-- [Supported Hands and Grasp Examples](#supported-hands-and-grasp-examples)
 - [MuJoCo Model Export](#mujoco-model-export)
 - [Citation and References](#citation-and-references)
 - [License](#license)
@@ -28,31 +28,17 @@ A Python interface to [GraspIt!](https://graspit-simulator.github.io/) for grasp
 
 ## Demos
 
-<p align="center">
-  <a href="#interactive-grasp-viewer"><img src="docs/figures/grasp-viewer-leap.gif" alt="LEAP mustard-bottle grasp inspection with camera controls, contact normals, and candidate selection" width="960"></a>
-</p>
+Click any demo to enlarge.
 
-LEAP Hand · Mustard Bottle. Orbit, zoom, inspect contacts, and compare saved candidates.
+| LEAP Hand · Mustard Bottle | Shadow Hand · [Stanford Bunny](https://graphics.stanford.edu/data/3Dscanrep/) |
+| :---: | :---: |
+| <a href="docs/figures/grasp-viewer-leap.gif"><img src="docs/figures/grasp-viewer-leap.gif" alt="LEAP mustard-bottle grasp inspection with camera controls, contact normals, and candidate selection" width="460"></a> | <a href="docs/figures/grasp-viewer-shadow-bunny.gif"><img src="docs/figures/grasp-viewer-shadow-bunny.gif" alt="Shadow Hand grasping the Stanford Bunny, with contact normals, coordinate frames, and native grasp-quality labels" width="460"></a> |
+| Orbit, zoom, inspect contacts, and compare saved candidates | 11 contacts across five fingertips; native Ferrari–Canny ε = 0.197 |
+| **Unitree Dex3-1 · Cylinder (50 mm × 100 mm)** | **Unitree Dex5-1 · Sphere (60 mm)** |
+| <a href="docs/figures/grasp-viewer-unitree-dex3-1.gif"><img src="docs/figures/grasp-viewer-unitree-dex3-1.gif" alt="Unitree Dex3-1 three-finger hand grasping a cylinder, with camera orbit, translucent object toggle, and candidate selection" width="460"></a> | <a href="docs/figures/grasp-viewer-unitree-dex5-1.gif"><img src="docs/figures/grasp-viewer-unitree-dex5-1.gif" alt="Unitree Dex5-1 five-finger hand grasping a sphere, with camera orbit, translucent object toggle, and candidate selection" width="460"></a> |
+| 11 contacts; native Ferrari–Canny ε = 0.273 | 11 contacts; native Ferrari–Canny ε = 0.519 |
 
-<p align="center">
-  <a href="#interactive-grasp-viewer"><img src="docs/figures/grasp-viewer-shadow-bunny.gif" alt="Shadow Hand grasping the Stanford Bunny, with contact normals, coordinate frames, and native grasp-quality labels" width="960"></a>
-</p>
-
-Shadow Hand · [Stanford Bunny](https://graphics.stanford.edu/data/3Dscanrep/). The displayed grasp has 11 contacts across all five fingertips and native GraspIt! Ferrari–Canny quality 0.197.
-
-<p align="center">
-  <a href="#interactive-grasp-viewer"><img src="docs/figures/grasp-viewer-unitree-dex3-1.gif" alt="Unitree Dex3-1 three-finger hand grasping a cylinder, with camera orbit, translucent object toggle, and candidate selection" width="960"></a>
-</p>
-
-Unitree Dex3-1 · Cylinder (50 mm × 100 mm). The displayed grasp has 11 contacts and native GraspIt! Ferrari–Canny quality 0.273.
-
-<p align="center">
-  <a href="#interactive-grasp-viewer"><img src="docs/figures/grasp-viewer-unitree-dex5-1.gif" alt="Unitree Dex5-1 five-finger hand grasping a sphere, with camera orbit, translucent object toggle, and candidate selection" width="960"></a>
-</p>
-
-Unitree Dex5-1 · Sphere (60 mm). The displayed grasp has 11 contacts and native GraspIt! Ferrari–Canny quality 0.519.
-
-[Viewer Usage and Controls](#interactive-grasp-viewer)
+[Viewer Usage and Controls](#interactive-grasp-viewer) · [Interactive Docs Demos](https://clintonenwerem.com/graspit-py/visualization.html)
 
 ## Overview
 
@@ -61,6 +47,45 @@ as a Python library for multifingered grasp synthesis, contact analysis, and
 grasp-dataset generation. Researchers can generate grasps, characterize their
 contact properties and quality under uncertainty in object pose and friction,
 and use the resulting data for numerical analysis, optimization, and learning.
+
+## Supported Hands and Grasp Examples
+
+The [hand-model guide](https://clintonenwerem.com/graspit-py/hands.html) documents
+native Barrett support and MuJoCo export profiles for RealHand L6, LEAP,
+PSYONIC Ability, Shadow, Inspire, and Unitree-oriented hands (Dex3-1,
+Dex5-1, Dex2/5, Inspire DFX, and BrainCo V2 in left and right variants).
+
+| Hand | Interface & DOFs | Example / Grasp Record |
+| --- | --- | --- |
+| **Barrett Hand** | Native GraspIt! XML (4 DOFs, 9 links) | [barrett_quickstart.py](docs/examples/barrett_quickstart.py) · [barrett-grasp.json](docs/examples/barrett-grasp.json) |
+| **RealHand L6** | MuJoCo export (6 DOFs, 11 hinges) | [examples/l6_workflow](examples/l6_workflow/README.md) · [realhand-l6-cube.json](docs/examples/realhand-l6-cube.json) |
+| **LEAP Hand** | MuJoCo export (16 DOFs, 16 hinges) | [examples/household_objects](examples/household_objects/README.md) · [leap.json](examples/household_objects/leap.json) |
+| **PSYONIC Ability Hand** | MuJoCo export (6 DOFs, 10 hinges) | [simulated hold gallery](https://clintonenwerem.com/graspit-py/planning.html#generated-grasps) · [export guide](https://clintonenwerem.com/graspit-py/export.html) |
+| **Shadow Hand (right)** | MuJoCo export (18 DOFs, 22 hinges) | [shadow_right.json](examples/hand_profiles/shadow_right.json) · [shadow-grasp.json](docs/examples/shadow-grasp.json) |
+| **Inspire Hand (right)** | MuJoCo export (6 DOFs, 12 hinges) | [inspire_right.json](examples/hand_profiles/inspire_right.json) · [inspire-grasp.json](docs/examples/inspire-grasp.json) |
+| **Unitree Dex3-1 (L/R)** | MuJoCo export (7 DOFs, 7 hinges) | [examples/unitree_hands](examples/unitree_hands/README.md) · [left](docs/examples/unitree-dex3-1-left-grasp.json) / [right](docs/examples/unitree-dex3-1-right-grasp.json) |
+| **Unitree Dex5-1 (L/R)** | MuJoCo export (20 DOFs, 20 hinges) | [examples/unitree_hands](examples/unitree_hands/README.md) · [unitree-dex5-1-right-grasp.json](docs/examples/unitree-dex5-1-right-grasp.json) |
+| **Unitree Dex2/5 (L/R)** | MuJoCo export (10 DOFs, 10 hinges) | [examples/unitree_hands](examples/unitree_hands/README.md) · [unitree-dex2-5-right-grasp.json](docs/examples/unitree-dex2-5-right-grasp.json) |
+| **Unitree Inspire DFX (L/R)** | MuJoCo export (6 DOFs, 12 hinges) | [examples/unitree_hands](examples/unitree_hands/README.md) · [unitree-inspire-dfx-right-grasp.json](docs/examples/unitree-inspire-dfx-right-grasp.json) |
+| **Unitree BrainCo V2 (L/R)** | MuJoCo export (6 DOFs, 11 hinges) | [examples/unitree_hands](examples/unitree_hands/README.md) · [unitree-brainco-v2-right-grasp.json](docs/examples/unitree-brainco-v2-right-grasp.json) |
+
+| RealHand L6 | LEAP Hand | PSYONIC Ability Hand |
+| :---: | :---: | :---: |
+| <img src="docs/figures/l6-insertion.png" alt="RealHand L6 fingers closed on the blue insertion key" height="200"> | <img src="docs/figures/leap-hold.png" alt="LEAP Hand holding a blue cube" height="200"> | <img src="docs/figures/ability-hold.png" alt="PSYONIC Ability Hand holding a blue sphere" height="200"> |
+| Planned key grasp | Simulated cube hold | Simulated sphere hold |
+
+The L6 image shows a planned GraspIt! closure; the LEAP and Ability images
+show final MuJoCo lift-and-hold configurations.
+
+| Barrett Hand | Shadow Hand | Inspire Hand |
+| :---: | :---: | :---: |
+| <img src="docs/figures/barrett-grasp.png" alt="Native Barrett cube grasp with finger labels, contact markers, and palm and object frames" height="250"> | <img src="docs/figures/shadow-grasp.png" alt="Shadow visual meshes at the closed sphere-grasp configuration, with finger labels and palm and object frames" height="250"> | <img src="docs/figures/inspire-grasp.png" alt="Exported Inspire sphere grasp with finger labels, contact markers, and palm and object frames" height="250"> |
+| 6 contacts, Ferrari–Canny ε = 0.146 | 11 contacts, Ferrari–Canny ε = 0.423 | 7 contacts, Ferrari–Canny ε = 0.539 |
+
+Higher ε indicates greater worst-direction wrench resistance under the modeled
+force budget. Comparisons require common object, friction, torque-scaling, and
+force-budget conventions. The Shadow image uses visual meshes at the closed
+joint configuration; its contacts and quality were computed with collision geometry.
 
 ## Installation
 
@@ -204,33 +229,6 @@ extension is needed for synthesis. A [PyTorch DataLoader example](examples/house
 shows tensor batching. Keep training and evaluation object identities disjoint
 when measuring generalization to unseen objects. Object meshes remain
 user-supplied, and the downloadable example includes source attribution.
-
-## Supported Hands and Grasp Examples
-
-The [hand-model guide](https://clintonenwerem.com/graspit-py/hands.html) documents
-native Barrett support and MuJoCo export profiles for RealHand L6, LEAP,
-PSYONIC Ability, Shadow, Inspire, and Unitree-oriented hands (Dex3-1,
-Dex5-1, Dex2/5, Inspire DFX, and BrainCo V2 in left and right variants).
-It includes pinned model sources, kinematic profiles, grasp records, and
-an [end-to-end Unitree workflow](examples/unitree_hands/README.md).
-
-| RealHand L6 | LEAP Hand | PSYONIC Ability Hand |
-| :---: | :---: | :---: |
-| <img src="docs/figures/l6-insertion.png" alt="RealHand L6 fingers closed on the blue insertion key" height="200"> | <img src="docs/figures/leap-hold.png" alt="LEAP Hand holding a blue cube" height="200"> | <img src="docs/figures/ability-hold.png" alt="PSYONIC Ability Hand holding a blue sphere" height="200"> |
-| Planned key grasp | Simulated cube hold | Simulated sphere hold |
-
-The L6 image shows a planned GraspIt! closure; the LEAP and Ability images
-show final MuJoCo lift-and-hold configurations.
-
-| Barrett Hand | Shadow Hand | Inspire Hand |
-| :---: | :---: | :---: |
-| <img src="docs/figures/barrett-grasp.png" alt="Native Barrett cube grasp with finger labels, contact markers, and palm and object frames" height="250"> | <img src="docs/figures/shadow-grasp.png" alt="Shadow visual meshes at the closed sphere-grasp configuration, with finger labels and palm and object frames" height="250"> | <img src="docs/figures/inspire-grasp.png" alt="Exported Inspire sphere grasp with finger labels, contact markers, and palm and object frames" height="250"> |
-| 6 contacts, Ferrari–Canny ε = 0.146 | 11 contacts, Ferrari–Canny ε = 0.423 | 7 contacts, Ferrari–Canny ε = 0.539 |
-
-Higher ε indicates greater worst-direction wrench resistance under the modeled
-force budget. Comparisons require common object, friction, torque-scaling, and
-force-budget conventions. The Shadow image uses visual meshes at the closed
-joint configuration; its contacts and quality were computed with collision geometry.
 
 ## MuJoCo Model Export
 
