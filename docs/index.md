@@ -115,28 +115,59 @@ and use the resulting data for numerical analysis, optimization, and learning.
 
 **LEAP Hand.** Simulated cube hold.
 ```
-```{figure} figures/ability-hold.png
-:alt: PSYONIC Ability Hand holding a blue sphere.
+```{figure} figures/ability-grasp.png
+:alt: PSYONIC Ability Hand grasping a 60 mm sphere in the interactive viewer with contact normals and coordinate frames.
+:figclass: only-light
 
-**PSYONIC Ability Hand.** Simulated sphere hold.
+**PSYONIC Ability Hand.** Planned sphere grasp (9 contacts; $\varepsilon_{\mathrm{GI}}=0.492$).
 ```
-```{figure} figures/barrett-grasp-preview.png
-:target: hands.html#grasps-on-native-and-exported-hands
-:alt: Native Barrett hand closed around a cube with six verified contacts.
+```{figure} figures/ability-grasp-dark.png
+:alt: PSYONIC Ability Hand grasping a 60 mm sphere in the interactive viewer with contact normals and coordinate frames.
+:figclass: only-dark
 
-**Barrett Hand.** Cube grasp.
+**PSYONIC Ability Hand.** Planned sphere grasp (9 contacts; $\varepsilon_{\mathrm{GI}}=0.492$).
 ```
-```{figure} figures/shadow-grasp-preview.png
+```{figure} figures/barrett-grasp.png
+:alt: Native Barrett cube grasp in the interactive viewer with contact normals and palm and object frames.
+:figclass: only-light
 :target: hands.html#grasps-on-native-and-exported-hands
-:alt: Shadow Hand visual meshes at the closed sphere-grasp configuration.
 
-**Shadow Hand.** Planned sphere grasp.
+**Barrett Hand.** Cube grasp (6 contacts; $\varepsilon_{\mathrm{GI}}=0.146$).
 ```
-```{figure} figures/inspire-grasp-preview.png
+```{figure} figures/barrett-grasp-dark.png
+:alt: Native Barrett cube grasp in the interactive viewer with contact normals and palm and object frames.
+:figclass: only-dark
 :target: hands.html#grasps-on-native-and-exported-hands
-:alt: Exported Inspire hand grasping a sphere with all five fingers.
 
-**Inspire Hand.** Planned sphere grasp.
+**Barrett Hand.** Cube grasp (6 contacts; $\varepsilon_{\mathrm{GI}}=0.146$).
+```
+```{figure} figures/shadow-grasp.png
+:alt: Shadow visual meshes at the closed sphere-grasp configuration in the interactive viewer, with palm and object frames.
+:figclass: only-light
+:target: hands.html#grasps-on-native-and-exported-hands
+
+**Shadow Hand.** Planned sphere grasp (11 contacts; $\varepsilon_{\mathrm{GI}}=0.423$).
+```
+```{figure} figures/shadow-grasp-dark.png
+:alt: Shadow visual meshes at the closed sphere-grasp configuration in the interactive viewer, with palm and object frames.
+:figclass: only-dark
+:target: hands.html#grasps-on-native-and-exported-hands
+
+**Shadow Hand.** Planned sphere grasp (11 contacts; $\varepsilon_{\mathrm{GI}}=0.423$).
+```
+```{figure} figures/inspire-grasp.png
+:alt: Exported Inspire sphere grasp in the interactive viewer with contact normals and palm and object frames.
+:figclass: only-light
+:target: hands.html#grasps-on-native-and-exported-hands
+
+**Inspire Hand.** Planned sphere grasp (7 contacts; $\varepsilon_{\mathrm{GI}}=0.539$).
+```
+```{figure} figures/inspire-grasp-dark.png
+:alt: Exported Inspire sphere grasp in the interactive viewer with contact normals and palm and object frames.
+:figclass: only-dark
+:target: hands.html#grasps-on-native-and-exported-hands
+
+**Inspire Hand.** Planned sphere grasp (7 contacts; $\varepsilon_{\mathrm{GI}}=0.539$).
 ```
 ````
 
@@ -218,6 +249,21 @@ of the planned configuration in the MuJoCo source scene.
 **MuJoCo Source Scene.** Arm, hand, object, and fixture geometry for key insertion.
 ```
 
+```{figure} figures/workflow-ur10e-shadow.png
+:alt: GraspIt!-to-MuJoCo workflow for Shadow Hand on a 60 mm sphere reconstructed on UR10e–Shadow in MuJoCo.
+:figclass: only-light
+:target: _images/workflow-ur10e-shadow.png
+
+**GraspIt!-to-MuJoCo Workflow (`UR10e–Shadow`).** Hand/object export, Python planning and contact-wrench analysis, and static MuJoCo reconstruction with projected GraspIt! contacts.
+```
+```{figure} figures/workflow-ur10e-shadow-dark.png
+:alt: GraspIt!-to-MuJoCo workflow for Shadow Hand on a 60 mm sphere reconstructed on UR10e–Shadow in MuJoCo.
+:figclass: only-dark
+:target: _images/workflow-ur10e-shadow-dark.png
+
+**GraspIt!-to-MuJoCo Workflow (`UR10e–Shadow`).** Hand/object export, Python planning and contact-wrench analysis, and static MuJoCo reconstruction with projected GraspIt! contacts.
+```
+
 [Model Export](export.md) gives the Python entry point, joint-map equations,
 geometry conventions, and link-by-link correspondence measurements.
 
@@ -238,24 +284,63 @@ $\varepsilon_{\mathrm{GI}}$.
 
 ````{container} hand-gallery hand-gallery-overview
 ```{figure} figures/household/leap_ycb_mustard_bottle.png
+:alt: LEAP Hand closed around the YCB mustard bottle in the interactive viewer, with contact normals and frames.
+:figclass: only-light
 :target: datasets.html#household-object-examples
-:alt: LEAP Hand closed around the YCB mustard bottle, with green contact markers.
+
+**Mustard Bottle.** 27 contacts; $\varepsilon_{\mathrm{GI}}=0.321$.
+```
+```{figure} figures/household/leap_ycb_mustard_bottle-dark.png
+:alt: LEAP Hand closed around the YCB mustard bottle in the interactive viewer, with contact normals and frames.
+:figclass: only-dark
+:target: datasets.html#household-object-examples
 
 **Mustard Bottle.** 27 contacts; $\varepsilon_{\mathrm{GI}}=0.321$.
 ```
 ```{figure} figures/household/leap_ycb_banana.png
+:alt: LEAP Hand closed around the curved YCB banana mesh in the interactive viewer.
+:figclass: only-light
 :target: datasets.html#household-object-examples
-:alt: LEAP fingers closed around the curved YCB banana mesh.
+
+**Banana.** 9 contacts; $\varepsilon_{\mathrm{GI}}=0.118$.
+```
+```{figure} figures/household/leap_ycb_banana-dark.png
+:alt: LEAP Hand closed around the curved YCB banana mesh in the interactive viewer.
+:figclass: only-dark
+:target: datasets.html#household-object-examples
 
 **Banana.** 9 contacts; $\varepsilon_{\mathrm{GI}}=0.118$.
 ```
 ```{figure} figures/household/leap_ycb_tomato_soup_can.png
+:alt: LEAP Hand grasping the YCB tomato soup can mesh in the interactive viewer.
+:figclass: only-light
 :target: datasets.html#household-object-examples
-:alt: LEAP Hand grasping the YCB tomato soup can mesh.
+
+**Tomato Soup Can.** 5 contacts; $\varepsilon_{\mathrm{GI}}=0.350$.
+```
+```{figure} figures/household/leap_ycb_tomato_soup_can-dark.png
+:alt: LEAP Hand grasping the YCB tomato soup can mesh in the interactive viewer.
+:figclass: only-dark
+:target: datasets.html#household-object-examples
 
 **Tomato Soup Can.** 5 contacts; $\varepsilon_{\mathrm{GI}}=0.350$.
 ```
 ````
+
+```{figure} figures/workflow-xarm7-leap.png
+:alt: GraspIt! LEAP mustard-bottle grasp reconstructed on the mounted xArm7–LEAP model in MuJoCo.
+:figclass: only-light
+:target: _images/workflow-xarm7-leap.png
+
+**GraspIt!-to-MuJoCo Workflow (`xArm7–LEAP`).** Static MuJoCo reconstruction of the saved mustard-bottle grasp (`27` contacts, $\varepsilon_{\mathrm{GI}}=0.321$) with projected contact rings.
+```
+```{figure} figures/workflow-xarm7-leap-dark.png
+:alt: GraspIt! LEAP mustard-bottle grasp reconstructed on the mounted xArm7–LEAP model in MuJoCo.
+:figclass: only-dark
+:target: _images/workflow-xarm7-leap-dark.png
+
+**GraspIt!-to-MuJoCo Workflow (`xArm7–LEAP`).** Static MuJoCo reconstruction of the saved mustard-bottle grasp (`27` contacts, $\varepsilon_{\mathrm{GI}}=0.321$) with projected contact rings.
+```
 
 Each NPZ/JSON archive associates named hand coordinates and object-relative
 poses with contacts, 2,048 object-surface points, and individual pose/friction
@@ -268,7 +353,7 @@ The [dataset guide](datasets.md) includes a downloadable LEAP mustard-bottle
 example and NumPy/PyTorch loading instructions. Reading the arrays requires
 NumPy and the Python standard library; new closures require native GraspIt!.
 The illustrated grasps were closed again from their saved commands before
-rendering. Their wrist poses satisfy ZArm–LEAP joint-limit and collision checks,
+rendering. The mustard-bottle configuration also maps cleanly onto the mounted `xArm7–LEAP` model in MuJoCo, and saved wrist poses pass arm joint-limit and collision checks,
 and the object-up direction is preserved. See [Arm-Feasible Wrist Poses](datasets.md#arm-feasible-wrist-poses)
 for the arm scene and verification scope.
 

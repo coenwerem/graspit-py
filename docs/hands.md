@@ -43,20 +43,44 @@ collision geometry. Select an image to view it at full size.
 
 ````{container} hand-gallery hand-detail-gallery
 ```{figure} figures/barrett-grasp.png
-:alt: Barrett grasp on a cube with finger labels, palm and object frames, and contact markers.
+:alt: Barrett grasp on a cube in the interactive viewer with palm and object frames and contact normals.
+:figclass: only-light
 :target: _images/barrett-grasp.png
 
 Native Barrett cube grasp.
 ```
+```{figure} figures/barrett-grasp-dark.png
+:alt: Barrett grasp on a cube in the interactive viewer with palm and object frames and contact normals.
+:figclass: only-dark
+:target: _images/barrett-grasp-dark.png
+
+Native Barrett cube grasp.
+```
 ```{figure} figures/shadow-grasp.png
-:alt: Shadow visual meshes closed around a sphere, with finger labels and palm and object frames.
+:alt: Shadow visual meshes closed around a sphere in the interactive viewer with palm and object frames.
+:figclass: only-light
 :target: _images/shadow-grasp.png
 
 Shadow sphere grasp, shown with visual meshes.
 ```
+```{figure} figures/shadow-grasp-dark.png
+:alt: Shadow visual meshes closed around a sphere in the interactive viewer with palm and object frames.
+:figclass: only-dark
+:target: _images/shadow-grasp-dark.png
+
+Shadow sphere grasp, shown with visual meshes.
+```
 ```{figure} figures/inspire-grasp.png
-:alt: Exported Inspire grasp on a sphere with finger labels, coordinate frames, and contact markers.
+:alt: Exported Inspire grasp on a sphere in the interactive viewer with coordinate frames and contact normals.
+:figclass: only-light
 :target: _images/inspire-grasp.png
+
+Exported Inspire sphere grasp.
+```
+```{figure} figures/inspire-grasp-dark.png
+:alt: Exported Inspire grasp on a sphere in the interactive viewer with coordinate frames and contact normals.
+:figclass: only-dark
+:target: _images/inspire-grasp-dark.png
 
 Exported Inspire sphere grasp.
 ```
@@ -282,37 +306,85 @@ fresh processes.
 ````{container} hand-gallery hand-detail-gallery
 ```{figure} figures/unitree-dex3-1-left-grasp.png
 :alt: Unitree Dex3-1 left hand visual meshes grasping a 50 mm cube with contact markers and palm and object frames.
+:figclass: only-light
 :target: _images/unitree-dex3-1-left-grasp.png
+
+Unitree Dex3-1 left on a 50 mm cube (visual STL meshes, 8 contacts, native Ferrari–Canny ε = 0.360, recomputed nominal ε = 0.206).
+```
+```{figure} figures/unitree-dex3-1-left-grasp-dark.png
+:alt: Unitree Dex3-1 left hand visual meshes grasping a 50 mm cube with contact markers and palm and object frames.
+:figclass: only-dark
+:target: _images/unitree-dex3-1-left-grasp-dark.png
 
 Unitree Dex3-1 left on a 50 mm cube (visual STL meshes, 8 contacts, native Ferrari–Canny ε = 0.360, recomputed nominal ε = 0.206).
 ```
 ```{figure} figures/unitree-dex3-1-right-grasp.png
 :alt: Unitree Dex3-1 right hand visual meshes grasping a 60 mm sphere with contact markers and palm and object frames.
+:figclass: only-light
 :target: _images/unitree-dex3-1-right-grasp.png
+
+Unitree Dex3-1 right on a 60 mm sphere (visual STL meshes, 5 contacts, native Ferrari–Canny ε = 0.332, recomputed nominal ε = 0.177).
+```
+```{figure} figures/unitree-dex3-1-right-grasp-dark.png
+:alt: Unitree Dex3-1 right hand visual meshes grasping a 60 mm sphere with contact markers and palm and object frames.
+:figclass: only-dark
+:target: _images/unitree-dex3-1-right-grasp-dark.png
 
 Unitree Dex3-1 right on a 60 mm sphere (visual STL meshes, 5 contacts, native Ferrari–Canny ε = 0.332, recomputed nominal ε = 0.177).
 ```
 ```{figure} figures/unitree-dex5-1-right-grasp.png
 :alt: Unitree Dex5-1 right hand visual meshes grasping a 60 mm sphere with contact markers and coordinate frames.
+:figclass: only-light
 :target: _images/unitree-dex5-1-right-grasp.png
+
+Unitree Dex5-1 right on a 60 mm sphere (visual STL meshes, 11 contacts, native Ferrari–Canny ε = 0.519, recomputed nominal ε = 0.248).
+```
+```{figure} figures/unitree-dex5-1-right-grasp-dark.png
+:alt: Unitree Dex5-1 right hand visual meshes grasping a 60 mm sphere with contact markers and coordinate frames.
+:figclass: only-dark
+:target: _images/unitree-dex5-1-right-grasp-dark.png
 
 Unitree Dex5-1 right on a 60 mm sphere (visual STL meshes, 11 contacts, native Ferrari–Canny ε = 0.519, recomputed nominal ε = 0.248).
 ```
 ```{figure} figures/unitree-dex2-5-right-grasp.png
 :alt: Unitree Dex2/5 right hand visual meshes grasping a 50 by 100 mm cylinder with contact markers and coordinate frames.
+:figclass: only-light
 :target: _images/unitree-dex2-5-right-grasp.png
+
+Unitree Dex2/5 right on a 50 × 100 mm cylinder (visual STL meshes, 6 contacts, native Ferrari–Canny ε = 0.088, recomputed nominal ε = 0.056).
+```
+```{figure} figures/unitree-dex2-5-right-grasp-dark.png
+:alt: Unitree Dex2/5 right hand visual meshes grasping a 50 by 100 mm cylinder with contact markers and coordinate frames.
+:figclass: only-dark
+:target: _images/unitree-dex2-5-right-grasp-dark.png
 
 Unitree Dex2/5 right on a 50 × 100 mm cylinder (visual STL meshes, 6 contacts, native Ferrari–Canny ε = 0.088, recomputed nominal ε = 0.056).
 ```
 ```{figure} figures/unitree-inspire-dfx-right-grasp.png
 :alt: Unitree-mounted Inspire DFX right hand visual meshes grasping a 50 by 100 mm cylinder with contact markers and coordinate frames.
+:figclass: only-light
 :target: _images/unitree-inspire-dfx-right-grasp.png
+
+Inspire DFX right on a 50 × 100 mm cylinder (visual STL meshes, 5 contacts, native Ferrari–Canny ε = 0.243, recomputed nominal ε = 0.146).
+```
+```{figure} figures/unitree-inspire-dfx-right-grasp-dark.png
+:alt: Unitree-mounted Inspire DFX right hand visual meshes grasping a 50 by 100 mm cylinder with contact markers and coordinate frames.
+:figclass: only-dark
+:target: _images/unitree-inspire-dfx-right-grasp-dark.png
 
 Inspire DFX right on a 50 × 100 mm cylinder (visual STL meshes, 5 contacts, native Ferrari–Canny ε = 0.243, recomputed nominal ε = 0.146).
 ```
 ```{figure} figures/unitree-brainco-v2-right-grasp.png
 :alt: Unitree-mounted BrainCo V2 right hand visual meshes grasping a 60 mm sphere with contact markers and coordinate frames.
+:figclass: only-light
 :target: _images/unitree-brainco-v2-right-grasp.png
+
+BrainCo V2 right on a 60 mm sphere (visual STL meshes, 8 contacts, native Ferrari–Canny ε = 0.603, recomputed nominal ε = 0.362).
+```
+```{figure} figures/unitree-brainco-v2-right-grasp-dark.png
+:alt: Unitree-mounted BrainCo V2 right hand visual meshes grasping a 60 mm sphere with contact markers and coordinate frames.
+:figclass: only-dark
+:target: _images/unitree-brainco-v2-right-grasp-dark.png
 
 BrainCo V2 right on a 60 mm sphere (visual STL meshes, 8 contacts, native Ferrari–Canny ε = 0.603, recomputed nominal ε = 0.362).
 ```

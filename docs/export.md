@@ -16,6 +16,36 @@ hands and 75 configurations per mode, the largest recorded distance was
 approximately 1.3 µm, for Inspire in `convex_hull` mode. These measurements
 refer to the evaluated source scenes and sampled configurations.
 
+```{figure} figures/workflow-ur10e-shadow.png
+:alt: End-to-end GraspIt!-to-MuJoCo workflow for Shadow Hand on a 60 mm sphere reconstructed on UR10e–Shadow in MuJoCo.
+:figclass: only-light
+:target: _images/workflow-ur10e-shadow.png
+
+**End-to-End Export Workflow (`UR10e–Shadow`).** Hand and object geometry exported from MuJoCo supports GraspIt! planning and contact-wrench analysis, then reconstructs directly in the `UR10e–Shadow` MuJoCo scene.
+```
+```{figure} figures/workflow-ur10e-shadow-dark.png
+:alt: End-to-end GraspIt!-to-MuJoCo workflow for Shadow Hand on a 60 mm sphere reconstructed on UR10e–Shadow in MuJoCo.
+:figclass: only-dark
+:target: _images/workflow-ur10e-shadow-dark.png
+
+**End-to-End Export Workflow (`UR10e–Shadow`).** Hand and object geometry exported from MuJoCo supports GraspIt! planning and contact-wrench analysis, then reconstructs directly in the `UR10e–Shadow` MuJoCo scene.
+```
+
+```{figure} figures/workflow-xarm7-leap.png
+:alt: GraspIt!-to-MuJoCo workflow for LEAP Hand on the YCB mustard bottle reconstructed on xArm7–LEAP in MuJoCo.
+:figclass: only-light
+:target: _images/workflow-xarm7-leap.png
+
+**Household Object Export Workflow (`xArm7–LEAP`).** Direct object-relative palm pose and joint-coordinate reconstruction of `leap/ycb_mustard_bottle/000000` in the `xArm7–LEAP` MuJoCo workcell.
+```
+```{figure} figures/workflow-xarm7-leap-dark.png
+:alt: GraspIt!-to-MuJoCo workflow for LEAP Hand on the YCB mustard bottle reconstructed on xArm7–LEAP in MuJoCo.
+:figclass: only-dark
+:target: _images/workflow-xarm7-leap-dark.png
+
+**Household Object Export Workflow (`xArm7–LEAP`).** Direct object-relative palm pose and joint-coordinate reconstruction of `leap/ycb_mustard_bottle/000000` in the `xArm7–LEAP` MuJoCo workcell.
+```
+
 ```{figure} figures/export-correspondence.png
 :alt: Source MuJoCo and exported GraspIt! hand geometry at corresponding configurations for three hands.
 :target: _images/export-correspondence.png

@@ -71,15 +71,15 @@ Dex5-1, Dex2/5, Inspire DFX, and BrainCo V2 in left and right variants).
 
 | RealHand L6 | LEAP Hand | PSYONIC Ability Hand |
 | :---: | :---: | :---: |
-| <img src="docs/figures/l6-insertion.png" alt="RealHand L6 fingers closed on the blue insertion key" height="200"> | <img src="docs/figures/leap-hold.png" alt="LEAP Hand holding a blue cube" height="200"> | <img src="docs/figures/ability-hold.png" alt="PSYONIC Ability Hand holding a blue sphere" height="200"> |
-| Planned key grasp | Simulated cube hold | Simulated sphere hold |
+| <img src="docs/figures/l6-insertion.png" alt="RealHand L6 fingers closed on the blue insertion key" height="200"> | <img src="docs/figures/leap-hold.png" alt="LEAP Hand holding a blue cube" height="200"> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/ability-grasp-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/ability-grasp.png"><img src="docs/figures/ability-grasp.png" alt="PSYONIC Ability Hand grasping a 60 mm sphere in the interactive viewer with contact normals and coordinate frames" height="200"></picture> |
+| Planned key grasp | Simulated cube hold | Planned sphere grasp (9 contacts, ε = 0.492) |
 
-The L6 image shows a planned GraspIt! closure; the LEAP and Ability images
-show final MuJoCo lift-and-hold configurations.
+The L6 and Ability images show planned GraspIt! closures; the LEAP image
+shows a final MuJoCo lift-and-hold configuration.
 
 | Barrett Hand | Shadow Hand | Inspire Hand |
 | :---: | :---: | :---: |
-| <img src="docs/figures/barrett-grasp.png" alt="Native Barrett cube grasp with finger labels, contact markers, and palm and object frames" height="250"> | <img src="docs/figures/shadow-grasp.png" alt="Shadow visual meshes at the closed sphere-grasp configuration, with finger labels and palm and object frames" height="250"> | <img src="docs/figures/inspire-grasp.png" alt="Exported Inspire sphere grasp with finger labels, contact markers, and palm and object frames" height="250"> |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/barrett-grasp-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/barrett-grasp.png"><img src="docs/figures/barrett-grasp.png" alt="Native Barrett cube grasp in the viewer with contact normals and palm and object frames" height="250"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/shadow-grasp-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/shadow-grasp.png"><img src="docs/figures/shadow-grasp.png" alt="Shadow visual meshes at the closed sphere-grasp configuration in the viewer with palm and object frames" height="250"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/inspire-grasp-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/inspire-grasp.png"><img src="docs/figures/inspire-grasp.png" alt="Exported Inspire sphere grasp in the viewer with contact normals and palm and object frames" height="250"></picture> |
 | 6 contacts, Ferrari–Canny ε = 0.146 | 11 contacts, Ferrari–Canny ε = 0.423 | 7 contacts, Ferrari–Canny ε = 0.539 |
 
 Higher ε indicates greater worst-direction wrench resistance under the modeled
@@ -189,20 +189,22 @@ object-relative hand pose, contacts, and individual pose/friction quality sample
 
 | Mustard Bottle | Banana | Tomato Soup Can |
 | :---: | :---: | :---: |
-| <img src="docs/figures/household/leap_ycb_mustard_bottle.png" alt="LEAP fingers wrapped around an upright YCB mustard bottle at a verified wrist pose" height="240"> | <img src="docs/figures/household/leap_ycb_banana.png" alt="LEAP fingers around a curved YCB banana mesh" height="240"> | <img src="docs/figures/household/leap_ycb_tomato_soup_can.png" alt="LEAP grasp around a YCB soup-can mesh" height="240"> |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/household/leap_ycb_mustard_bottle-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/household/leap_ycb_mustard_bottle.png"><img src="docs/figures/household/leap_ycb_mustard_bottle.png" alt="LEAP Hand grasping an upright YCB mustard bottle in the viewer with contact normals and frames" height="240"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/household/leap_ycb_banana-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/household/leap_ycb_banana.png"><img src="docs/figures/household/leap_ycb_banana.png" alt="LEAP Hand grasping a YCB banana mesh in the viewer with contact normals and frames" height="240"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/household/leap_ycb_tomato_soup_can-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/household/leap_ycb_tomato_soup_can.png"><img src="docs/figures/household/leap_ycb_tomato_soup_can.png" alt="LEAP Hand grasping an upright YCB tomato soup can in the viewer with contact normals and frames" height="240"></picture> |
 | 27 contacts; native Ferrari–Canny ε = 0.321 | 9 contacts; native Ferrari–Canny ε = 0.118 | 5 contacts; native Ferrari–Canny ε = 0.350 |
 
-The illustrated LEAP grasps were closed again from their saved commands before
-rendering. Their wrist poses satisfy joint-limit and collision checks in the
-ZArm–LEAP model, with upright object frames preserved. The labels quantify static
-contact quality under the native model.
+The illustrated LEAP grasps were reconstructed in the interactive viewer directly
+from the saved candidate configurations, with upright object frames preserved. The
+labels quantify static contact quality under the native model.
 
 <p align="center">
-  <img src="docs/figures/household/leap_ycb_mustard_bottle_arm-crop.png" alt="ZArm–LEAP at a verified side-grasp wrist pose on an upright mustard bottle above a pedestal" width="480">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/workflow-xarm7-leap-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/workflow-xarm7-leap.png"><img src="docs/figures/workflow-xarm7-leap.png" alt="GraspIt! LEAP mustard-bottle grasp reconstructed on the mounted xArm7–LEAP model in MuJoCo with projected contact rings" width="880"></picture>
 </p>
 
-The arm scene is a Drake MeshCat rendering of the mounted URDF model at a
-verified planning configuration.
+**GraspIt!-to-MuJoCo Workflow (`xArm7–LEAP`).** Exported hand/object geometry
+yields the planned mustard-bottle grasp in GraspIt! (left, 27 contacts,
+ε = 0.321), which maps directly through the object-relative palm pose and joint
+map into the static MuJoCo `xArm7–LEAP` reconstruction (right; open green rings
+mark projected GraspIt! contacts).
 
 The [dataset guide](https://clintonenwerem.com/graspit-py/datasets.html) describes
 the wrist-pose checks, SI coordinate contract, ragged contact/sample arrays, model hashes, and
@@ -231,6 +233,15 @@ when measuring generalization to unseen objects. Object meshes remain
 user-supplied, and the downloadable example includes source attribution.
 
 ## MuJoCo Model Export
+
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/workflow-ur10e-shadow-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/workflow-ur10e-shadow.png"><img src="docs/figures/workflow-ur10e-shadow.png" alt="End-to-end GraspIt!-to-MuJoCo workflow showing Shadow Hand sphere closure, Python analysis steps, and UR10e–Shadow reconstruction in MuJoCo" width="920"></picture>
+</p>
+
+**GraspIt!-to-MuJoCo Workflow (`UR10e–Shadow`).** Model export maps the hand and
+60 mm sphere into GraspIt!, where Python synthesis and contact-wrench analysis
+produce a 11-contact closure (ε = 0.423) reconstructed in the mounted
+`UR10e–Shadow` MuJoCo scene with projected contact rings.
 
 | MuJoCo Source Scene | Exported RealHand L6 in GraspIt! |
 | :---: | :---: |

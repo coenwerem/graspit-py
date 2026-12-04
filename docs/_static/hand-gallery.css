@@ -14,7 +14,7 @@
   height: 13rem;
   object-fit: contain;
   padding: 0.5rem;
-  background: white;
+  background: #fcfcfb;
   border-radius: 0.5rem;
 }
 .hand-gallery.export-gallery img {
@@ -250,4 +250,20 @@ dialog.viewer-lightbox::backdrop {
   margin: 0.65rem 0 0;
   font-size: 0.92rem;
   color: var(--color-foreground-secondary);
+}
+
+/* Theme-aware static viewer figures inside Furo. */
+figure.only-dark img {
+  background: #1a1a19;
+  border-radius: 0.5rem;
+}
+.hand-gallery figure.only-dark img {
+  background: #1a1a19;
+  border: 1px solid var(--color-background-border);
+}
+figure.workflow-figure img {
+  border-radius: 0.5rem;
+}
+figure.workflow-figure.only-dark img {
+  border: 1px solid var(--color-background-border);
 }

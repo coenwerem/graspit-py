@@ -276,13 +276,20 @@ and sample arrays listed above.
 
 **LEAP Hand.** Simulated cube hold.
 ```
-```{figure} figures/ability-hold.png
-:alt: Recorded MuJoCo configuration of the PSYONIC Ability Hand holding a sphere.
+```{figure} figures/ability-grasp.png
+:alt: PSYONIC Ability Hand grasping a 60 mm sphere in the interactive viewer with contact normals and coordinate frames.
+:figclass: only-light
 
-**PSYONIC Ability Hand.** Simulated sphere hold.
+**PSYONIC Ability Hand.** Planned sphere grasp (9 contacts; $\varepsilon_{\mathrm{GI}}=0.492$).
+```
+```{figure} figures/ability-grasp-dark.png
+:alt: PSYONIC Ability Hand grasping a 60 mm sphere in the interactive viewer with contact normals and coordinate frames.
+:figclass: only-dark
+
+**PSYONIC Ability Hand.** Planned sphere grasp (9 contacts; $\varepsilon_{\mathrm{GI}}=0.492$).
 ```
 ````
 
-The L6 panel shows the planned closure on the insertion key. The other
-panels show final states of recorded lift-and-hold simulations in MuJoCo,
-initialized from GraspIt! plans.
+The L6 and Ability panels show planned closures in GraspIt!; the LEAP panel
+shows a final state of a recorded lift-and-hold simulation in MuJoCo,
+initialized from a GraspIt! plan.

@@ -67,32 +67,74 @@ respect to gravity. These geometric labels describe the modeled closure.
 
 ````{container} hand-gallery hand-gallery-overview
 ```{figure} figures/household/leap_ycb_tomato_soup_can.png
-:alt: LEAP Hand closed around the YCB tomato soup can mesh, with green native contact markers.
+:alt: LEAP Hand closed around the YCB tomato soup can mesh in the interactive viewer, with contact normals and coordinate frames.
+:figclass: only-light
+
+**Tomato Soup Can.** 5 contacts; $\varepsilon_{\mathrm{GI}}=0.350$.
+```
+```{figure} figures/household/leap_ycb_tomato_soup_can-dark.png
+:alt: LEAP Hand closed around the YCB tomato soup can mesh in the interactive viewer, with contact normals and coordinate frames.
+:figclass: only-dark
 
 **Tomato Soup Can.** 5 contacts; $\varepsilon_{\mathrm{GI}}=0.350$.
 ```
 ```{figure} figures/household/leap_ycb_mustard_bottle.png
-:alt: LEAP Hand closed around an upright YCB mustard bottle at a verified wrist pose.
+:alt: LEAP Hand closed around the YCB mustard bottle mesh in the interactive viewer, with contact normals and coordinate frames.
+:figclass: only-light
+
+**Mustard Bottle.** 27 contacts; $\varepsilon_{\mathrm{GI}}=0.321$.
+```
+```{figure} figures/household/leap_ycb_mustard_bottle-dark.png
+:alt: LEAP Hand closed around the YCB mustard bottle mesh in the interactive viewer, with contact normals and coordinate frames.
+:figclass: only-dark
 
 **Mustard Bottle.** 27 contacts; $\varepsilon_{\mathrm{GI}}=0.321$.
 ```
 ```{figure} figures/household/leap_ycb_tuna_fish_can.png
-:alt: LEAP Hand closed around the YCB tuna fish can mesh, with green native contact markers.
+:alt: LEAP Hand closed around the YCB tuna fish can mesh in the interactive viewer, with contact normals and coordinate frames.
+:figclass: only-light
+
+**Tuna Fish Can.** 6 contacts; $\varepsilon_{\mathrm{GI}}=0.337$.
+```
+```{figure} figures/household/leap_ycb_tuna_fish_can-dark.png
+:alt: LEAP Hand closed around the YCB tuna fish can mesh in the interactive viewer, with contact normals and coordinate frames.
+:figclass: only-dark
 
 **Tuna Fish Can.** 6 contacts; $\varepsilon_{\mathrm{GI}}=0.337$.
 ```
 ```{figure} figures/household/leap_ycb_banana.png
-:alt: LEAP Hand closed around the YCB banana mesh, with green native contact markers.
+:alt: LEAP Hand closed around the YCB banana mesh in the interactive viewer, with contact normals and coordinate frames.
+:figclass: only-light
+
+**Banana.** 9 contacts; $\varepsilon_{\mathrm{GI}}=0.118$.
+```
+```{figure} figures/household/leap_ycb_banana-dark.png
+:alt: LEAP Hand closed around the YCB banana mesh in the interactive viewer, with contact normals and coordinate frames.
+:figclass: only-dark
 
 **Banana.** 9 contacts; $\varepsilon_{\mathrm{GI}}=0.118$.
 ```
 ```{figure} figures/household/leap_ycb_apple.png
-:alt: LEAP Hand closed around the YCB apple mesh, with green native contact markers.
+:alt: LEAP Hand closed around the YCB apple mesh in the interactive viewer, with contact normals and coordinate frames.
+:figclass: only-light
+
+**Apple.** 12 contacts; $\varepsilon_{\mathrm{GI}}=0.404$.
+```
+```{figure} figures/household/leap_ycb_apple-dark.png
+:alt: LEAP Hand closed around the YCB apple mesh in the interactive viewer, with contact normals and coordinate frames.
+:figclass: only-dark
 
 **Apple.** 12 contacts; $\varepsilon_{\mathrm{GI}}=0.404$.
 ```
 ```{figure} figures/household/leap_ycb_sugar_box.png
-:alt: LEAP Hand closed around the YCB sugar box mesh, with green native contact markers.
+:alt: LEAP Hand closed around the YCB sugar box mesh in the interactive viewer, with contact normals and coordinate frames.
+:figclass: only-light
+
+**Sugar Box.** 15 contacts; $\varepsilon_{\mathrm{GI}}=0.335$.
+```
+```{figure} figures/household/leap_ycb_sugar_box-dark.png
+:alt: LEAP Hand closed around the YCB sugar box mesh in the interactive viewer, with contact normals and coordinate frames.
+:figclass: only-dark
 
 **Sugar Box.** 15 contacts; $\varepsilon_{\mathrm{GI}}=0.335$.
 ```
@@ -114,13 +156,22 @@ with np.load("ycb_mustard_bottle.npz", allow_pickle=False) as data:
     dof_names = data["dof_names"]          # (16,), ordered labels
 ```
 
-## Arm-Feasible Wrist Poses
+(arm-feasible-wrist-poses)=
+## Arm-Feasible Wrist Poses and MuJoCo Reconstruction
 
-```{figure} figures/household/leap_ycb_mustard_bottle_arm-crop.png
-:alt: ZArm–LEAP side grasp on an upright mustard bottle, with the fingers and object visibly clear of the pedestal.
-:width: 680px
+```{figure} figures/workflow-xarm7-leap.png
+:alt: GraspIt! LEAP mustard-bottle grasp reconstructed on the mounted xArm7–LEAP model in MuJoCo with projected contact rings.
+:figclass: only-light
+:target: _images/workflow-xarm7-leap.png
 
-**ZArm–LEAP Planning Configuration.** At the saved GraspIt! grasp, the arm satisfies joint-limit and collision constraints. We rendered the URDF geometry in Drake MeshCat.
+**GraspIt!-to-MuJoCo Workflow (`xArm7–LEAP`).** Exported hand/object geometry yields the planned mustard-bottle grasp in GraspIt! (`27` contacts, $\varepsilon_{\mathrm{GI}}=0.321$), mapped onto the mounted `xArm7–LEAP` scene in MuJoCo (`pos_err = 3.2 nm`, `rot_err = 1.2e-8 rad`, minimum hand-to-table clearance `14.3 mm`, minimum arm-to-table clearance `44.7 mm`, arm-to-object clearance `53.6 mm`; zero simulation steps). Download {download}`the MuJoCo reconstruction record <validation/xarm7-leap-reconstruction.json>`.
+```
+```{figure} figures/workflow-xarm7-leap-dark.png
+:alt: GraspIt! LEAP mustard-bottle grasp reconstructed on the mounted xArm7–LEAP model in MuJoCo with projected contact rings.
+:figclass: only-dark
+:target: _images/workflow-xarm7-leap-dark.png
+
+**GraspIt!-to-MuJoCo Workflow (`xArm7–LEAP`).** Exported hand/object geometry yields the planned mustard-bottle grasp in GraspIt! (`27` contacts, $\varepsilon_{\mathrm{GI}}=0.321$), mapped onto the mounted `xArm7–LEAP` scene in MuJoCo (`pos_err = 3.2 nm`, `rot_err = 1.2e-8 rad`, minimum hand-to-table clearance `14.3 mm`, minimum arm-to-table clearance `44.7 mm`, arm-to-object clearance `53.6 mm`; zero simulation steps). Download {download}`the MuJoCo reconstruction record <validation/xarm7-leap-reconstruction.json>`.
 ```
 
 All six illustrated grasp commands were replayed in GraspIt! and mapped to the
