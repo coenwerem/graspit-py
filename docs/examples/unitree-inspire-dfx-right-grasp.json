@@ -1,0 +1,206 @@
+{
+  "hand": "unitree_inspire_dfx_right",
+  "palm": "R_hand_base_link",
+  "object_description": {
+    "name": "cylinder50x100",
+    "type": "cylinder",
+    "size_m": [
+      0.025,
+      0.05
+    ],
+    "size_semantics": "radius and half-length in meters",
+    "diameter_mm": 50.0,
+    "height_mm": 100.0
+  },
+  "T_OH_mm": [
+    [
+      0.366476849431857,
+      -0.8546657313574021,
+      0.36775155536559884,
+      -105.47829503883517
+    ],
+    [
+      0.6032898206661447,
+      0.5191786663984924,
+      0.6053882263781597,
+      115.28076884107485
+    ],
+    [
+      -0.7083333333333333,
+      7.73850917029287e-17,
+      0.7058780977540592,
+      -43.91666666666666
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_HO_mm": [
+    [
+      0.366476849431857,
+      0.6032898206661447,
+      -0.7083333333333331,
+      -62.00000000000002
+    ],
+    [
+      -0.854665731357402,
+      0.5191786663984923,
+      1.2990143209110207e-16,
+      -149.99999999999997
+    ],
+    [
+      0.3677515553655987,
+      0.6053882263781596,
+      0.705878097754059,
+      -8.603084131353847e-15
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "independent_joint_names": [
+    "R_thumb_proximal_yaw_joint",
+    "R_thumb_proximal_pitch_joint",
+    "R_index_proximal_joint",
+    "R_middle_proximal_joint",
+    "R_ring_proximal_joint",
+    "R_pinky_proximal_joint"
+  ],
+  "preshape_rad": [
+    1.2,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "applied_closed_dof_rad": [
+    1.2,
+    0.19550000000000012,
+    0.23150000000000015,
+    0.3915000000000003,
+    0.5875000000000005,
+    0.7415000000000006
+  ],
+  "native_epsilon": 0.24275336653050353,
+  "native_volume": 1.0707178072245347,
+  "recomputed_nominal_epsilon": 0.14617278852758714,
+  "recomputed_expected_epsilon": 0.10943344202855781,
+  "recomputed_epsilon_cvar": 0.023471302758364173,
+  "contact_count": 5,
+  "finger_chains": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "palm_contact_count": 0,
+  "source_repo": "https://github.com/unitreerobotics/xr_teleoperate",
+  "source_commit": "7e5026e4732cf166bcd1210d7958a75575d5fc95",
+  "source_urdf": "assets/inspire_hand/inspire_hand_right.urdf",
+  "license": "Apache-2.0",
+  "render_geometry": "URDF source STL meshes",
+  "metric_geometry": "Compiled convex hulls",
+  "robot_sha256": "e7d16989efee1d6b465ce4731ccd13e35d5b95cbf7888afdf273dde18bc974f5",
+  "manifest_sha256": "2743cf3d13c8f0154872ba4b6c258ce9a38212dc91978ff1f26cbb9cdd5c96de",
+  "object_xml_sha256": "2d2be86b2ffc0e01d0dd0745354551041f2b37a56edc9298793052c4fbf3f659",
+  "fresh_replay_verification": {
+    "dof_diff_rad": 0.0,
+    "pos_diff_mm": 5.0242958677880805e-15,
+    "norm_diff": 3.2522937985474235e-14,
+    "native_epsilon_diff": 4.135580766728708e-15,
+    "nominal_epsilon_diff": 1.1102230246251565e-15,
+    "passed": true
+  },
+  "schema_version": 1,
+  "scope": "GraspIt! closure and contact geometry",
+  "units": {
+    "translation": "mm",
+    "joint_angle": "rad",
+    "quaternion": "wxyz"
+  },
+  "contacts_object_frame": [
+    {
+      "position_mm": [
+        -20.786739349365234,
+        -13.88925552368164,
+        -5.694057442099044
+      ],
+      "normal_inward": [
+        0.7351621071154273,
+        0.6778913454688776,
+        0.0
+      ],
+      "link": "R_thumb_distal",
+      "chain": 0,
+      "link_index": 3
+    },
+    {
+      "position_mm": [
+        23.437343930056976,
+        8.445085138933564,
+        -50.0
+      ],
+      "normal_inward": [
+        -0.13217866804945136,
+        -0.04009595414037549,
+        0.9904146173064319
+      ],
+      "link": "R_index_proximal",
+      "chain": 1,
+      "link_index": 0
+    },
+    {
+      "position_mm": [
+        17.677669525146484,
+        17.677669525146484,
+        -41.8201546930065
+      ],
+      "normal_inward": [
+        -0.6942218452264576,
+        -0.719761092037054,
+        0.0
+      ],
+      "link": "R_middle_intermediate",
+      "chain": 2,
+      "link_index": 1
+    },
+    {
+      "position_mm": [
+        25.0,
+        0.0,
+        1.6628743246033366
+      ],
+      "normal_inward": [
+        -0.9995657434512736,
+        0.029467346651892462,
+        -1.1521748838653923e-14
+      ],
+      "link": "R_ring_intermediate",
+      "chain": 3,
+      "link_index": 1
+    },
+    {
+      "position_mm": [
+        19.589926050665213,
+        15.347577309386079,
+        18.49168130164148
+      ],
+      "normal_inward": [
+        -0.7730105732038914,
+        -0.6343931381367484,
+        2.0648482923490974e-12
+      ],
+      "link": "R_pinky_intermediate",
+      "chain": 4,
+      "link_index": 1
+    }
+  ]
+}

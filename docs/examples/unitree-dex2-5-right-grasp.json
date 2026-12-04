@@ -1,0 +1,233 @@
+{
+  "hand": "unitree_dex2_5_right",
+  "palm": "right_0_link",
+  "object_description": {
+    "name": "cylinder50x100",
+    "type": "cylinder",
+    "size_m": [
+      0.025,
+      0.05
+    ],
+    "size_semantics": "radius and half-length in meters",
+    "diameter_mm": 50.0,
+    "height_mm": 100.0
+  },
+  "T_OH_mm": [
+    [
+      0.7232535675475001,
+      -0.6754297200098741,
+      0.14387136739878711,
+      -15.266285050123415
+    ],
+    [
+      0.690582563514178,
+      0.7073838530455762,
+      -0.1506778265723959,
+      -78.13490772156364
+    ],
+    [
+      0.0,
+      0.20833333333333337,
+      0.9780578828587919,
+      -9.791666666666668
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_HO_mm": [
+    [
+      0.7232535675475,
+      0.690582563514178,
+      3.837599544755242e-17,
+      64.99999999999999
+    ],
+    [
+      -0.6754297200098741,
+      0.7073838530455762,
+      0.20833333333333337,
+      47.0
+    ],
+    [
+      0.1438713673987871,
+      -0.15067782657239587,
+      0.9780578828587917,
+      -1.7373798095455436e-15
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "independent_joint_names": [
+    "right_11_joint",
+    "right_12_joint",
+    "right_21_joint",
+    "right_22_joint",
+    "right_31_joint",
+    "right_32_joint",
+    "right_41_joint",
+    "right_42_joint",
+    "right_51_joint",
+    "right_52_joint"
+  ],
+  "preshape_rad": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "applied_closed_dof_rad": [
+    -0.10200000000000004,
+    -0.10200000000000004,
+    0.6330000000000005,
+    0.6330000000000005,
+    0.7080000000000005,
+    0.7080000000000005,
+    0.6830000000000005,
+    0.6830000000000005,
+    0.6330000000000005,
+    0.6330000000000005
+  ],
+  "native_epsilon": 0.08786640848787135,
+  "native_volume": 0.3122021204899613,
+  "recomputed_nominal_epsilon": 0.05625857606117449,
+  "recomputed_expected_epsilon": 0.08702773779136105,
+  "recomputed_epsilon_cvar": 0.004849158193457216,
+  "contact_count": 6,
+  "finger_chains": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "palm_contact_count": 0,
+  "source_repo": "https://github.com/unitreerobotics/unitree_ros",
+  "source_commit": "de7f712acbe0b9dde77ca4e1c35183396c2a9b82",
+  "source_urdf": "robots/dexterous_hand_description/dex2_5/Right_Hand.urdf",
+  "license": "BSD-3-Clause",
+  "render_geometry": "URDF source STL meshes",
+  "metric_geometry": "Compiled convex hulls",
+  "robot_sha256": "ad987b90a7c50790302a5c912abdd2b298651c9fedbe1c99640f315c0dff87d3",
+  "manifest_sha256": "ccdb7223d8ab8f9436f5996b420f95af7096ad3ef041f8ff8141aba4567ee8a3",
+  "object_xml_sha256": "2d2be86b2ffc0e01d0dd0745354551041f2b37a56edc9298793052c4fbf3f659",
+  "fresh_replay_verification": {
+    "dof_diff_rad": 0.0,
+    "pos_diff_mm": 1.6280579355608324e-14,
+    "norm_diff": 2.02674501823333e-14,
+    "native_epsilon_diff": 0.0,
+    "nominal_epsilon_diff": 0.0,
+    "passed": true
+  },
+  "schema_version": 1,
+  "scope": "GraspIt! closure and contact geometry",
+  "units": {
+    "translation": "mm",
+    "joint_angle": "rad",
+    "quaternion": "wxyz"
+  },
+  "contacts_object_frame": [
+    {
+      "position_mm": [
+        -24.466727556172255,
+        -5.051661549722918,
+        16.316654206744168
+      ],
+      "normal_inward": [
+        0.956940348715863,
+        0.2902846344530874,
+        3.312499108730999e-12
+      ],
+      "link": "right_12_link",
+      "chain": 0,
+      "link_index": 1
+    },
+    {
+      "position_mm": [
+        18.62104165604176,
+        16.52816681490309,
+        26.947653476026343
+      ],
+      "normal_inward": [
+        -0.7730105732039748,
+        -0.6343931381366466,
+        1.7360896937887423e-12
+      ],
+      "link": "right_22_link",
+      "chain": 1,
+      "link_index": 1
+    },
+    {
+      "position_mm": [
+        16.860687183360064,
+        18.348149347252935,
+        9.863964804620487
+      ],
+      "normal_inward": [
+        -0.6343931381365803,
+        -0.7730105732040292,
+        -1.6338967836104797e-13
+      ],
+      "link": "right_32_link",
+      "chain": 2,
+      "link_index": 1
+    },
+    {
+      "position_mm": [
+        13.88925552368164,
+        20.786739349365234,
+        10.064820911910218
+      ],
+      "normal_inward": [
+        -0.7545537329775569,
+        -0.6562382677424672,
+        1.8117887007187117e-14
+      ],
+      "link": "right_32_link",
+      "chain": 2,
+      "link_index": 1
+    },
+    {
+      "position_mm": [
+        14.63846208674478,
+        20.171881649962376,
+        -7.341312483651578
+      ],
+      "normal_inward": [
+        -0.6343931381367094,
+        -0.7730105732039233,
+        -3.5641555159500125e-14
+      ],
+      "link": "right_42_link",
+      "chain": 3,
+      "link_index": 1
+    },
+    {
+      "position_mm": [
+        13.889255523681655,
+        20.78673934936524,
+        -26.71395849621928
+      ],
+      "normal_inward": [
+        -0.5122858365142128,
+        -0.8588150101779389,
+        4.3215431233534225e-14
+      ],
+      "link": "right_52_link",
+      "chain": 4,
+      "link_index": 1
+    }
+  ]
+}

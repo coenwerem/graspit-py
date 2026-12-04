@@ -197,8 +197,10 @@ user-supplied, and the downloadable example includes source attribution.
 
 The [hand-model guide](https://clintonenwerem.com/graspit-py/hands.html) documents
 native Barrett support and MuJoCo export profiles for RealHand L6, LEAP,
-PSYONIC Ability, Shadow, and Inspire. It includes model sources, kinematic
-profiles, grasp records, and the operations evaluated for each hand.
+PSYONIC Ability, Shadow, Inspire, and Unitree-oriented hands (Dex3-1,
+Dex5-1, Dex2/5, Inspire DFX, and BrainCo V2 in left and right variants).
+It includes pinned model sources, kinematic profiles, grasp records, and
+an [end-to-end Unitree workflow](examples/unitree_hands/README.md).
 
 | RealHand L6 | LEAP Hand | PSYONIC Ability Hand |
 | :---: | :---: | :---: |

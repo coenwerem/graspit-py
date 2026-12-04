@@ -1,0 +1,249 @@
+{
+  "hand": "unitree_brainco_v2_right",
+  "palm": "right_base_link",
+  "object_description": {
+    "name": "sphere60",
+    "type": "sphere",
+    "size_m": [
+      0.03
+    ],
+    "size_semantics": "radius in meters",
+    "diameter_mm": 60.0
+  },
+  "T_OH_mm": [
+    [
+      0.1536637436225161,
+      0.006408221092653116,
+      0.9881024180712955,
+      -99.78585062754053
+    ],
+    [
+      0.9872443176766339,
+      0.041170934086304074,
+      -0.15379730622367443,
+      -23.39859118949869
+    ],
+    [
+      -0.04166666666666676,
+      0.9991315673568165,
+      0.0,
+      -10.406245474948461
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "T_HO_mm": [
+    [
+      0.1536637436225161,
+      0.987244317676634,
+      -0.04166666666666676,
+      38.00000000000003
+    ],
+    [
+      0.006408221092653117,
+      0.04117093408630408,
+      0.9991315673568166,
+      12.0
+    ],
+    [
+      0.9881024180712956,
+      -0.15379730622367443,
+      0.0,
+      95.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "independent_joint_names": [
+    "right_thumb_metacarpal_joint",
+    "right_thumb_proximal_joint",
+    "right_index_proximal_joint",
+    "right_middle_proximal_joint",
+    "right_ring_proximal_joint",
+    "right_pinky_proximal_joint"
+  ],
+  "preshape_rad": [
+    1.2,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "applied_closed_dof_rad": [
+    1.2,
+    0.5360000000000004,
+    0.1760000000000001,
+    0.22000000000000014,
+    0.3160000000000002,
+    0.6560000000000005
+  ],
+  "native_epsilon": 0.6026122237854071,
+  "native_volume": 6.1610792558049825,
+  "recomputed_nominal_epsilon": 0.36160352655076666,
+  "recomputed_expected_epsilon": 0.2879624469220886,
+  "recomputed_epsilon_cvar": 0.0856589059264918,
+  "contact_count": 8,
+  "finger_chains": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "palm_contact_count": 0,
+  "source_repo": "https://github.com/unitreerobotics/xr_teleoperate",
+  "source_commit": "7e5026e4732cf166bcd1210d7958a75575d5fc95",
+  "source_urdf": "assets/brainco_hand/brainco_right.urdf",
+  "license": "Apache-2.0",
+  "render_geometry": "URDF source STL meshes",
+  "metric_geometry": "Compiled convex hulls",
+  "robot_sha256": "ab00c669aa9edee9b23e76b847f7ffb4047568a028b4cb0ca8412b213efc70f3",
+  "manifest_sha256": "fdfeb13ffe13386389141b0ed4ac7c1a4d92093cf4d879f0715772bd6344903d",
+  "object_xml_sha256": "f151e26cf084e4cec221d3a8b680c75b447992f8da238bf0276b9debd07d8a29",
+  "fresh_replay_verification": {
+    "dof_diff_rad": 0.0,
+    "pos_diff_mm": 0.0,
+    "norm_diff": 0.0,
+    "native_epsilon_diff": 0.0,
+    "nominal_epsilon_diff": 0.0,
+    "passed": true
+  },
+  "schema_version": 1,
+  "scope": "GraspIt! closure and contact geometry",
+  "units": {
+    "translation": "mm",
+    "joint_angle": "rad",
+    "quaternion": "wxyz"
+  },
+  "contacts_object_frame": [
+    {
+      "position_mm": [
+        -14.531364072198382,
+        23.591151315303506,
+        11.239847067230226
+      ],
+      "normal_inward": [
+        0.45128109540212613,
+        -0.8442879898893945,
+        -0.289003742296156
+      ],
+      "link": "right_thumb_distal_link",
+      "chain": 0,
+      "link_index": 2
+    },
+    {
+      "position_mm": [
+        -11.88817608507305,
+        25.032822526967706,
+        11.155540480055532
+      ],
+      "normal_inward": [
+        0.4512810954021379,
+        -0.8442879898893868,
+        -0.28900374229616016
+      ],
+      "link": "right_thumb_distal_link",
+      "chain": 0,
+      "link_index": 2
+    },
+    {
+      "position_mm": [
+        17.638134002685547,
+        -17.464184459913845,
+        16.80222206914728
+      ],
+      "normal_inward": [
+        -0.48365932875751344,
+        0.5369129793385515,
+        -0.6912294165641619
+      ],
+      "link": "right_index_distal_link",
+      "chain": 1,
+      "link_index": 1
+    },
+    {
+      "position_mm": [
+        5.835496353249035,
+        -29.33702008899091,
+        0.895841124746867
+      ],
+      "normal_inward": [
+        -0.19607819766102186,
+        0.9756772179420842,
+        -0.0980168699296206
+      ],
+      "link": "right_middle_proximal_link",
+      "chain": 2,
+      "link_index": 0
+    },
+    {
+      "position_mm": [
+        21.874879695743637,
+        -20.40694842207509,
+        0.0
+      ],
+      "normal_inward": [
+        -0.5892132956522234,
+        0.4835547676268119,
+        -0.647304008122942
+      ],
+      "link": "right_middle_distal_link",
+      "chain": 2,
+      "link_index": 1
+    },
+    {
+      "position_mm": [
+        20.651958759692334,
+        -13.79919803303079,
+        -16.796498092916547
+      ],
+      "normal_inward": [
+        -0.6394331088567317,
+        0.43437836563991744,
+        0.6343821677520654
+      ],
+      "link": "right_ring_distal_link",
+      "chain": 3,
+      "link_index": 1
+    },
+    {
+      "position_mm": [
+        -1.5976080912901407,
+        1.5976080912901407,
+        -29.777472146962765
+      ],
+      "normal_inward": [
+        0.11116093285988365,
+        -0.0272120510546305,
+        0.9934297918238212
+      ],
+      "link": "right_pinky_distal_link",
+      "chain": 4,
+      "link_index": 1
+    },
+    {
+      "position_mm": [
+        -2.919519407190958,
+        4.522619004366789,
+        -29.469051093579665
+      ],
+      "normal_inward": [
+        0.04642647917748701,
+        -0.08685777077404862,
+        0.9951383369599149
+      ],
+      "link": "right_pinky_distal_link",
+      "chain": 4,
+      "link_index": 1
+    }
+  ]
+}

@@ -20,6 +20,11 @@ collision hulls.
 | Barrett | Upstream native GraspIt! XML; 4 coordinates, 9 links | Native pose and contact queries | Cube closure, object-frame contacts, and wrench metrics |
 | Shadow Hand, right palm | MuJoCo export; 18 independent coordinates, 22 hinges | 5 configurations per mode, 23 links | Sphere closure, contacts, quality, and link-geometry queries |
 | Inspire Hand, right | MuJoCo export; 6 independent coordinates, 12 hinges | 5 configurations per mode, 13 links | Sphere closure, contacts, quality, and affine coupling |
+| Unitree Dex3-1, left and right | MuJoCo export; 7 independent coordinates, 7 hinges | 12 configurations per mode, 8 links | Cube, cylinder, and sphere planning, contacts, quality, and fresh replay |
+| Unitree Dex5-1, left and right | MuJoCo export; 20 independent coordinates, 20 hinges | 12 configurations per mode, 21 links | Cube, cylinder, and sphere planning, contacts, quality, and fresh replay |
+| Unitree Dex2/5, left and right | MuJoCo export; 10 independent coordinates, 10 hinges | 12 configurations per mode, 11 links | Cube, cylinder, and sphere planning, contacts, quality, and fresh replay |
+| Inspire DFX (Unitree mount), left and right | MuJoCo export; 6 independent coordinates, 12 hinges | 12 configurations per mode, 13 links | Cube, cylinder, and sphere planning, contacts, affine coupling, and replay |
+| BrainCo V2 (Unitree mount), left and right | MuJoCo export; 6 independent coordinates, 11 hinges | 12 configurations per mode, 12 links | Cube, cylinder, and sphere planning, contacts, affine coupling, and replay |
 
 The export comparisons evaluated both `source` and `convex_hull` modes
 at the stated configurations. The [planning gallery](planning.md)
@@ -250,3 +255,163 @@ The original native `ShadowHand.xml` uses fixed dynamic joints outside
 the current loader's chain support; use the verified palm export
 profile for Shadow planning. The application supplies arm kinematics,
 execution controllers, and physical parameter identification.
+
+## Unitree and Partner Hand Profiles
+
+Ten profiles under `examples/hand_profiles/` cover the left and right
+variants of Unitree Dex3-1, Unitree Dex5-1, Unitree Dex2/5, the
+Unitree-mounted Inspire DFX hand, and the Unitree-mounted BrainCo V2
+hand. Left and right models in Unitree's upstream descriptions mirror
+joint signs and palm axes, so each profile declares its exact palm body,
+`preshape_joints`, affine `mimic_joints`, and signed `dof_velocities`
+from source forward kinematics. Across all ten profiles and twelve
+sampled configurations per mode (`source` and `convex_hull`), the maximum
+link-vertex discrepancy against MuJoCo was 5.24 nm for Dex3-1, Dex5-1,
+Dex2/5, and BrainCo V2, and 1.272 µm for Inspire DFX, with zero DOF
+clamping error.
+
+### Detailed-Mesh Grasp Examples
+
+Each view below renders the closed hand with detailed source visual STL
+meshes in `graspit_py.viewer`, together with object-frame contact
+markers, inward normal arrows, and palm and object coordinate frames.
+Closure states, contacts, and wrench metrics were computed with the
+compiled convex-hull collision models and verified across two independent
+fresh processes.
+
+````{container} hand-gallery hand-detail-gallery
+```{figure} figures/unitree-dex3-1-left-grasp.png
+:alt: Unitree Dex3-1 left hand visual meshes grasping a 50 mm cube with contact markers and palm and object frames.
+:target: _images/unitree-dex3-1-left-grasp.png
+
+Unitree Dex3-1 left on a 50 mm cube (visual STL meshes, 8 contacts, native Ferrari–Canny ε = 0.360, recomputed nominal ε = 0.206).
+```
+```{figure} figures/unitree-dex3-1-right-grasp.png
+:alt: Unitree Dex3-1 right hand visual meshes grasping a 60 mm sphere with contact markers and palm and object frames.
+:target: _images/unitree-dex3-1-right-grasp.png
+
+Unitree Dex3-1 right on a 60 mm sphere (visual STL meshes, 5 contacts, native Ferrari–Canny ε = 0.332, recomputed nominal ε = 0.177).
+```
+```{figure} figures/unitree-dex5-1-right-grasp.png
+:alt: Unitree Dex5-1 right hand visual meshes grasping a 60 mm sphere with contact markers and coordinate frames.
+:target: _images/unitree-dex5-1-right-grasp.png
+
+Unitree Dex5-1 right on a 60 mm sphere (visual STL meshes, 11 contacts, native Ferrari–Canny ε = 0.519, recomputed nominal ε = 0.248).
+```
+```{figure} figures/unitree-dex2-5-right-grasp.png
+:alt: Unitree Dex2/5 right hand visual meshes grasping a 50 by 100 mm cylinder with contact markers and coordinate frames.
+:target: _images/unitree-dex2-5-right-grasp.png
+
+Unitree Dex2/5 right on a 50 × 100 mm cylinder (visual STL meshes, 6 contacts, native Ferrari–Canny ε = 0.088, recomputed nominal ε = 0.056).
+```
+```{figure} figures/unitree-inspire-dfx-right-grasp.png
+:alt: Unitree-mounted Inspire DFX right hand visual meshes grasping a 50 by 100 mm cylinder with contact markers and coordinate frames.
+:target: _images/unitree-inspire-dfx-right-grasp.png
+
+Inspire DFX right on a 50 × 100 mm cylinder (visual STL meshes, 5 contacts, native Ferrari–Canny ε = 0.243, recomputed nominal ε = 0.146).
+```
+```{figure} figures/unitree-brainco-v2-right-grasp.png
+:alt: Unitree-mounted BrainCo V2 right hand visual meshes grasping a 60 mm sphere with contact markers and coordinate frames.
+:target: _images/unitree-brainco-v2-right-grasp.png
+
+BrainCo V2 right on a 60 mm sphere (visual STL meshes, 8 contacts, native Ferrari–Canny ε = 0.603, recomputed nominal ε = 0.362).
+```
+````
+
+| Hand and Side | Object | Contacts | Contacting Chains | Native Ferrari–Canny Quality | Recomputed Nominal Quality | Recomputed CVaR Quality | Record |
+|---|---|---:|---:|---:|---:|---:|---|
+| Dex3-1, left | 50 mm cube | 8 | 3 | 0.360 | 0.206 | 0.034 | [JSON](examples/unitree-dex3-1-left-grasp.json) |
+| Dex3-1, right | 60 mm sphere | 5 | 3 | 0.332 | 0.177 | 0.080 | [JSON](examples/unitree-dex3-1-right-grasp.json) |
+| Dex5-1, right | 60 mm sphere | 11 | 4 | 0.519 | 0.248 | 0.062 | [JSON](examples/unitree-dex5-1-right-grasp.json) |
+| Dex2/5, right | 50 × 100 mm cylinder | 6 | 5 | 0.088 | 0.056 | 0.005 | [JSON](examples/unitree-dex2-5-right-grasp.json) |
+| Inspire DFX, right | 50 × 100 mm cylinder | 5 | 5 | 0.243 | 0.146 | 0.023 | [JSON](examples/unitree-inspire-dfx-right-grasp.json) |
+| BrainCo V2, right | 60 mm sphere | 8 | 5 | 0.603 | 0.362 | 0.086 | [JSON](examples/unitree-brainco-v2-right-grasp.json) |
+
+Native Ferrari–Canny quality uses GraspIt!'s wrench-budget convention,
+whereas recomputed nominal and lower-tail (CVaR) scores use the Python
+`graspit_py.grasp` formulation over the planner friction prior and pose
+perturbations. A positive static wrench score establishes geometric force
+closure under the modeled friction cone; it does not establish dynamic
+hold retention or arm-reachability feasibility.
+
+### Pinned Upstream Sources and Licenses
+
+Mesh and URDF assets remain external to `graspit-py`. Clone the pinned
+upstream repositories and retain their license notices before preparing
+models:
+
+| Profile ID | Upstream Repository | Pinned Commit | URDF Path | License |
+|---|---|---|---|---|
+| `unitree_dex3_1_left`, `unitree_dex3_1_right` | [unitree_ros](https://github.com/unitreerobotics/unitree_ros) | `de7f712acbe0b9dde77ca4e1c35183396c2a9b82` | `robots/dexterous_hand_description/dex3_1/dex3_1_{l,r}.urdf` | BSD-3-Clause |
+| `unitree_dex5_1_left`, `unitree_dex5_1_right` | [unitree_ros](https://github.com/unitreerobotics/unitree_ros) | `de7f712acbe0b9dde77ca4e1c35183396c2a9b82` | `robots/dexterous_hand_description/dex5_1/Dex5-URDF-{L,R}/Dex5-URDF-{L,R}.urdf` | BSD-3-Clause |
+| `unitree_dex2_5_left`, `unitree_dex2_5_right` | [unitree_ros](https://github.com/unitreerobotics/unitree_ros) | `de7f712acbe0b9dde77ca4e1c35183396c2a9b82` | `robots/dexterous_hand_description/dex2_5/{Left,Right}_Hand.urdf` | BSD-3-Clause |
+| `unitree_inspire_dfx_left`, `unitree_inspire_dfx_right` | [xr_teleoperate](https://github.com/unitreerobotics/xr_teleoperate) | `7e5026e4732cf166bcd1210d7958a75575d5fc95` | `assets/inspire_hand/inspire_hand_{left,right}.urdf` | Apache-2.0 |
+| `unitree_brainco_v2_left`, `unitree_brainco_v2_right` | [xr_teleoperate](https://github.com/unitreerobotics/xr_teleoperate) | `7e5026e4732cf166bcd1210d7958a75575d5fc95` | `assets/brainco_hand/brainco_{left,right}.urdf` | Apache-2.0 |
+
+### Prepare and Run Unitree Hands
+
+The end-to-end script `examples/unitree_hands/run_workflow.py` runs URDF
+preparation, profile export with `--check`, native grasp planning on a
+standard object (`cube50`, `cylinder50x100`, or `sphere60`), schema 1.0
+NPZ/JSON dataset export, and HTML viewer generation:
+
+```bash
+git clone https://github.com/unitreerobotics/unitree_ros.git upstream/unitree_ros
+git -C upstream/unitree_ros checkout de7f712acbe0b9dde77ca4e1c35183396c2a9b82
+
+PYTHONPATH=$PWD xvfb-run -a python3 examples/unitree_hands/run_workflow.py \
+  --hand unitree_dex3_1_left \
+  --urdf upstream/unitree_ros/robots/dexterous_hand_description/dex3_1/dex3_1_l.urdf \
+  --object cube50 \
+  --out output/unitree_dex3_1_left_cube50
+```
+
+For manual two-step preparation and export on any profile:
+
+```bash
+python3 examples/prepare_urdf_hand.py \
+  upstream/unitree_ros/robots/dexterous_hand_description/dex3_1/dex3_1_l.urdf \
+  output/dex3_1_left_prep --profile examples/hand_profiles/unitree_dex3_1_left.json \
+  --geometry-only
+
+PYTHONPATH=$PWD:$PWD/examples xvfb-run -a python3 examples/export_hand_profile.py \
+  output/dex3_1_left_prep/scene.xml examples/hand_profiles/unitree_dex3_1_left.json \
+  output/dex3_1_left_export --mesh-collision convex_hull --check
+```
+
+### Model-Specific Notes and Unsupported Variants
+
+- **Mirrored Closing Directions.** In `dex3_1_l.urdf`, the index and
+  middle joints span $[-1.5708, 0]$ and $[-1.7453, 0]$ rad and close
+  with `dof_velocities` set to `-1.0`, while the thumb flexion joints
+  close with `+1.0`; `dex3_1_r.urdf` reverses these signs. Dex2/5
+  follows the same left/right sign reversal, and Dex5-1 left requires
+  `-1.0` on `Roll_12L`. Upstream palm and joint identifiers (`Link_41L`
+  on Dex5-1 left, `base_link00` on Dex5-1 right) are preserved verbatim.
+- **Dex3-1 Collision vs. Visual Thumb Geometry.** In upstream
+  `dex3_1_{l,r}.urdf`, `left_hand_thumb_1_link` and
+  `right_hand_thumb_1_link` specify a $20 \times 30 \times 20$ mm box
+  for collision and an STL mesh for visualization. Native planning and
+  contact evaluation use the collision box. For display-only inspection
+  of the detailed STL thumb mesh in `graspit_py.viewer`, pass
+  `--visual-display-only` to `examples/prepare_urdf_hand.py` and export
+  with `--mesh-collision source`.
+- **Inspire Variant Distinctions.** The `unitree_inspire_dfx_{left,right}`
+  profiles match the DFX URDFs in `xr_teleoperate` (`L_`/`R_` link and
+  joint prefixes, thumb mimic ratios `1.6` and `2.4`, finger mimic ratio
+  `1.0`, zero offsets). They are distinct from `inspire_right.json`
+  (`dex-urdf` revision `f5e7132`) and from the H1-2 Inspire FTP model in
+  `unitree_ros` (`robots/h1_2_description/h1_2_with_FTP_hand.urdf`),
+  which is embedded in a full humanoid URDF with fixed force-sensor
+  links and chained thumb mimics (`left_thumb_4_joint` mimics
+  `left_thumb_3_joint`, which mimics `left_thumb_2_joint`).
+- **Dex1-1 Parallel Gripper.** `robots/dexterous_hand_description/dex1_1/dex1_1.urdf`
+  in `unitree_ros` models a two-jaw prismatic parallel gripper
+  (`Dex1_finger_joint_1` and `Dex1_finger_joint_2` with $[0, 0.041]$ m
+  travel) plus a fixed camera link. It sits outside the multifingered-hand
+  gallery and outside `mjcf_hand.export_hand`, which supports serial
+  revolute finger chains.
+- **Dex5-S.** Unitree's Dex5-S has a public announcement video only;
+  no URDF, MJCF, mesh assets, or redistribution license were present in
+  the pinned upstream repositories at integration time, so no profile is
+  provided.

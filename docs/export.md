@@ -152,7 +152,11 @@ coefficient $c_0$, multiplier $a$, and reference angles $q_f^0,q_d^0$,
 the absolute reconstruction offset is $q_f^0+c_0-aq_d^0$. The manifest
 stores that offset. `preshape_joints` assigns zero autograsp velocity to
 named independent coordinates, preserving their caller-set values
-during closure. Set their preshape values before planning.
+during closure. Set their preshape values before planning. Optional
+`dof_velocities` maps independent joint names to signed autograsp
+default velocities (default `1.0`), allowing mirrored left and right
+hands with negative flexion limits to close toward their lower joint
+bounds.
 
 For rigid objects, `export_body` expresses the named body and its
 descendants in that body's frame at the reference configuration.
