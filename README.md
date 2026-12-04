@@ -40,6 +40,18 @@ LEAP Hand · Mustard Bottle. Orbit, zoom, inspect contacts, and compare saved ca
 
 Shadow Hand · [Stanford Bunny](https://graphics.stanford.edu/data/3Dscanrep/). The displayed grasp has 11 contacts across all five fingertips and native GraspIt! Ferrari–Canny quality 0.197.
 
+<p align="center">
+  <a href="#interactive-grasp-viewer"><img src="docs/figures/grasp-viewer-unitree-dex3-1.gif" alt="Unitree Dex3-1 three-finger hand grasping a cylinder, with camera orbit, translucent object toggle, and candidate selection" width="960"></a>
+</p>
+
+Unitree Dex3-1 · Cylinder (50 mm × 100 mm). The displayed grasp has 11 contacts and native GraspIt! Ferrari–Canny quality 0.273.
+
+<p align="center">
+  <a href="#interactive-grasp-viewer"><img src="docs/figures/grasp-viewer-unitree-dex5-1.gif" alt="Unitree Dex5-1 five-finger hand grasping a sphere, with camera orbit, translucent object toggle, and candidate selection" width="960"></a>
+</p>
+
+Unitree Dex5-1 · Sphere (60 mm). The displayed grasp has 11 contacts and native GraspIt! Ferrari–Canny quality 0.519.
+
 [Viewer Usage and Controls](#interactive-grasp-viewer)
 
 ## Overview

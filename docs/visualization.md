@@ -26,6 +26,28 @@ tables together.
 
 **Shadow Hand · Stanford Bunny.** The displayed grasp has 11 contacts across all five fingertips and native GraspIt! Ferrari–Canny quality 0.197. The [Stanford Bunny mesh](https://graphics.stanford.edu/data/3Dscanrep/) is normalized to 110 mm height.
 
+```{raw} html
+<div class="viewer-demo">
+<video autoplay loop muted playsinline controls preload="metadata" poster="_static/viewer/grasp-viewer-unitree-dex3-1.png" width="1280" height="800" aria-label="Unitree Dex3-1 three-finger hand grasping a cylinder: camera controls, translucent object toggle, and candidate selection.">
+  <source src="_static/viewer/grasp-viewer-unitree-dex3-1.mp4" type="video/mp4">
+  <a href="_static/viewer/grasp-viewer-unitree-dex3-1.mp4">Play the grasp-viewer demonstration.</a>
+</video>
+</div>
+```
+
+**Unitree Dex3-1 · Cylinder.** The displayed grasp has 11 contacts on a 50 mm × 100 mm cylinder and native GraspIt! Ferrari–Canny quality 0.273. The viewer displays detailed visual meshes over the planned collision configuration.
+
+```{raw} html
+<div class="viewer-demo">
+<video autoplay loop muted playsinline controls preload="metadata" poster="_static/viewer/grasp-viewer-unitree-dex5-1.png" width="1280" height="800" aria-label="Unitree Dex5-1 five-finger hand grasping a sphere: camera controls, translucent object toggle, and candidate selection.">
+  <source src="_static/viewer/grasp-viewer-unitree-dex5-1.mp4" type="video/mp4">
+  <a href="_static/viewer/grasp-viewer-unitree-dex5-1.mp4">Play the grasp-viewer demonstration.</a>
+</video>
+</div>
+```
+
+**Unitree Dex5-1 · Sphere.** The displayed grasp has 11 contacts on a 60 mm sphere and native GraspIt! Ferrari–Canny quality 0.519.
+
 ## Inputs and Model Geometry
 
 `graspit_py.viewer` writes a self-contained HTML file from planner JSON or a
