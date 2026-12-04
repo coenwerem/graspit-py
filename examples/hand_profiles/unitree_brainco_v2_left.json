@@ -1,0 +1,59 @@
+{
+  "id": "unitree_brainco_v2_left",
+  "palm": "left_base_link",
+  "independent_dofs": 6,
+  "hinges": 11,
+  "preshape_joints": [
+    "left_thumb_metacarpal_joint"
+  ],
+  "couplings": {
+    "left_thumb_distal_joint": [
+      1.0,
+      0.0
+    ],
+    "left_index_distal_joint": [
+      1.155,
+      0.0
+    ],
+    "left_middle_distal_joint": [
+      1.155,
+      0.0
+    ],
+    "left_ring_distal_joint": [
+      1.155,
+      0.0
+    ],
+    "left_pinky_distal_joint": [
+      1.155,
+      0.0
+    ]
+  },
+  "mimic_joints": {
+    "left_thumb_distal_joint": {
+      "driver": "left_thumb_proximal_joint",
+      "ratio": 1.0,
+      "offset_rad": 0.0
+    },
+    "left_index_distal_joint": {
+      "driver": "left_index_proximal_joint",
+      "ratio": 1.155,
+      "offset_rad": 0.0
+    },
+    "left_middle_distal_joint": {
+      "driver": "left_middle_proximal_joint",
+      "ratio": 1.155,
+      "offset_rad": 0.0
+    },
+    "left_ring_distal_joint": {
+      "driver": "left_ring_proximal_joint",
+      "ratio": 1.155,
+      "offset_rad": 0.0
+    },
+    "left_pinky_distal_joint": {
+      "driver": "left_pinky_proximal_joint",
+      "ratio": 1.155,
+      "offset_rad": 0.0
+    }
+  },
+  "scope": "Unitree-mounted BrainCo V2 left hand palm and finger kinematics from xr_teleoperate (brainco_left.urdf); source base_link parent, fixed tip frames, and actuator dynamics are excluded."
+}

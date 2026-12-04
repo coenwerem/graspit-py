@@ -1,0 +1,33 @@
+{
+  "id": "unitree_dex5_1_left",
+  "palm": "base_link00L",
+  "independent_dofs": 20,
+  "hinges": 20,
+  "preshape_joints": [
+    "Yaw_11L",
+    "Roll_21L",
+    "Roll_31L",
+    "Link_41L",
+    "Roll_51L"
+  ],
+  "dof_velocities": {
+    "Roll_12L": -1.0,
+    "Pitch_13L": 1.0,
+    "Pitch_14L": 1.0,
+    "Pitch_22L": 1.0,
+    "Pitch_23L": 1.0,
+    "Pitch_24L": 1.0,
+    "Pitch_32L": 1.0,
+    "Pitch_33L": 1.0,
+    "Pitch_34L": 1.0,
+    "Pitch_42L": 1.0,
+    "Pitch_43L": 1.0,
+    "Pitch_44L": 1.0,
+    "Pitch_52L": 1.0,
+    "Pitch_53L": 1.0,
+    "Pitch_54L": 1.0
+  },
+  "couplings": {},
+  "mimic_joints": {},
+  "scope": "Unitree Dex5-1 left hand palm and five-finger 20-DOF kinematics from unitree_ros (Dex5-URDF-L.urdf); source inertial/actuator dynamics are excluded."
+}

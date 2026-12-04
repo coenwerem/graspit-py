@@ -1,0 +1,68 @@
+{
+  "id": "unitree_inspire_dfx_left",
+  "palm": "L_hand_base_link",
+  "independent_dofs": 6,
+  "hinges": 12,
+  "preshape_joints": [
+    "L_thumb_proximal_yaw_joint"
+  ],
+  "couplings": {
+    "L_thumb_intermediate_joint": [
+      1.6,
+      0.0
+    ],
+    "L_thumb_distal_joint": [
+      2.4,
+      0.0
+    ],
+    "L_index_intermediate_joint": [
+      1.0,
+      0.0
+    ],
+    "L_middle_intermediate_joint": [
+      1.0,
+      0.0
+    ],
+    "L_ring_intermediate_joint": [
+      1.0,
+      0.0
+    ],
+    "L_pinky_intermediate_joint": [
+      1.0,
+      0.0
+    ]
+  },
+  "mimic_joints": {
+    "L_thumb_intermediate_joint": {
+      "driver": "L_thumb_proximal_pitch_joint",
+      "ratio": 1.6,
+      "offset_rad": 0.0
+    },
+    "L_thumb_distal_joint": {
+      "driver": "L_thumb_proximal_pitch_joint",
+      "ratio": 2.4,
+      "offset_rad": 0.0
+    },
+    "L_index_intermediate_joint": {
+      "driver": "L_index_proximal_joint",
+      "ratio": 1.0,
+      "offset_rad": 0.0
+    },
+    "L_middle_intermediate_joint": {
+      "driver": "L_middle_proximal_joint",
+      "ratio": 1.0,
+      "offset_rad": 0.0
+    },
+    "L_ring_intermediate_joint": {
+      "driver": "L_ring_proximal_joint",
+      "ratio": 1.0,
+      "offset_rad": 0.0
+    },
+    "L_pinky_intermediate_joint": {
+      "driver": "L_pinky_proximal_joint",
+      "ratio": 1.0,
+      "offset_rad": 0.0
+    }
+  },
+  "scope": "Unitree-mounted Inspire DFX left hand palm and finger kinematics from xr_teleoperate (inspire_hand_left.urdf); source fixed tip frames, debug visual markers, and actuator dynamics are excluded."
+}

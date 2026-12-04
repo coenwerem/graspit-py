@@ -1,0 +1,22 @@
+{
+  "id": "unitree_dex2_5_left",
+  "palm": "left_0_link",
+  "independent_dofs": 10,
+  "hinges": 10,
+  "preshape_joints": [],
+  "dof_velocities": {
+    "left_11_joint": 1.0,
+    "left_12_joint": 1.0,
+    "left_21_joint": -1.0,
+    "left_22_joint": -1.0,
+    "left_31_joint": -1.0,
+    "left_32_joint": -1.0,
+    "left_41_joint": -1.0,
+    "left_42_joint": -1.0,
+    "left_51_joint": -1.0,
+    "left_52_joint": -1.0
+  },
+  "couplings": {},
+  "mimic_joints": {},
+  "scope": "Unitree Dex2/5 left hand palm and five-finger 10-DOF kinematics from unitree_ros (Left_Hand.urdf); wrist and actuator dynamics are excluded."
+}
