@@ -234,3 +234,28 @@ def test_convex_collision_export_rejects_plugin_geometry(kind, plugin):
     )
     with pytest.raises(ValueError, match='plugin'):
         geom_mesh(model, 0, mesh_collision='convex_hull')
+
+
+def test_export_hand_dof_velocities_and_validation(gripper_mjcf, tmp_path):
+    import xml.etree.ElementTree as ET
+    from graspit_python_wrapper.convert.mjcf_hand import export_hand
+
+    hand = export_hand(
+        gripper_mjcf,
+        'palm',
+        tmp_path / 'signed',
+        preshape_joints=['th_mcp'],
+        dof_velocities={'f1_mcp': -1.0, 'f2_mcp': 0.5},
+    )
+    root = ET.parse(hand.robot_xml).getroot()
+    vels = [float(d.findtext('defaultVelocity')) for d in root.findall('dof')]
+    assert hand.dof_joints == ['f1_mcp', 'f2_mcp', 'th_mcp', 'th_dip']
+    assert vels == pytest.approx([-1.0, 0.5, 0.0, 1.0])
+
+    with pytest.raises(ValueError, match='independent DOFs'):
+        export_hand(gripper_mjcf, 'palm', tmp_path / 'bad1', dof_velocities={'missing': 1.0})
+    with pytest.raises(ValueError, match='finite'):
+        export_hand(gripper_mjcf, 'palm', tmp_path / 'bad2', dof_velocities={'f1_mcp': float('nan')})
+    with pytest.raises(ValueError, match='preshape'):
+        export_hand(gripper_mjcf, 'palm', tmp_path / 'bad3', preshape_joints=['th_mcp'],
+                    dof_velocities={'th_mcp': -1.0})

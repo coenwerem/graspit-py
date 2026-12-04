@@ -121,3 +121,77 @@ def test_exported_mjcf_hand_matches_mujoco_in_graspit(gripper_mjcf, exported_gri
         m = np.vstack(pts) * 1000
         d, _ = cKDTree(g).query(m)
         assert d.max() < 0.1, body
+
+
+def test_signed_dof_velocities_autograsp(tmp_path):
+    """Negative defaultVelocity closes toward lower limit while preshape holds."""
+    import mujoco
+    from graspit_python_wrapper.convert.mjcf_hand import export_hand
+
+    model = mujoco.MjModel.from_xml_string("""<mujoco>
+  <compiler angle="radian"/>
+  <worldbody>
+    <body name="palm" pos="0 0 0">
+      <geom type="box" size="0.02 0.02 0.01"/>
+      <body name="f_neg_link" pos="0.03 -0.02 0.02">
+        <joint name="f_neg" type="hinge" axis="0 1 0" range="-1.2 0"/>
+        <geom type="capsule" fromto="0 0 0 0 0 0.04" size="0.005"/>
+      </body>
+      <body name="f_pos_link" pos="-0.03 0.0 0.02">
+        <joint name="f_pos" type="hinge" axis="0 1 0" range="0 1.2"/>
+        <geom type="capsule" fromto="0 0 0 0 0 0.04" size="0.005"/>
+      </body>
+      <body name="f_hold_link" pos="0 0.03 0.02">
+        <joint name="f_hold" type="hinge" axis="1 0 0" range="-0.5 0.5"/>
+        <geom type="capsule" fromto="0 0 0 0 0 0.04" size="0.005"/>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>""")
+    hand = export_hand(
+        model, 'palm', tmp_path, name='signed_hand',
+        preshape_joints=['f_hold'],
+        dof_velocities={'f_neg': -1.0, 'f_pos': 1.0},
+    )
+    gp.initialize()
+    w = gp.World()
+    w.init()
+    w.clear()
+    assert w.load_robot(str(hand.robot_xml))
+    w.set_current_hand_dof_values([0.0, 0.0, 0.25])
+    w.auto_grasp(render_it=False, speed_factor=0.8, stop_at_contact=False)
+    closed = dict(zip(hand.dof_joints, w.get_current_hand_dof_values()))
+    assert closed['f_neg'] < -0.8
+    assert closed['f_pos'] > 0.8
+    assert closed['f_hold'] == pytest.approx(0.25, abs=1e-9)
+
+
+def test_nonzero_reference_coupling_native_geometry(tmp_path):
+    """Nonzero qpos0 affine coupling matches MuJoCo in native GraspIt."""
+    import mujoco
+    from scipy.spatial import cKDTree
+    from graspit_python_wrapper.convert.mjcf_hand import export_hand, geom_mesh
+
+    scene = Path(__file__).parent / 'data' / 'gripper-nonzero-ref.xml'
+    model = mujoco.MjModel.from_xml_path(str(scene))
+    hand = export_hand(model, 'palm', tmp_path, name='nz_ref')
+    gp.initialize()
+    w = gp.World()
+    w.init()
+    w.clear()
+    assert w.load_robot(str(hand.robot_xml))
+    w.set_current_hand_pose([1., 0., 0., 0.], [0., 0., 0.])
+    data = mujoco.MjData(model)
+    driver = 0.6
+    w.set_current_hand_dof_values([driver])
+    data.joint('driver').qpos[:] = driver
+    data.joint('driven').qpos[:] = -0.20 + 0.16 + 0.70 * (driver - 0.35)
+    mujoco.mj_kinematics(model, data)
+    for (c, l), body in hand.links.items():
+        g = np.asarray(w.get_link_vertices_world(c, l))
+        bid = model.body(body).id
+        pts = [data.geom_xpos[k] + geom_mesh(model, k)[0] @ data.geom_xmat[k].reshape(3, 3).T
+               for k in range(model.ngeom) if model.geom_bodyid[k] == bid]
+        m = np.vstack(pts) * 1000.0
+        d, _ = cKDTree(g).query(m)
+        assert d.max() < 0.01, body

@@ -45,6 +45,22 @@ def validate_profile(hand, profile):
         if not np.allclose([joint.ratio, joint.offset_rad],
                            [expected['ratio'], expected['offset_rad']], atol=1e-10, rtol=0):
             raise ValueError(f'{name}: scene affine coupling differs from profile')
+    preshape = set(profile.get('preshape_joints', []))
+    unknown_preshape = preshape - set(hand.dof_joints)
+    if unknown_preshape:
+        raise ValueError(f'preshape joints {sorted(unknown_preshape)} are not independent DOFs')
+    dof_velocities = profile.get('dof_velocities', {})
+    if not isinstance(dof_velocities, dict):
+        raise ValueError('dof_velocities must be a mapping of joint name to float')
+    unknown_vel = set(dof_velocities) - set(hand.dof_joints)
+    if unknown_vel:
+        raise ValueError(f'dof_velocities joints {sorted(unknown_vel)} are not independent DOFs')
+    for name, vel in dof_velocities.items():
+        val = float(vel)
+        if not np.isfinite(val):
+            raise ValueError(f'{name}: dof_velocity must be finite')
+        if name in preshape and val != 0.0:
+            raise ValueError(f'{name}: preshape joint cannot have nonzero dof_velocity')
 
 
 def main():
@@ -62,6 +78,7 @@ def main():
     model = mujoco.MjModel.from_xml_path(str(args.scene.resolve()))
     hand = export_hand(model, profile['palm'], args.output / 'hand',
                        name=profile['id'], preshape_joints=profile.get('preshape_joints', []),
+                       dof_velocities=profile.get('dof_velocities'),
                        mesh_collision=args.mesh_collision)
     validate_profile(hand, profile)
     bounds = coupled_dof_bounds(hand.chains, len(hand.dof_joints))
@@ -69,7 +86,13 @@ def main():
                       for fraction in (.05, .25, .50, .75, .95)]
     args.output.mkdir(parents=True, exist_ok=True)
     (args.output / 'configurations.json').write_text(json.dumps([q.tolist() for q in configurations], indent=2) + '\n')
+    default_velocities = {
+        name: (0.0 if name in profile.get('preshape_joints', [])
+               else float(profile.get('dof_velocities', {}).get(name, 1.0)))
+        for name in hand.dof_joints
+    }
     result = dict(profile=profile['id'], palm=profile['palm'], dof_joints=hand.dof_joints,
+                  default_velocities=default_velocities,
                   limits_rad=bounds.tolist(), mesh_collision=args.mesh_collision,
                   scene_sha256=hashlib.sha256(args.scene.read_bytes()).hexdigest(),
                   profile_sha256=hashlib.sha256(args.profile.read_bytes()).hexdigest(),

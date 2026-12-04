@@ -33,7 +33,7 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Dict, List, Literal, Optional, Sequence, Tuple
+from typing import Dict, List, Literal, Mapping, Optional, Sequence, Tuple
 
 import numpy as np
 
@@ -295,12 +295,16 @@ def export_hand(model, palm_body: str, out_dir: str | Path, *, name: str = 'hand
                 material: str = 'rubber', palm_material: str = 'plastic',
                 max_effort: float = 100.0,
                 preshape_joints: Sequence[str] = (),
+                dof_velocities: Optional[Mapping[str, float]] = None,
                 mesh_collision: MeshCollision = 'source') -> ExportedHand:
     """Write ``<out_dir>/<name>.xml`` plus link XML/OFF files; see the module docstring.
 
     DOFs driven by ``preshape_joints`` (MuJoCo joint names) get a zero default
     velocity, so GraspIt's autograsp holds them at their preshape value instead
-    of sweeping them to a limit (e.g. a thumb opposition joint).
+    of sweeping them to a limit (e.g. a thumb opposition joint). Optional
+    ``dof_velocities`` maps independent DOF names to signed GraspIt! default
+    velocities (default 1.0; negative values close toward the lower joint
+    limit).
 
     ``mesh_collision='convex_hull'`` exports each compiled mesh collider
     independently, including when multiple colliders belong to the same link.
@@ -427,8 +431,22 @@ def export_hand(model, palm_body: str, out_dir: str | Path, *, name: str = 'hand
     unknown = set(preshape_joints) - set(dof_joints)
     if unknown:
         raise ValueError(f'preshape joints {sorted(unknown)} are not independent DOFs')
+    velocities = dict.fromkeys(dof_joints, 1.0)
+    if dof_velocities is not None:
+        unknown_vel = set(dof_velocities) - set(dof_joints)
+        if unknown_vel:
+            raise ValueError(f'dof_velocities joints {sorted(unknown_vel)} are not independent DOFs')
+        for joint_name, vel in dof_velocities.items():
+            val = float(vel)
+            if not np.isfinite(val):
+                raise ValueError(f'dof_velocities[{joint_name!r}] must be finite')
+            if joint_name in preshape_joints and val != 0.0:
+                raise ValueError(f'{joint_name}: preshape joint cannot have nonzero dof_velocity')
+            velocities[joint_name] = val
+    for joint_name in preshape_joints:
+        velocities[joint_name] = 0.0
     dof_xml = ''.join(
-        f"\t<dof type='r'>\n\t\t<defaultVelocity>{0 if n in preshape_joints else 1}</defaultVelocity>\n"
+        f"\t<dof type='r'>\n\t\t<defaultVelocity>{velocities[n]:g}</defaultVelocity>\n"
         f"\t\t<maxEffort>{max_effort}</maxEffort>\n"
         "\t\t<Kp>1e+09</Kp>\n\t\t<Kd>1e+07</Kd>\n\t\t<draggerScale>20</draggerScale>\n\t</dof>\n"
         for n in dof_joints)

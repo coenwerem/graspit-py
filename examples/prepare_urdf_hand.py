@@ -42,6 +42,8 @@ def main():
     parser.add_argument('output', type=Path)
     parser.add_argument('--geometry-only', action='store_true',
                         help='discard source inertias for a static collision-geometry export')
+    parser.add_argument('--visual-display-only', action='store_true',
+                        help='replace collision geometry with visual meshes for display export only')
     parser.add_argument('--package-root', action='append', default=[], metavar='NAME=PATH')
     parser.add_argument('--profile', type=Path,
                         help='apply explicitly declared affine planning couplings')
@@ -69,6 +71,17 @@ def main():
                            ratio=float(mimic.get('multiplier', '1')),
                            offset_rad=float(mimic.get('offset', '0'))))
     for link in root.findall('link'):
+        if args.visual_display_only:
+            visual_meshes = [v for v in link.findall('visual') if v.find('./geometry/mesh') is not None]
+            if visual_meshes:
+                for collision in link.findall('collision'):
+                    link.remove(collision)
+                for visual in visual_meshes:
+                    collision = ET.SubElement(link, 'collision')
+                    for tag in ('origin', 'geometry'):
+                        child = visual.find(tag)
+                        if child is not None:
+                            collision.append(ET.fromstring(ET.tostring(child, encoding='unicode')))
         for visual in link.findall('visual'):
             link.remove(visual)
         if args.geometry_only:
@@ -92,6 +105,7 @@ def main():
     compiler = mj.find('compiler')
     if compiler is None:
         compiler = ET.SubElement(mj, 'compiler')
+    compiler.attrib.pop('meshdir', None)
     compiler.attrib.update(fusestatic='false', strippath='false', discardvisual='true')
     args.output.mkdir(parents=True, exist_ok=True)
     prepared = args.output / 'prepared.urdf'
@@ -111,7 +125,9 @@ def main():
     mujoco.MjModel.from_xml_path(str(scene))
     record = dict(source_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
                   scene_sha256=hashlib.sha256(scene.read_bytes()).hexdigest(),
-                  geometry_only=args.geometry_only, mimics=mimics, mujoco=mujoco.__version__,
+                  geometry_only=args.geometry_only,
+                  visual_display_only=args.visual_display_only,
+                  mimics=mimics, mujoco=mujoco.__version__,
                   simulation_steps=0)
     if args.profile:
         record['profile_sha256'] = hashlib.sha256(args.profile.read_bytes()).hexdigest()
