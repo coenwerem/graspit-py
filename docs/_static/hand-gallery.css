@@ -93,7 +93,7 @@
   height: auto;
   border: 1px solid var(--color-background-border);
   border-radius: 0.5rem;
-  background: white;
+  background: var(--color-background-primary);
 }
 
 .viewer-demo-grid {
@@ -133,7 +133,7 @@
   border: 0;
   border-radius: 0.45rem;
   overflow: hidden;
-  background: white;
+  background: var(--color-background-primary);
   cursor: zoom-in;
   text-align: left;
 }
@@ -147,7 +147,7 @@
   display: block;
   width: 100%;
   height: auto;
-  background: white;
+  background: var(--color-background-primary);
 }
 
 .viewer-demo-badge {
