@@ -109,79 +109,79 @@ and use the resulting data for numerical analysis, optimization, and learning.
 :alt: RealHand L6 grasping the insertion key in the interactive viewer with contact normals and coordinate frames.
 :figclass: only-light
 
-**RealHand L6.** Planned key grasp (6 contacts; $\varepsilon_{\mathrm{GI}}=0.056$).
+**[RealHand L6](https://www.realhand.com/).** Planned key grasp (6 contacts; $\varepsilon_{\mathrm{GI}}=0.056$).
 ```
 ```{figure} figures/l6-insertion-dark.png
 :alt: RealHand L6 grasping the insertion key in the interactive viewer with contact normals and coordinate frames.
 :figclass: only-dark
 
-**RealHand L6.** Planned key grasp (6 contacts; $\varepsilon_{\mathrm{GI}}=0.056$).
+**[RealHand L6](https://www.realhand.com/).** Planned key grasp (6 contacts; $\varepsilon_{\mathrm{GI}}=0.056$).
 ```
 ```{figure} figures/leap-cube-grasp.png
 :alt: LEAP Hand grasping a 50 mm cube in the interactive viewer with contact normals and coordinate frames.
 :figclass: only-light
 
-**LEAP Hand.** Planned cube grasp (4 contacts; $\varepsilon_{\mathrm{GI}}=0.071$).
+**[LEAP Hand](https://v1.leaphand.com/).** Planned cube grasp (4 contacts; $\varepsilon_{\mathrm{GI}}=0.071$).
 ```
 ```{figure} figures/leap-cube-grasp-dark.png
 :alt: LEAP Hand grasping a 50 mm cube in the interactive viewer with contact normals and coordinate frames.
 :figclass: only-dark
 
-**LEAP Hand.** Planned cube grasp (4 contacts; $\varepsilon_{\mathrm{GI}}=0.071$).
+**[LEAP Hand](https://v1.leaphand.com/).** Planned cube grasp (4 contacts; $\varepsilon_{\mathrm{GI}}=0.071$).
 ```
 ```{figure} figures/ability-grasp.png
 :alt: PSYONIC Ability Hand grasping a 60 mm sphere in the interactive viewer with contact normals and coordinate frames.
 :figclass: only-light
 
-**PSYONIC Ability Hand.** Planned sphere grasp (9 contacts; $\varepsilon_{\mathrm{GI}}=0.492$).
+**[PSYONIC Ability Hand](https://www.psyonic.io/robots).** Planned sphere grasp (9 contacts; $\varepsilon_{\mathrm{GI}}=0.492$).
 ```
 ```{figure} figures/ability-grasp-dark.png
 :alt: PSYONIC Ability Hand grasping a 60 mm sphere in the interactive viewer with contact normals and coordinate frames.
 :figclass: only-dark
 
-**PSYONIC Ability Hand.** Planned sphere grasp (9 contacts; $\varepsilon_{\mathrm{GI}}=0.492$).
+**[PSYONIC Ability Hand](https://www.psyonic.io/robots).** Planned sphere grasp (9 contacts; $\varepsilon_{\mathrm{GI}}=0.492$).
 ```
 ```{figure} figures/barrett-grasp.png
 :alt: Native Barrett cube grasp in the interactive viewer with contact normals and palm and object frames.
 :figclass: only-light
 :target: hands.html#grasps-on-native-and-exported-hands
 
-**Barrett Hand.** Cube grasp (6 contacts; $\varepsilon_{\mathrm{GI}}=0.146$).
+**[Barrett Hand](https://barrett.com/barretthand).** Cube grasp (6 contacts; $\varepsilon_{\mathrm{GI}}=0.146$).
 ```
 ```{figure} figures/barrett-grasp-dark.png
 :alt: Native Barrett cube grasp in the interactive viewer with contact normals and palm and object frames.
 :figclass: only-dark
 :target: hands.html#grasps-on-native-and-exported-hands
 
-**Barrett Hand.** Cube grasp (6 contacts; $\varepsilon_{\mathrm{GI}}=0.146$).
+**[Barrett Hand](https://barrett.com/barretthand).** Cube grasp (6 contacts; $\varepsilon_{\mathrm{GI}}=0.146$).
 ```
 ```{figure} figures/shadow-grasp.png
 :alt: Shadow visual meshes at the closed sphere-grasp configuration in the interactive viewer, with palm and object frames.
 :figclass: only-light
 :target: hands.html#grasps-on-native-and-exported-hands
 
-**Shadow Hand.** Planned sphere grasp (11 contacts; $\varepsilon_{\mathrm{GI}}=0.423$).
+**[Shadow Hand](https://shadowrobot.com/dexterous-hand-series/).** Planned sphere grasp (11 contacts; $\varepsilon_{\mathrm{GI}}=0.423$).
 ```
 ```{figure} figures/shadow-grasp-dark.png
 :alt: Shadow visual meshes at the closed sphere-grasp configuration in the interactive viewer, with palm and object frames.
 :figclass: only-dark
 :target: hands.html#grasps-on-native-and-exported-hands
 
-**Shadow Hand.** Planned sphere grasp (11 contacts; $\varepsilon_{\mathrm{GI}}=0.423$).
+**[Shadow Hand](https://shadowrobot.com/dexterous-hand-series/).** Planned sphere grasp (11 contacts; $\varepsilon_{\mathrm{GI}}=0.423$).
 ```
 ```{figure} figures/inspire-grasp.png
 :alt: Exported Inspire sphere grasp in the interactive viewer with contact normals and palm and object frames.
 :figclass: only-light
 :target: hands.html#grasps-on-native-and-exported-hands
 
-**Inspire Hand.** Planned sphere grasp (7 contacts; $\varepsilon_{\mathrm{GI}}=0.539$).
+**[Inspire Hand](https://en.inspire-robots.com/product-category/the-dexterous-hands/).** Planned sphere grasp (7 contacts; $\varepsilon_{\mathrm{GI}}=0.539$).
 ```
 ```{figure} figures/inspire-grasp-dark.png
 :alt: Exported Inspire sphere grasp in the interactive viewer with contact normals and palm and object frames.
 :figclass: only-dark
 :target: hands.html#grasps-on-native-and-exported-hands
 
-**Inspire Hand.** Planned sphere grasp (7 contacts; $\varepsilon_{\mathrm{GI}}=0.539$).
+**[Inspire Hand](https://en.inspire-robots.com/product-category/the-dexterous-hands/).** Planned sphere grasp (7 contacts; $\varepsilon_{\mathrm{GI}}=0.539$).
 ```
 ````
 

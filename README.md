@@ -57,35 +57,95 @@ Dex5-1, Dex2/5, Inspire DFX, and BrainCo V2 in left and right variants).
 
 | Hand | Interface & DOFs | Example / Grasp Record |
 | --- | --- | --- |
-| **Barrett Hand** | Native GraspIt! XML (4 DOFs, 9 links) | [barrett_quickstart.py](docs/examples/barrett_quickstart.py) · [barrett-grasp.json](docs/examples/barrett-grasp.json) |
-| **RealHand L6** | MuJoCo export (6 DOFs, 11 hinges) | [examples/l6_workflow](examples/l6_workflow/README.md) · [realhand-l6-cube.json](docs/examples/realhand-l6-cube.json) |
-| **LEAP Hand** | MuJoCo export (16 DOFs, 16 hinges) | [examples/household_objects](examples/household_objects/README.md) · [leap.json](examples/household_objects/leap.json) |
-| **PSYONIC Ability Hand** | MuJoCo export (6 DOFs, 10 hinges) | [simulated hold gallery](https://clintonenwerem.com/graspit-py/planning.html#generated-grasps) · [export guide](https://clintonenwerem.com/graspit-py/export.html) |
-| **Shadow Hand (right)** | MuJoCo export (18 DOFs, 22 hinges) | [shadow_right.json](examples/hand_profiles/shadow_right.json) · [shadow-grasp.json](docs/examples/shadow-grasp.json) |
-| **Inspire Hand (right)** | MuJoCo export (6 DOFs, 12 hinges) | [inspire_right.json](examples/hand_profiles/inspire_right.json) · [inspire-grasp.json](docs/examples/inspire-grasp.json) |
-| **Unitree Dex3-1 (L/R)** | MuJoCo export (7 DOFs, 7 hinges) | [examples/unitree_hands](examples/unitree_hands/README.md) · [left](docs/examples/unitree-dex3-1-left-grasp.json) / [right](docs/examples/unitree-dex3-1-right-grasp.json) |
-| **Unitree Dex5-1 (L/R)** | MuJoCo export (20 DOFs, 20 hinges) | [examples/unitree_hands](examples/unitree_hands/README.md) · [unitree-dex5-1-right-grasp.json](docs/examples/unitree-dex5-1-right-grasp.json) |
-| **Unitree Dex2/5 (L/R)** | MuJoCo export (10 DOFs, 10 hinges) | [examples/unitree_hands](examples/unitree_hands/README.md) · [unitree-dex2-5-right-grasp.json](docs/examples/unitree-dex2-5-right-grasp.json) |
-| **Unitree Inspire DFX (L/R)** | MuJoCo export (6 DOFs, 12 hinges) | [examples/unitree_hands](examples/unitree_hands/README.md) · [unitree-inspire-dfx-right-grasp.json](docs/examples/unitree-inspire-dfx-right-grasp.json) |
-| **Unitree BrainCo V2 (L/R)** | MuJoCo export (6 DOFs, 11 hinges) | [examples/unitree_hands](examples/unitree_hands/README.md) · [unitree-brainco-v2-right-grasp.json](docs/examples/unitree-brainco-v2-right-grasp.json) |
+| **[Barrett Hand](https://barrett.com/barretthand)** | Native GraspIt! XML (4 DOFs, 9 links) | [barrett_quickstart.py](docs/examples/barrett_quickstart.py) · [barrett-grasp.json](docs/examples/barrett-grasp.json) |
+| **[RealHand L6](https://www.realhand.com/)** | MuJoCo export (6 DOFs, 11 hinges) | [examples/l6_workflow](examples/l6_workflow/README.md) · [realhand-l6-cube.json](docs/examples/realhand-l6-cube.json) |
+| **[LEAP Hand](https://v1.leaphand.com/)** | MuJoCo export (16 DOFs, 16 hinges) | [examples/household_objects](examples/household_objects/README.md) · [leap.json](examples/household_objects/leap.json) |
+| **[PSYONIC Ability Hand](https://www.psyonic.io/robots)** | MuJoCo export (6 DOFs, 10 hinges) | [simulated hold gallery](https://clintonenwerem.com/graspit-py/planning.html#generated-grasps) · [export guide](https://clintonenwerem.com/graspit-py/export.html) |
+| **[Shadow Hand (right)](https://shadowrobot.com/dexterous-hand-series/)** | MuJoCo export (18 DOFs, 22 hinges) | [shadow_right.json](examples/hand_profiles/shadow_right.json) · [shadow-grasp.json](docs/examples/shadow-grasp.json) |
+| **[Inspire Hand (right)](https://en.inspire-robots.com/product-category/the-dexterous-hands/)** | MuJoCo export (6 DOFs, 12 hinges) | [inspire_right.json](examples/hand_profiles/inspire_right.json) · [inspire-grasp.json](docs/examples/inspire-grasp.json) |
+| **[Unitree Dex3-1](https://www.unitree.com/Dex3-1/) (L/R)** | MuJoCo export (7 DOFs, 7 hinges) | [examples/unitree_hands](examples/unitree_hands/README.md) · [left](docs/examples/unitree-dex3-1-left-grasp.json) / [right](docs/examples/unitree-dex3-1-right-grasp.json) |
+| **[Unitree Dex5-1](https://www.unitree.com/Dex5-1/) (L/R)** | MuJoCo export (20 DOFs, 20 hinges) | [examples/unitree_hands](examples/unitree_hands/README.md) · [unitree-dex5-1-right-grasp.json](docs/examples/unitree-dex5-1-right-grasp.json) |
+| **[Unitree Dex2/5](https://www.unitree.com/Dex2-5/) (L/R)** | MuJoCo export (10 DOFs, 10 hinges) | [examples/unitree_hands](examples/unitree_hands/README.md) · [unitree-dex2-5-right-grasp.json](docs/examples/unitree-dex2-5-right-grasp.json) |
+| **[Unitree Inspire DFX](https://en.inspire-robots.com/product/rh56dfx/) (L/R)** | MuJoCo export (6 DOFs, 12 hinges) | [examples/unitree_hands](examples/unitree_hands/README.md) · [unitree-inspire-dfx-right-grasp.json](docs/examples/unitree-inspire-dfx-right-grasp.json) |
+| **[Unitree BrainCo V2](https://www.brainco-hz.com/docs/revolimb-hand/) (L/R)** | MuJoCo export (6 DOFs, 11 hinges) | [examples/unitree_hands](examples/unitree_hands/README.md) · [unitree-brainco-v2-right-grasp.json](docs/examples/unitree-brainco-v2-right-grasp.json) |
 
-| RealHand L6 | LEAP Hand | PSYONIC Ability Hand |
-| :---: | :---: | :---: |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/l6-insertion-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/l6-insertion.png"><img src="docs/figures/l6-insertion.png" alt="RealHand L6 grasping the insertion key in the interactive viewer with contact normals and coordinate frames" height="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/leap-cube-grasp-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/leap-cube-grasp.png"><img src="docs/figures/leap-cube-grasp.png" alt="LEAP Hand grasping a 50 mm cube in the interactive viewer with contact normals and coordinate frames" height="200"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/ability-grasp-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/ability-grasp.png"><img src="docs/figures/ability-grasp.png" alt="PSYONIC Ability Hand grasping a 60 mm sphere in the interactive viewer with contact normals and coordinate frames" height="200"></picture> |
-| Planned key grasp (6 contacts, ε = 0.056) | Planned cube grasp (4 contacts, ε = 0.071) | Planned sphere grasp (9 contacts, ε = 0.492) |
+<table>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://www.realhand.com/"><strong>RealHand L6</strong></a><br>
+      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/l6-insertion-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/l6-insertion.png"><img src="docs/figures/l6-insertion.png" alt="RealHand L6 grasping the insertion key in the interactive viewer with contact normals and coordinate frames" height="190"></picture><br>
+      <sub>Insertion key · 6 contacts · ε = 0.056</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://v1.leaphand.com/"><strong>LEAP Hand</strong></a><br>
+      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/leap-cube-grasp-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/leap-cube-grasp.png"><img src="docs/figures/leap-cube-grasp.png" alt="LEAP Hand grasping a 50 mm cube in the interactive viewer with contact normals and coordinate frames" height="190"></picture><br>
+      <sub>50 mm cube · 4 contacts · ε = 0.071</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://www.psyonic.io/robots"><strong>PSYONIC Ability Hand</strong></a><br>
+      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/ability-grasp-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/ability-grasp.png"><img src="docs/figures/ability-grasp.png" alt="PSYONIC Ability Hand grasping a 60 mm sphere in the interactive viewer with contact normals and coordinate frames" height="190"></picture><br>
+      <sub>60 mm sphere · 9 contacts · ε = 0.492</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://barrett.com/barretthand"><strong>Barrett Hand</strong></a><br>
+      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/barrett-grasp-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/barrett-grasp.png"><img src="docs/figures/barrett-grasp.png" alt="Native Barrett cube grasp in the viewer with contact normals and palm and object frames" height="190"></picture><br>
+      <sub>50 mm cube · 6 contacts · ε = 0.146</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://shadowrobot.com/dexterous-hand-series/"><strong>Shadow Hand</strong></a><br>
+      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/shadow-grasp-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/shadow-grasp.png"><img src="docs/figures/shadow-grasp.png" alt="Shadow visual meshes at the closed sphere-grasp configuration in the viewer with palm and object frames" height="190"></picture><br>
+      <sub>60 mm sphere (visual) · 11 contacts · ε = 0.423</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://en.inspire-robots.com/product-category/the-dexterous-hands/"><strong>Inspire Hand</strong></a><br>
+      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/inspire-grasp-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/inspire-grasp.png"><img src="docs/figures/inspire-grasp.png" alt="Exported Inspire sphere grasp in the viewer with contact normals and palm and object frames" height="190"></picture><br>
+      <sub>60 mm sphere · 7 contacts · ε = 0.539</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://www.unitree.com/Dex3-1/"><strong>Unitree Dex3-1 (left)</strong></a><br>
+      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/unitree-dex3-1-left-grasp-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/unitree-dex3-1-left-grasp.png"><img src="docs/figures/unitree-dex3-1-left-grasp.png" alt="Unitree Dex3-1 left hand visual meshes grasping a 50 mm cube in the interactive viewer" height="190"></picture><br>
+      <sub>50 mm cube · 8 contacts · ε = 0.360</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://www.unitree.com/Dex3-1/"><strong>Unitree Dex3-1 (right)</strong></a><br>
+      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/unitree-dex3-1-right-grasp-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/unitree-dex3-1-right-grasp.png"><img src="docs/figures/unitree-dex3-1-right-grasp.png" alt="Unitree Dex3-1 right hand visual meshes grasping a 60 mm sphere in the interactive viewer" height="190"></picture><br>
+      <sub>60 mm sphere · 5 contacts · ε = 0.332</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://www.unitree.com/Dex5-1/"><strong>Unitree Dex5-1 (right)</strong></a><br>
+      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/unitree-dex5-1-right-grasp-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/unitree-dex5-1-right-grasp.png"><img src="docs/figures/unitree-dex5-1-right-grasp.png" alt="Unitree Dex5-1 right hand visual meshes grasping a 60 mm sphere in the interactive viewer" height="190"></picture><br>
+      <sub>60 mm sphere · 11 contacts · ε = 0.519</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="33%">
+      <a href="https://www.unitree.com/Dex2-5/"><strong>Unitree Dex2/5 (right)</strong></a><br>
+      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/unitree-dex2-5-right-grasp-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/unitree-dex2-5-right-grasp.png"><img src="docs/figures/unitree-dex2-5-right-grasp.png" alt="Unitree Dex2/5 right hand visual meshes grasping a 50 × 100 mm cylinder in the interactive viewer" height="190"></picture><br>
+      <sub>50 × 100 mm cylinder · 6 contacts · ε = 0.088</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://en.inspire-robots.com/product/rh56dfx/"><strong>Inspire DFX (right)</strong></a><br>
+      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/unitree-inspire-dfx-right-grasp-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/unitree-inspire-dfx-right-grasp.png"><img src="docs/figures/unitree-inspire-dfx-right-grasp.png" alt="Unitree-mounted Inspire DFX right hand visual meshes grasping a 50 × 100 mm cylinder in the interactive viewer" height="190"></picture><br>
+      <sub>50 × 100 mm cylinder · 5 contacts · ε = 0.243</sub>
+    </td>
+    <td align="center" width="33%">
+      <a href="https://www.brainco-hz.com/docs/revolimb-hand/"><strong>BrainCo V2 (right)</strong></a><br>
+      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/unitree-brainco-v2-right-grasp-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/unitree-brainco-v2-right-grasp.png"><img src="docs/figures/unitree-brainco-v2-right-grasp.png" alt="Unitree-mounted BrainCo V2 right hand visual meshes grasping a 60 mm sphere in the interactive viewer" height="190"></picture><br>
+      <sub>60 mm sphere · 8 contacts · ε = 0.603</sub>
+    </td>
+  </tr>
+</table>
 
-All three panels show planned GraspIt! closures rendered in the interactive
-viewer with contact normals and palm and object frames.
-
-| Barrett Hand | Shadow Hand | Inspire Hand |
-| :---: | :---: | :---: |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/barrett-grasp-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/barrett-grasp.png"><img src="docs/figures/barrett-grasp.png" alt="Native Barrett cube grasp in the viewer with contact normals and palm and object frames" height="250"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/shadow-grasp-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/shadow-grasp.png"><img src="docs/figures/shadow-grasp.png" alt="Shadow visual meshes at the closed sphere-grasp configuration in the viewer with palm and object frames" height="250"></picture> | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/figures/inspire-grasp-dark.png"><source media="(prefers-color-scheme: light)" srcset="docs/figures/inspire-grasp.png"><img src="docs/figures/inspire-grasp.png" alt="Exported Inspire sphere grasp in the viewer with contact normals and palm and object frames" height="250"></picture> |
-| 6 contacts, Ferrari–Canny ε = 0.146 | 11 contacts, Ferrari–Canny ε = 0.423 | 7 contacts, Ferrari–Canny ε = 0.539 |
-
-Higher ε indicates greater worst-direction wrench resistance under the modeled
-force budget. Comparisons require common object, friction, torque-scaling, and
-force-budget conventions. The Shadow image uses visual meshes at the closed
-joint configuration; its contacts and quality were computed with collision geometry.
+All panels show planned GraspIt! closures rendered in the interactive viewer with
+contact normals and palm and object frames; higher Ferrari–Canny ε indicates
+greater worst-direction wrench resistance under each hand/object model's native
+force-budget convention. The Shadow, Dex3-1, Dex5-1, Dex2/5, Inspire DFX, and
+BrainCo V2 views display visual STL meshes at the closed joint configuration with
+contacts and quality computed from collision geometry.
 
 ## Installation
 

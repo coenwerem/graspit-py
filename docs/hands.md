@@ -14,17 +14,17 @@ collision hulls.
 
 | Hand | Model Interface | Geometry Coverage | Evaluated Operation |
 |---|---|---|---|
-| RealHand L6, right | MuJoCo export; 6 independent coordinates, 11 hinges | 49 configurations per mode, 12 links | Planned key grasp and bimanual A7–L6 insertion |
-| LEAP Hand | MuJoCo export; 16 independent coordinates, 16 hinges | 4 configurations per mode, 17 links | Planned cube grasp and ZArm–LEAP lift-and-hold |
-| PSYONIC Ability Hand | MuJoCo export; 6 independent coordinates, 10 hinges | 12 configurations per mode, 11 links | Planned sphere grasp and Franka–Ability lift-and-hold |
-| Barrett | Upstream native GraspIt! XML; 4 coordinates, 9 links | Native pose and contact queries | Cube closure, object-frame contacts, and wrench metrics |
-| Shadow Hand, right palm | MuJoCo export; 18 independent coordinates, 22 hinges | 5 configurations per mode, 23 links | Sphere closure, contacts, quality, and link-geometry queries |
-| Inspire Hand, right | MuJoCo export; 6 independent coordinates, 12 hinges | 5 configurations per mode, 13 links | Sphere closure, contacts, quality, and affine coupling |
-| Unitree Dex3-1, left and right | MuJoCo export; 7 independent coordinates, 7 hinges | 12 configurations per mode, 8 links | Cube, cylinder, and sphere planning, contacts, quality, and fresh replay |
-| Unitree Dex5-1, left and right | MuJoCo export; 20 independent coordinates, 20 hinges | 12 configurations per mode, 21 links | Cube, cylinder, and sphere planning, contacts, quality, and fresh replay |
-| Unitree Dex2/5, left and right | MuJoCo export; 10 independent coordinates, 10 hinges | 12 configurations per mode, 11 links | Cube, cylinder, and sphere planning, contacts, quality, and fresh replay |
-| Inspire DFX (Unitree mount), left and right | MuJoCo export; 6 independent coordinates, 12 hinges | 12 configurations per mode, 13 links | Cube, cylinder, and sphere planning, contacts, affine coupling, and replay |
-| BrainCo V2 (Unitree mount), left and right | MuJoCo export; 6 independent coordinates, 11 hinges | 12 configurations per mode, 12 links | Cube, cylinder, and sphere planning, contacts, affine coupling, and replay |
+| [RealHand L6](https://www.realhand.com/), right | MuJoCo export; 6 independent coordinates, 11 hinges | 49 configurations per mode, 12 links | Planned key grasp and bimanual A7–L6 insertion |
+| [LEAP Hand](https://v1.leaphand.com/) | MuJoCo export; 16 independent coordinates, 16 hinges | 4 configurations per mode, 17 links | Planned cube grasp and ZArm–LEAP lift-and-hold |
+| [PSYONIC Ability Hand](https://www.psyonic.io/robots) | MuJoCo export; 6 independent coordinates, 10 hinges | 12 configurations per mode, 11 links | Planned sphere grasp and Franka–Ability lift-and-hold |
+| [Barrett](https://barrett.com/barretthand) | Upstream native GraspIt! XML; 4 coordinates, 9 links | Native pose and contact queries | Cube closure, object-frame contacts, and wrench metrics |
+| [Shadow Hand](https://shadowrobot.com/dexterous-hand-series/), right palm | MuJoCo export; 18 independent coordinates, 22 hinges | 5 configurations per mode, 23 links | Sphere closure, contacts, quality, and link-geometry queries |
+| [Inspire Hand](https://en.inspire-robots.com/product-category/the-dexterous-hands/), right | MuJoCo export; 6 independent coordinates, 12 hinges | 5 configurations per mode, 13 links | Sphere closure, contacts, quality, and affine coupling |
+| [Unitree Dex3-1](https://www.unitree.com/Dex3-1/), left and right | MuJoCo export; 7 independent coordinates, 7 hinges | 12 configurations per mode, 8 links | Cube, cylinder, and sphere planning, contacts, quality, and fresh replay |
+| [Unitree Dex5-1](https://www.unitree.com/Dex5-1/), left and right | MuJoCo export; 20 independent coordinates, 20 hinges | 12 configurations per mode, 21 links | Cube, cylinder, and sphere planning, contacts, quality, and fresh replay |
+| [Unitree Dex2/5](https://www.unitree.com/Dex2-5/), left and right | MuJoCo export; 10 independent coordinates, 10 hinges | 12 configurations per mode, 11 links | Cube, cylinder, and sphere planning, contacts, quality, and fresh replay |
+| [Inspire DFX](https://en.inspire-robots.com/product/rh56dfx/) (Unitree mount), left and right | MuJoCo export; 6 independent coordinates, 12 hinges | 12 configurations per mode, 13 links | Cube, cylinder, and sphere planning, contacts, affine coupling, and replay |
+| [BrainCo V2](https://www.brainco-hz.com/docs/revolimb-hand/) (Unitree mount), left and right | MuJoCo export; 6 independent coordinates, 11 hinges | 12 configurations per mode, 12 links | Cube, cylinder, and sphere planning, contacts, affine coupling, and replay |
 
 The export comparisons evaluated both `source` and `convex_hull` modes
 at the stated configurations. The [planning gallery](planning.md)
@@ -32,57 +32,101 @@ presents the planned and executed L6, LEAP, and Ability configurations.
 
 ## Grasps on Native and Exported Hands
 
-The grasps below use the native robot interface for Barrett and the
-MuJoCo export profiles for Shadow and Inspire. Barrett grasps a 50 mm
-cube; Shadow and Inspire grasp a sphere of 60 mm diameter. Each image
-uses the queried closed joint state and object pose. Green markers
-identify recorded contacts; the annotations locate the fingers and
-palm/object frames. The Shadow view uses URDF visual meshes at the closed
+The matrix below illustrates planned GraspIt! closures rendered in the
+interactive viewer using the native model for Barrett and MuJoCo export
+profiles for RealHand L6, LEAP, PSYONIC Ability, Shadow, and Inspire
+(insertion key for L6; 50 mm cube for LEAP and Barrett; 60 mm sphere for
+Ability, Shadow, and Inspire). Orange markers and arrows show recorded
+object-frame contacts and inward normals alongside palm and object
+coordinate frames. The Shadow view uses URDF visual meshes at the closed
 joint configuration; its contact positions and quality were computed with
-collision geometry. Select an image to view it at full size.
+collision geometry. Select any image to view it at full size, or follow a
+hand name to its product page.
 
 ````{container} hand-gallery hand-detail-gallery
+```{figure} figures/l6-insertion.png
+:alt: RealHand L6 grasping the insertion key in the interactive viewer with contact normals and coordinate frames.
+:figclass: only-light
+:target: _images/l6-insertion.png
+
+[RealHand L6](https://www.realhand.com/) insertion-key grasp (6 contacts; $\varepsilon_{\mathrm{GI}}=0.056$).
+```
+```{figure} figures/l6-insertion-dark.png
+:alt: RealHand L6 grasping the insertion key in the interactive viewer with contact normals and coordinate frames.
+:figclass: only-dark
+:target: _images/l6-insertion-dark.png
+
+[RealHand L6](https://www.realhand.com/) insertion-key grasp (6 contacts; $\varepsilon_{\mathrm{GI}}=0.056$).
+```
+```{figure} figures/leap-cube-grasp.png
+:alt: LEAP Hand grasping a 50 mm cube in the interactive viewer with contact normals and coordinate frames.
+:figclass: only-light
+:target: _images/leap-cube-grasp.png
+
+[LEAP Hand](https://v1.leaphand.com/) cube grasp (4 contacts; $\varepsilon_{\mathrm{GI}}=0.071$).
+```
+```{figure} figures/leap-cube-grasp-dark.png
+:alt: LEAP Hand grasping a 50 mm cube in the interactive viewer with contact normals and coordinate frames.
+:figclass: only-dark
+:target: _images/leap-cube-grasp-dark.png
+
+[LEAP Hand](https://v1.leaphand.com/) cube grasp (4 contacts; $\varepsilon_{\mathrm{GI}}=0.071$).
+```
+```{figure} figures/ability-grasp.png
+:alt: PSYONIC Ability Hand grasping a 60 mm sphere in the interactive viewer with contact normals and coordinate frames.
+:figclass: only-light
+:target: _images/ability-grasp.png
+
+[PSYONIC Ability Hand](https://www.psyonic.io/robots) sphere grasp (9 contacts; $\varepsilon_{\mathrm{GI}}=0.492$).
+```
+```{figure} figures/ability-grasp-dark.png
+:alt: PSYONIC Ability Hand grasping a 60 mm sphere in the interactive viewer with contact normals and coordinate frames.
+:figclass: only-dark
+:target: _images/ability-grasp-dark.png
+
+[PSYONIC Ability Hand](https://www.psyonic.io/robots) sphere grasp (9 contacts; $\varepsilon_{\mathrm{GI}}=0.492$).
+```
 ```{figure} figures/barrett-grasp.png
 :alt: Barrett grasp on a cube in the interactive viewer with palm and object frames and contact normals.
 :figclass: only-light
 :target: _images/barrett-grasp.png
 
-Native Barrett cube grasp.
+Native [Barrett Hand](https://barrett.com/barretthand) cube grasp (6 contacts; $\varepsilon_{\mathrm{GI}}=0.146$).
 ```
 ```{figure} figures/barrett-grasp-dark.png
 :alt: Barrett grasp on a cube in the interactive viewer with palm and object frames and contact normals.
 :figclass: only-dark
 :target: _images/barrett-grasp-dark.png
 
-Native Barrett cube grasp.
+Native [Barrett Hand](https://barrett.com/barretthand) cube grasp (6 contacts; $\varepsilon_{\mathrm{GI}}=0.146$).
 ```
 ```{figure} figures/shadow-grasp.png
 :alt: Shadow visual meshes closed around a sphere in the interactive viewer with palm and object frames.
 :figclass: only-light
 :target: _images/shadow-grasp.png
 
-Shadow sphere grasp, shown with visual meshes.
+[Shadow Hand](https://shadowrobot.com/dexterous-hand-series/) sphere grasp with visual meshes (11 contacts; $\varepsilon_{\mathrm{GI}}=0.423$).
 ```
 ```{figure} figures/shadow-grasp-dark.png
 :alt: Shadow visual meshes closed around a sphere in the interactive viewer with palm and object frames.
 :figclass: only-dark
 :target: _images/shadow-grasp-dark.png
 
-Shadow sphere grasp, shown with visual meshes.
+[Shadow Hand](https://shadowrobot.com/dexterous-hand-series/) sphere grasp with visual meshes (11 contacts; $\varepsilon_{\mathrm{GI}}=0.423$).
 ```
 ```{figure} figures/inspire-grasp.png
 :alt: Exported Inspire grasp on a sphere in the interactive viewer with coordinate frames and contact normals.
 :figclass: only-light
 :target: _images/inspire-grasp.png
 
-Exported Inspire sphere grasp.
+Exported [Inspire Hand](https://en.inspire-robots.com/product-category/the-dexterous-hands/) sphere grasp (7 contacts; $\varepsilon_{\mathrm{GI}}=0.539$).
 ```
 ```{figure} figures/inspire-grasp-dark.png
 :alt: Exported Inspire grasp on a sphere in the interactive viewer with coordinate frames and contact normals.
 :figclass: only-dark
 :target: _images/inspire-grasp-dark.png
 
-Exported Inspire sphere grasp.
+Exported [Inspire Hand](https://en.inspire-robots.com/product-category/the-dexterous-hands/) sphere grasp (7 contacts; $\varepsilon_{\mathrm{GI}}=0.539$).
 ```
 ````
 
@@ -309,95 +353,95 @@ fresh processes.
 :figclass: only-light
 :target: _images/unitree-dex3-1-left-grasp.png
 
-Unitree Dex3-1 left on a 50 mm cube (visual STL meshes, 8 contacts, native Ferrari–Canny ε = 0.360, recomputed nominal ε = 0.206).
+[Unitree Dex3-1](https://www.unitree.com/Dex3-1/) left on 50 mm cube (8 contacts; $\varepsilon_{\mathrm{GI}}=0.360$, nominal $\varepsilon=0.206$).
 ```
 ```{figure} figures/unitree-dex3-1-left-grasp-dark.png
 :alt: Unitree Dex3-1 left hand visual meshes grasping a 50 mm cube with contact markers and palm and object frames.
 :figclass: only-dark
 :target: _images/unitree-dex3-1-left-grasp-dark.png
 
-Unitree Dex3-1 left on a 50 mm cube (visual STL meshes, 8 contacts, native Ferrari–Canny ε = 0.360, recomputed nominal ε = 0.206).
+[Unitree Dex3-1](https://www.unitree.com/Dex3-1/) left on 50 mm cube (8 contacts; $\varepsilon_{\mathrm{GI}}=0.360$, nominal $\varepsilon=0.206$).
 ```
 ```{figure} figures/unitree-dex3-1-right-grasp.png
 :alt: Unitree Dex3-1 right hand visual meshes grasping a 60 mm sphere with contact markers and palm and object frames.
 :figclass: only-light
 :target: _images/unitree-dex3-1-right-grasp.png
 
-Unitree Dex3-1 right on a 60 mm sphere (visual STL meshes, 5 contacts, native Ferrari–Canny ε = 0.332, recomputed nominal ε = 0.177).
+[Unitree Dex3-1](https://www.unitree.com/Dex3-1/) right on 60 mm sphere (5 contacts; $\varepsilon_{\mathrm{GI}}=0.332$, nominal $\varepsilon=0.177$).
 ```
 ```{figure} figures/unitree-dex3-1-right-grasp-dark.png
 :alt: Unitree Dex3-1 right hand visual meshes grasping a 60 mm sphere with contact markers and palm and object frames.
 :figclass: only-dark
 :target: _images/unitree-dex3-1-right-grasp-dark.png
 
-Unitree Dex3-1 right on a 60 mm sphere (visual STL meshes, 5 contacts, native Ferrari–Canny ε = 0.332, recomputed nominal ε = 0.177).
+[Unitree Dex3-1](https://www.unitree.com/Dex3-1/) right on 60 mm sphere (5 contacts; $\varepsilon_{\mathrm{GI}}=0.332$, nominal $\varepsilon=0.177$).
 ```
 ```{figure} figures/unitree-dex5-1-right-grasp.png
 :alt: Unitree Dex5-1 right hand visual meshes grasping a 60 mm sphere with contact markers and coordinate frames.
 :figclass: only-light
 :target: _images/unitree-dex5-1-right-grasp.png
 
-Unitree Dex5-1 right on a 60 mm sphere (visual STL meshes, 11 contacts, native Ferrari–Canny ε = 0.519, recomputed nominal ε = 0.248).
+[Unitree Dex5-1](https://www.unitree.com/Dex5-1/) right on 60 mm sphere (11 contacts; $\varepsilon_{\mathrm{GI}}=0.519$, nominal $\varepsilon=0.248$).
 ```
 ```{figure} figures/unitree-dex5-1-right-grasp-dark.png
 :alt: Unitree Dex5-1 right hand visual meshes grasping a 60 mm sphere with contact markers and coordinate frames.
 :figclass: only-dark
 :target: _images/unitree-dex5-1-right-grasp-dark.png
 
-Unitree Dex5-1 right on a 60 mm sphere (visual STL meshes, 11 contacts, native Ferrari–Canny ε = 0.519, recomputed nominal ε = 0.248).
+[Unitree Dex5-1](https://www.unitree.com/Dex5-1/) right on 60 mm sphere (11 contacts; $\varepsilon_{\mathrm{GI}}=0.519$, nominal $\varepsilon=0.248$).
 ```
 ```{figure} figures/unitree-dex2-5-right-grasp.png
 :alt: Unitree Dex2/5 right hand visual meshes grasping a 50 by 100 mm cylinder with contact markers and coordinate frames.
 :figclass: only-light
 :target: _images/unitree-dex2-5-right-grasp.png
 
-Unitree Dex2/5 right on a 50 × 100 mm cylinder (visual STL meshes, 6 contacts, native Ferrari–Canny ε = 0.088, recomputed nominal ε = 0.056).
+[Unitree Dex2/5](https://www.unitree.com/Dex2-5/) right on 50 × 100 mm cylinder (6 contacts; $\varepsilon_{\mathrm{GI}}=0.088$, nominal $\varepsilon=0.056$).
 ```
 ```{figure} figures/unitree-dex2-5-right-grasp-dark.png
 :alt: Unitree Dex2/5 right hand visual meshes grasping a 50 by 100 mm cylinder with contact markers and coordinate frames.
 :figclass: only-dark
 :target: _images/unitree-dex2-5-right-grasp-dark.png
 
-Unitree Dex2/5 right on a 50 × 100 mm cylinder (visual STL meshes, 6 contacts, native Ferrari–Canny ε = 0.088, recomputed nominal ε = 0.056).
+[Unitree Dex2/5](https://www.unitree.com/Dex2-5/) right on 50 × 100 mm cylinder (6 contacts; $\varepsilon_{\mathrm{GI}}=0.088$, nominal $\varepsilon=0.056$).
 ```
 ```{figure} figures/unitree-inspire-dfx-right-grasp.png
 :alt: Unitree-mounted Inspire DFX right hand visual meshes grasping a 50 by 100 mm cylinder with contact markers and coordinate frames.
 :figclass: only-light
 :target: _images/unitree-inspire-dfx-right-grasp.png
 
-Inspire DFX right on a 50 × 100 mm cylinder (visual STL meshes, 5 contacts, native Ferrari–Canny ε = 0.243, recomputed nominal ε = 0.146).
+[Inspire DFX](https://en.inspire-robots.com/product/rh56dfx/) right on 50 × 100 mm cylinder (5 contacts; $\varepsilon_{\mathrm{GI}}=0.243$, nominal $\varepsilon=0.146$).
 ```
 ```{figure} figures/unitree-inspire-dfx-right-grasp-dark.png
 :alt: Unitree-mounted Inspire DFX right hand visual meshes grasping a 50 by 100 mm cylinder with contact markers and coordinate frames.
 :figclass: only-dark
 :target: _images/unitree-inspire-dfx-right-grasp-dark.png
 
-Inspire DFX right on a 50 × 100 mm cylinder (visual STL meshes, 5 contacts, native Ferrari–Canny ε = 0.243, recomputed nominal ε = 0.146).
+[Inspire DFX](https://en.inspire-robots.com/product/rh56dfx/) right on 50 × 100 mm cylinder (5 contacts; $\varepsilon_{\mathrm{GI}}=0.243$, nominal $\varepsilon=0.146$).
 ```
 ```{figure} figures/unitree-brainco-v2-right-grasp.png
 :alt: Unitree-mounted BrainCo V2 right hand visual meshes grasping a 60 mm sphere with contact markers and coordinate frames.
 :figclass: only-light
 :target: _images/unitree-brainco-v2-right-grasp.png
 
-BrainCo V2 right on a 60 mm sphere (visual STL meshes, 8 contacts, native Ferrari–Canny ε = 0.603, recomputed nominal ε = 0.362).
+[BrainCo V2](https://www.brainco-hz.com/docs/revolimb-hand/) right on 60 mm sphere (8 contacts; $\varepsilon_{\mathrm{GI}}=0.603$, nominal $\varepsilon=0.362$).
 ```
 ```{figure} figures/unitree-brainco-v2-right-grasp-dark.png
 :alt: Unitree-mounted BrainCo V2 right hand visual meshes grasping a 60 mm sphere with contact markers and coordinate frames.
 :figclass: only-dark
 :target: _images/unitree-brainco-v2-right-grasp-dark.png
 
-BrainCo V2 right on a 60 mm sphere (visual STL meshes, 8 contacts, native Ferrari–Canny ε = 0.603, recomputed nominal ε = 0.362).
+[BrainCo V2](https://www.brainco-hz.com/docs/revolimb-hand/) right on 60 mm sphere (8 contacts; $\varepsilon_{\mathrm{GI}}=0.603$, nominal $\varepsilon=0.362$).
 ```
 ````
 
 | Hand and Side | Object | Contacts | Contacting Chains | Native Ferrari–Canny Quality | Recomputed Nominal Quality | Recomputed CVaR Quality | Record |
 |---|---|---:|---:|---:|---:|---:|---|
-| Dex3-1, left | 50 mm cube | 8 | 3 | 0.360 | 0.206 | 0.034 | [JSON](examples/unitree-dex3-1-left-grasp.json) |
-| Dex3-1, right | 60 mm sphere | 5 | 3 | 0.332 | 0.177 | 0.080 | [JSON](examples/unitree-dex3-1-right-grasp.json) |
-| Dex5-1, right | 60 mm sphere | 11 | 4 | 0.519 | 0.248 | 0.062 | [JSON](examples/unitree-dex5-1-right-grasp.json) |
-| Dex2/5, right | 50 × 100 mm cylinder | 6 | 5 | 0.088 | 0.056 | 0.005 | [JSON](examples/unitree-dex2-5-right-grasp.json) |
-| Inspire DFX, right | 50 × 100 mm cylinder | 5 | 5 | 0.243 | 0.146 | 0.023 | [JSON](examples/unitree-inspire-dfx-right-grasp.json) |
-| BrainCo V2, right | 60 mm sphere | 8 | 5 | 0.603 | 0.362 | 0.086 | [JSON](examples/unitree-brainco-v2-right-grasp.json) |
+| [Dex3-1](https://www.unitree.com/Dex3-1/), left | 50 mm cube | 8 | 3 | 0.360 | 0.206 | 0.034 | [JSON](examples/unitree-dex3-1-left-grasp.json) |
+| [Dex3-1](https://www.unitree.com/Dex3-1/), right | 60 mm sphere | 5 | 3 | 0.332 | 0.177 | 0.080 | [JSON](examples/unitree-dex3-1-right-grasp.json) |
+| [Dex5-1](https://www.unitree.com/Dex5-1/), right | 60 mm sphere | 11 | 4 | 0.519 | 0.248 | 0.062 | [JSON](examples/unitree-dex5-1-right-grasp.json) |
+| [Dex2/5](https://www.unitree.com/Dex2-5/), right | 50 × 100 mm cylinder | 6 | 5 | 0.088 | 0.056 | 0.005 | [JSON](examples/unitree-dex2-5-right-grasp.json) |
+| [Inspire DFX](https://en.inspire-robots.com/product/rh56dfx/), right | 50 × 100 mm cylinder | 5 | 5 | 0.243 | 0.146 | 0.023 | [JSON](examples/unitree-inspire-dfx-right-grasp.json) |
+| [BrainCo V2](https://www.brainco-hz.com/docs/revolimb-hand/), right | 60 mm sphere | 8 | 5 | 0.603 | 0.362 | 0.086 | [JSON](examples/unitree-brainco-v2-right-grasp.json) |
 
 Native Ferrari–Canny quality uses GraspIt!'s wrench-budget convention,
 whereas recomputed nominal and lower-tail (CVaR) scores use the Python

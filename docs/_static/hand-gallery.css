@@ -35,14 +35,28 @@
   }
 }
 
-/* Full-width hand panels keep finger and frame annotations legible. */
+/* 3-column hand matrices on desktop, wrapping cleanly on tablet and phone viewports. */
 .hand-detail-gallery {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 2rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
 }
 .hand-detail-gallery img {
-  height: auto;
-  max-height: 38rem;
+  height: 15rem;
+  object-fit: contain;
+}
+@media (max-width: 48rem) {
+  .hand-detail-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+  .hand-detail-gallery img {
+    height: 13rem;
+  }
+}
+@media (max-width: 30rem) {
+  .hand-detail-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .theme-toggle {
