@@ -4,49 +4,67 @@ Inspect articulated hand geometry, contact normals, and coordinate frames in
 3-D. Selecting a grasp updates its configuration, joint coordinates, and quality
 tables together.
 
-```{raw} html
-<div class="viewer-demo">
-<video autoplay loop muted playsinline controls preload="metadata" poster="_static/viewer/grasp-viewer-leap.png" width="1280" height="800" aria-label="LEAP Hand grasping a mustard bottle: camera controls, contacts, and candidate selection.">
-  <source src="_static/viewer/grasp-viewer-leap.mp4" type="video/mp4">
-  <a href="_static/viewer/grasp-viewer-leap.mp4">Play the grasp-viewer demonstration.</a>
-</video>
-</div>
-```
-
-**LEAP Hand · Mustard Bottle.** Orbit and zoom around the hand, inspect contact normals, and select candidates to compare their poses and quality scores.
+Click any demonstration to enlarge it with playback controls.
 
 ```{raw} html
-<div class="viewer-demo">
-<video autoplay loop muted playsinline controls preload="metadata" poster="_static/viewer/grasp-viewer-shadow-bunny.png" width="1280" height="800" aria-label="Shadow Hand grasping the Stanford Bunny: camera controls, finger contacts, and candidate selection.">
-  <source src="_static/viewer/grasp-viewer-shadow-bunny.mp4" type="video/mp4">
-  <a href="_static/viewer/grasp-viewer-shadow-bunny.mp4">Play the grasp-viewer demonstration.</a>
-</video>
+<div class="viewer-demo-grid">
+  <figure class="viewer-demo-card">
+    <button type="button" class="viewer-demo-trigger"
+      data-video-src="_static/viewer/grasp-viewer-leap.mp4"
+      data-poster="_static/viewer/grasp-viewer-leap.png"
+      data-title="LEAP Hand · Mustard Bottle"
+      data-caption="Orbit and zoom around the hand, inspect contact normals, and select candidates to compare their poses and quality scores.">
+      <video autoplay loop muted playsinline preload="metadata" poster="_static/viewer/grasp-viewer-leap.png" width="1280" height="800" aria-label="LEAP Hand grasping a mustard bottle: camera controls, contacts, and candidate selection.">
+        <source src="_static/viewer/grasp-viewer-leap.mp4" type="video/mp4">
+      </video>
+      <span class="viewer-demo-badge">Click to enlarge</span>
+    </button>
+    <figcaption><strong>LEAP Hand · Mustard Bottle.</strong> Orbit, zoom, inspect contact normals, and switch candidates.</figcaption>
+  </figure>
+
+  <figure class="viewer-demo-card">
+    <button type="button" class="viewer-demo-trigger"
+      data-video-src="_static/viewer/grasp-viewer-shadow-bunny.mp4"
+      data-poster="_static/viewer/grasp-viewer-shadow-bunny.png"
+      data-title="Shadow Hand · Stanford Bunny"
+      data-caption="11 contacts across all five fingertips, native GraspIt! Ferrari–Canny quality 0.197; Stanford Bunny mesh normalized to 110 mm height.">
+      <video autoplay loop muted playsinline preload="metadata" poster="_static/viewer/grasp-viewer-shadow-bunny.png" width="1280" height="800" aria-label="Shadow Hand grasping the Stanford Bunny: camera controls, finger contacts, and candidate selection.">
+        <source src="_static/viewer/grasp-viewer-shadow-bunny.mp4" type="video/mp4">
+      </video>
+      <span class="viewer-demo-badge">Click to enlarge</span>
+    </button>
+    <figcaption><strong>Shadow Hand · Stanford Bunny.</strong> 11 contacts across five fingertips; native Ferrari–Canny quality 0.197.</figcaption>
+  </figure>
+
+  <figure class="viewer-demo-card">
+    <button type="button" class="viewer-demo-trigger"
+      data-video-src="_static/viewer/grasp-viewer-unitree-dex3-1.mp4"
+      data-poster="_static/viewer/grasp-viewer-unitree-dex3-1.png"
+      data-title="Unitree Dex3-1 · Cylinder (50 mm × 100 mm)"
+      data-caption="11 contacts on a 50 mm × 100 mm cylinder, native GraspIt! Ferrari–Canny quality 0.273; viewer displays detailed visual meshes over the planned collision configuration.">
+      <video autoplay loop muted playsinline preload="metadata" poster="_static/viewer/grasp-viewer-unitree-dex3-1.png" width="1280" height="800" aria-label="Unitree Dex3-1 three-finger hand grasping a cylinder: camera controls, translucent object toggle, and candidate selection.">
+        <source src="_static/viewer/grasp-viewer-unitree-dex3-1.mp4" type="video/mp4">
+      </video>
+      <span class="viewer-demo-badge">Click to enlarge</span>
+    </button>
+    <figcaption><strong>Unitree Dex3-1 · Cylinder.</strong> 11 contacts (50 mm × 100 mm cylinder); native Ferrari–Canny quality 0.273.</figcaption>
+  </figure>
+
+  <figure class="viewer-demo-card">
+    <button type="button" class="viewer-demo-trigger"
+      data-video-src="_static/viewer/grasp-viewer-unitree-dex5-1.mp4"
+      data-poster="_static/viewer/grasp-viewer-unitree-dex5-1.png"
+      data-title="Unitree Dex5-1 · Sphere (60 mm)"
+      data-caption="11 contacts on a 60 mm sphere and native GraspIt! Ferrari–Canny quality 0.519 across the five-finger source mesh model.">
+      <video autoplay loop muted playsinline preload="metadata" poster="_static/viewer/grasp-viewer-unitree-dex5-1.png" width="1280" height="800" aria-label="Unitree Dex5-1 five-finger hand grasping a sphere: camera controls, translucent object toggle, and candidate selection.">
+        <source src="_static/viewer/grasp-viewer-unitree-dex5-1.mp4" type="video/mp4">
+      </video>
+      <span class="viewer-demo-badge">Click to enlarge</span>
+    </button>
+    <figcaption><strong>Unitree Dex5-1 · Sphere.</strong> 11 contacts (60 mm sphere); native Ferrari–Canny quality 0.519.</figcaption>
+  </figure>
 </div>
 ```
-
-**Shadow Hand · Stanford Bunny.** The displayed grasp has 11 contacts across all five fingertips and native GraspIt! Ferrari–Canny quality 0.197. The [Stanford Bunny mesh](https://graphics.stanford.edu/data/3Dscanrep/) is normalized to 110 mm height.
-
-```{raw} html
-<div class="viewer-demo">
-<video autoplay loop muted playsinline controls preload="metadata" poster="_static/viewer/grasp-viewer-unitree-dex3-1.png" width="1280" height="800" aria-label="Unitree Dex3-1 three-finger hand grasping a cylinder: camera controls, translucent object toggle, and candidate selection.">
-  <source src="_static/viewer/grasp-viewer-unitree-dex3-1.mp4" type="video/mp4">
-  <a href="_static/viewer/grasp-viewer-unitree-dex3-1.mp4">Play the grasp-viewer demonstration.</a>
-</video>
-</div>
-```
-
-**Unitree Dex3-1 · Cylinder.** The displayed grasp has 11 contacts on a 50 mm × 100 mm cylinder and native GraspIt! Ferrari–Canny quality 0.273. The viewer displays detailed visual meshes over the planned collision configuration.
-
-```{raw} html
-<div class="viewer-demo">
-<video autoplay loop muted playsinline controls preload="metadata" poster="_static/viewer/grasp-viewer-unitree-dex5-1.png" width="1280" height="800" aria-label="Unitree Dex5-1 five-finger hand grasping a sphere: camera controls, translucent object toggle, and candidate selection.">
-  <source src="_static/viewer/grasp-viewer-unitree-dex5-1.mp4" type="video/mp4">
-  <a href="_static/viewer/grasp-viewer-unitree-dex5-1.mp4">Play the grasp-viewer demonstration.</a>
-</video>
-</div>
-```
-
-**Unitree Dex5-1 · Sphere.** The displayed grasp has 11 contacts on a 60 mm sphere and native GraspIt! Ferrari–Canny quality 0.519.
 
 ## Inputs and Model Geometry
 

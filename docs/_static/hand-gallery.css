@@ -50,6 +50,40 @@
   min-height: 44px;
 }
 
+.doc-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.75rem 0 1.5rem;
+}
+
+.doc-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.85rem;
+  border: 1px solid var(--color-background-border);
+  border-radius: 999px;
+  background: var(--color-background-secondary);
+  color: var(--color-foreground-primary) !important;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+}
+
+.doc-link-btn:hover {
+  border-color: var(--color-brand-primary);
+  background: var(--color-background-hover);
+  transform: translateY(-1px);
+}
+
+.doc-link-btn svg {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
 .viewer-demo {
   margin-block: 1rem;
 }
@@ -60,4 +94,160 @@
   border: 1px solid var(--color-background-border);
   border-radius: 0.5rem;
   background: white;
+}
+
+.viewer-demo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-block: 1rem 1.25rem;
+}
+
+@media (max-width: 48rem) {
+  .viewer-demo-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.viewer-demo-card {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0.65rem;
+  border: 1px solid var(--color-background-border);
+  border-radius: 0.6rem;
+  background: var(--color-background-secondary);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.viewer-demo-card:hover {
+  border-color: var(--color-brand-primary);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.viewer-demo-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0.45rem;
+  overflow: hidden;
+  background: white;
+  cursor: zoom-in;
+  text-align: left;
+}
+
+.viewer-demo-trigger:focus-visible {
+  outline: 2px solid var(--color-brand-primary);
+  outline-offset: 2px;
+}
+
+.viewer-demo-trigger video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: white;
+}
+
+.viewer-demo-badge {
+  position: absolute;
+  right: 0.5rem;
+  bottom: 0.5rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.35rem;
+  background: rgba(17, 24, 39, 0.78);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+  opacity: 0.88;
+  transition: opacity 0.15s ease;
+}
+
+.viewer-demo-trigger:hover .viewer-demo-badge {
+  opacity: 1;
+}
+
+.viewer-demo-card figcaption {
+  margin-top: 0.55rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+dialog.viewer-lightbox {
+  width: min(94vw, 1440px);
+  max-width: min(94vw, 1440px);
+  max-height: 92vh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--color-background-border);
+  border-radius: 0.75rem;
+  background: var(--color-background-primary);
+  color: var(--color-foreground-primary);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+dialog.viewer-lightbox::backdrop {
+  background: rgba(10, 14, 24, 0.78);
+}
+
+.viewer-lightbox-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--color-background-border);
+  background: var(--color-background-secondary);
+}
+
+.viewer-lightbox-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.viewer-lightbox-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--color-background-border);
+  border-radius: 0.4rem;
+  background: var(--color-background-primary);
+  color: var(--color-foreground-primary);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.viewer-lightbox-close:hover {
+  border-color: var(--color-brand-primary);
+}
+
+.viewer-lightbox-body {
+  padding: 0.75rem 1rem 1rem;
+  overflow: auto;
+}
+
+.viewer-lightbox-body video {
+  display: block;
+  width: 100%;
+  max-height: calc(92vh - 9.5rem);
+  height: auto;
+  object-fit: contain;
+  border: 1px solid var(--color-background-border);
+  border-radius: 0.5rem;
+  background: white;
+}
+
+.viewer-lightbox-caption {
+  margin: 0.65rem 0 0;
+  font-size: 0.92rem;
+  color: var(--color-foreground-secondary);
 }
