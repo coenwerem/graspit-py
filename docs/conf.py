@@ -11,6 +11,7 @@ nitpicky = True
 
 html_theme = "furo"
 html_title = "graspit-py Documentation"
+html_baseurl = "https://clintonenwerem.com/graspit-py/"
 html_theme_options = {
     "light_css_variables": {
         "color-brand-primary": "#0d47a1",
@@ -61,3 +62,13 @@ html_js_files = ["viewer-lightbox.js"]
 html_context = {
     "copyright": Markup('2026, <a href="https://clintonenwerem.com/">Clinton Enwerem</a>'),
 }
+
+
+def _normalize_canonical_url(app, pagename, templatename, context, doctree):
+    pageurl = context.get("pageurl")
+    if pageurl and pageurl.endswith("/index.html"):
+        context["pageurl"] = pageurl[: -len("index.html")]
+
+
+def setup(app):
+    app.connect("html-page-context", _normalize_canonical_url)
